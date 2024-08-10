@@ -18,7 +18,7 @@ function goToCountryDetail() {
 <template>
   <div class="text-center w-full p-3">
     <div
-      class="cursor-pointer border border-gray-600 p-8 w-[350px] mb-4 hover:scale-105 hover:shadow-lg"
+      class="ursor-pointer border-4 border-color4 p-6 bg-color2 hover:scale-105 hover:shadow-lg transition-transform duration-300 rounded-lg"
       @click="goToCountryDetail"
     >
       <h2 class="text-xl font-bold mb-4">{{ country.country.name }}</h2> <!-- Updated to use country.name -->
