@@ -1,42 +1,3 @@
-<template>
-  <div class="p-6 min-h-screen bg-[#b78c6d]">
-    <!-- Search Forms -->
-    <div class="flex justify-center mb-6 space-x-6">
-      <form @submit.prevent="countrysubmit" class="flex items-center space-x-2 bg-white p-2 rounded-lg shadow-md text-gray-700">
-        <input 
-          class="rounded-md border border-gray-300 p-2 w-full max-w-xs"
-          type="text" 
-          id="inputData1"
-          v-model="searchQuery" 
-          placeholder="Country" 
-          required
-        />
-      </form>
-
-      <form @submit.prevent="numberofcountry" class="flex items-center space-x-2 bg-white p-2 rounded-lg shadow-md text-gray-700">
-        <input 
-          class="rounded-md border border-gray-300 p-2 w-full max-w-xs"
-          type="number" 
-          id="inputData2" 
-          v-model.number="numberOfCountries" 
-          placeholder="Number of Countries" 
-          required
-        />
-      </form>
-    </div>
-
-    <!-- Country Cards -->
-    <div class="flex justify-center flex-wrap gap-3">
-      <CountryCard
-        v-for="country in filteredCountries"
-        :key="country.organisation.code"
-        :country="country"
-        class="w-full sm:w-1/2 md:w-1/3 lg:w-1/5 p-3"
-      />
-    </div>
-  </div>
-</template>
-
 <script setup lang="ts">
 import { onMounted, ref, computed } from 'vue'
 import type { Ref } from 'vue';
@@ -101,3 +62,42 @@ function numberofcountry() {
   // based on the numberOfCountries variable because of v-model.number
 }
 </script>
+
+<template>
+  <div class="p-6 min-h-screen">
+    <!-- Search Forms -->
+    <div class="flex justify-center mb-6 space-x-6">
+      <form @submit.prevent="countrysubmit" class="flex items-center space-x-2 bg-white p-2 rounded-lg shadow-md text-gray-700">
+        <input 
+          class="rounded-md border border-gray-300 p-2 w-full max-w-xs"
+          type="text" 
+          id="inputData1"
+          v-model="searchQuery" 
+          placeholder="Country" 
+          required
+        />
+      </form>
+
+      <form @submit.prevent="numberofcountry" class="flex items-center space-x-2 bg-white p-2 rounded-lg shadow-md text-gray-700">
+        <input 
+          class="rounded-md border border-gray-300 p-2 w-full max-w-xs"
+          type="number" 
+          id="inputData2" 
+          v-model.number="numberOfCountries" 
+          placeholder="Number of Countries" 
+          required
+        />
+      </form>
+    </div>
+
+    <!-- Country Cards -->
+    <div class="flex justify-center flex-wrap gap-3">
+      <CountryCard
+        v-for="country in filteredCountries"
+        :key="country.organisation.code"
+        :country="country"
+        class="w-full sm:w-1/2 md:w-1/3 lg:w-1/5 p-3"
+      />
+    </div>
+  </div>
+</template>
