@@ -1,10 +1,10 @@
 <template>
-  <div class="p-6">
+  <div class="p-6 min-h-screen bg-[#b78c6d]">
     <!-- Search Forms -->
-    <div class="flex justify-center mb-6 space-x-6 ">
-      <form @submit.prevent="countrysubmit" class="flex items-center space-x-2 bg-white p-2 rounded-lg shadow-md text-medium-gray">
+    <div class="flex justify-center mb-6 space-x-6">
+      <form @submit.prevent="countrysubmit" class="flex items-center space-x-2 bg-white p-2 rounded-lg shadow-md text-gray-700">
         <input 
-          class="rounded-md border border-gray-300 p-2"
+          class="rounded-md border border-gray-300 p-2 w-full max-w-xs"
           type="text" 
           id="inputData1"
           v-model="searchQuery" 
@@ -13,9 +13,9 @@
         />
       </form>
 
-      <form @submit.prevent="numberofcountry" class="flex items-center space-x-2 bg-white p-2 rounded-lg shadow-md text-medium-gray">
+      <form @submit.prevent="numberofcountry" class="flex items-center space-x-2 bg-white p-2 rounded-lg shadow-md text-gray-700">
         <input 
-          class="rounded-md border border-gray-300 p-2"
+          class="rounded-md border border-gray-300 p-2 w-full max-w-xs"
           type="number" 
           id="inputData2" 
           v-model.number="numberOfCountries" 
@@ -26,12 +26,12 @@
     </div>
 
     <!-- Country Cards -->
-    <div class="country-container flex justify-center flex-wrap">
+    <div class="flex justify-center flex-wrap gap-3">
       <CountryCard
         v-for="country in filteredCountries"
         :key="country.organisation.code"
         :country="country"
-        class="w-full sm:w-1/2 md:w-1/3 lg:w-1/4 p-3"
+        class="w-full sm:w-1/2 md:w-1/3 lg:w-1/5 p-3"
       />
     </div>
   </div>
@@ -101,20 +101,3 @@ function numberofcountry() {
   // based on the numberOfCountries variable because of v-model.number
 }
 </script>
-
-<style scoped>
-.country-container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-input {
-  width: 100%;
-  max-width: 300px;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  margin-bottom: 20px;
-}
-</style>
