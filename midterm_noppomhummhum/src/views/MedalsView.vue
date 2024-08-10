@@ -1,9 +1,10 @@
 <template>
-  <div class="country-container flex justify-center items-center flex-col">
+  <div class="country-container flex justify-center items-center flex-wrap">
     <CountryCard
       v-for="country in olympic"
       :key="country.organisation.code"
       :country="country"
+      class="flex-grow-0 flex-shrink-0 w-1/5 p-3"
     />
   </div>
 </template>
@@ -47,13 +48,3 @@ function aggregateByCountry(data: MedalNOC[]): MedalNOC[] {
   return Object.values(countryMap).sort((a, b) => b.gold - a.gold);
 }
 </script>
-
-<style scoped>
-.event-container {
-  display: flex;
-  justify-content: center; 
-  align-items: center;     
-  flex-direction: column;  
-  min-height: 100vh;       
-}
-</style>
