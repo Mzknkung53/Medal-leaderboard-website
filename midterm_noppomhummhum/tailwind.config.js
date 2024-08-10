@@ -10,10 +10,10 @@ export default {
         sans: ['Avenir', 'Helvetica', 'Arial', 'sans-serif'],
       },
       colors: {
-        'dark-blue': '#2D3250',
-        'medium-gray': '#7077A1',
-        'light-gray': '#B6BBC4',
-        'cookie': '#EADBC8'
+        'color1': '#CEAB93',
+        'color2': '#FFFBE9',
+        'color3': '#E3CAA5',
+        'color4': '#AD8B73'
       }
     },
   },

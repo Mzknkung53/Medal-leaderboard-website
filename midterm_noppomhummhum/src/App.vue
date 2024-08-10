@@ -6,7 +6,7 @@ import { RouterLink, RouterView } from 'vue-router';
 </script>
 
 <template>
-  <div>
+  <div class="bg-color1">
     <header>
       <HeadBar/>
     </header>

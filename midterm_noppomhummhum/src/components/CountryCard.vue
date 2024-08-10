@@ -11,7 +11,7 @@ defineProps<{
 <template>
   <div class="text-center w-full p-3">
     <div
-      class="cursor-pointer border-4 border-light-gray p-6 bg-cookie hover:scale-105 hover:shadow-lg transition-transform duration-300 rounded-lg"
+      class="cursor-pointer border-4 border-color4 p-6 bg-color2 hover:scale-105 hover:shadow-lg transition-transform duration-300 rounded-lg"
     >
       <h2 class="text-xl font-bold mb-4">{{ country.organisation.description }}</h2>
       <p class="mt-2">
@@ -23,3 +23,4 @@ defineProps<{
     </div>
   </div>
 </template>
+
