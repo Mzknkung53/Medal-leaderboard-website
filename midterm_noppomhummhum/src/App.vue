@@ -1,9 +1,11 @@
 <script setup lang="ts">
+//@ts-ignore
+import HeadBar from '@/components/HeadBar.vue';
 </script>
 
 <template>
   <header>
-    <h1 class=" text-red-700">Hello</h1>
+    <HeadBar></HeadBar>
   </header>
 
 </template>
