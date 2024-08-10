@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 const apiClient = axios.create({
-    baseURL: 'https://api.olympics.kevle.xyz/medals',
+    baseURL: 'https://api.olympics.kevle.xyz',
     withCredentials: false,
     headers: {
         Accept: 'application/json',
@@ -12,6 +12,6 @@ const apiClient = axios.create({
 
 export default {
     getOlympic() {
-        return apiClient.get('')
+        return apiClient.get('/medals')
     }
 }

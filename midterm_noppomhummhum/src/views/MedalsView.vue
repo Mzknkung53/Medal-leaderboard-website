@@ -1,20 +1,20 @@
 <script setup lang="ts">
 import { onMounted, ref, computed } from 'vue';
 import type { Ref } from 'vue';
-import type { Result } from '../types';
+import type { Result } from '../types';  // Import the correct type
 import OlympicService from '../services/OlympicService';
 import CountryCard from '@/components/CountryCard.vue';
 
 const olympic: Ref<Result[]> = ref([]);
-const searchQuery = ref(''); // Variable to hold the search query
+const searchQuery = ref('');  // Variable to hold the search query
 const numberOfCountries = ref(0); // Initialize with 0 until data is loaded
 
 onMounted(() => {
   OlympicService.getOlympic()
     .then((response) => {
-      const aggregatedData = aggregateByCountry(response.data.results); // Updated to use Result[]
+      const aggregatedData = aggregateByCountry(response.data.results); // Ensure this matches the API response structure
       olympic.value = aggregatedData;
-      numberOfCountries.value = olympic.value.length; // Set the number of countries after data is loaded
+      numberOfCountries.value = olympic.value.length; // Initialize number of countries
     })
     .catch((error) => {
       console.error('There was an error!', error);
@@ -25,7 +25,7 @@ function aggregateByCountry(data: Result[]): Result[] {
   const countryMap: Record<string, Result> = {};
 
   data.forEach((item) => {
-    const countryKey = item.country.name;
+    const countryKey = item.country.code;
 
     if (!countryMap[countryKey]) {
       countryMap[countryKey] = { ...item };
@@ -53,12 +53,13 @@ const filteredCountries = computed(() => {
   return filtered.slice(0, numberOfCountries.value);
 });
 
-function handleSearchSubmit() {
-  // Filtering is handled automatically by the computed property
+function countrysubmit() {
+  // This function will automatically filter based on searchQuery because of v-model
 }
 
-function handleNumberOfCountriesSubmit() {
-  // Limiting the number of displayed countries is handled automatically by the computed property
+function numberofcountry() {
+  // This function will automatically limit the number of displayed countries
+  // based on the numberOfCountries variable because of v-model.number
 }
 </script>
 
@@ -67,7 +68,7 @@ function handleNumberOfCountriesSubmit() {
   <div class="p-6 min-h-screen">
     <!-- Search Forms -->
     <div class="flex justify-center mb-6 space-x-6">
-      <form @submit.prevent="handleSearchSubmit" class="flex items-center space-x-2 bg-white p-2 rounded-lg shadow-md text-gray-700">
+      <form @submit.prevent="countrysubmit" class="flex items-center space-x-2 bg-white p-2 rounded-lg shadow-md text-gray-700">
         <input 
           class="rounded-md border border-gray-300 p-2 w-full max-w-xs"
           type="text" 
@@ -78,7 +79,7 @@ function handleNumberOfCountriesSubmit() {
         />
       </form>
 
-      <form @submit.prevent="handleNumberOfCountriesSubmit" class="flex items-center space-x-2 bg-white p-2 rounded-lg shadow-md text-gray-700">
+      <form @submit.prevent="numberofcountry" class="flex items-center space-x-2 bg-white p-2 rounded-lg shadow-md text-gray-700">
         <input 
           class="rounded-md border border-gray-300 p-2 w-full max-w-xs"
           type="number" 
@@ -93,9 +94,9 @@ function handleNumberOfCountriesSubmit() {
     <!-- Country Cards -->
     <div class="flex justify-center flex-wrap gap-3">
       <CountryCard
-      v-for="country in olympic"
-      :key="country.country.code" 
-      :country="country"
+        v-for="country in filteredCountries"
+        :key="country.country.code"
+        :country="country"
         class="w-full sm:w-1/2 md:w-1/3 lg:w-1/5 p-3"
       />
     </div>

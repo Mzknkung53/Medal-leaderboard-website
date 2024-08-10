@@ -1,35 +1,45 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import type { Result } from '@/types'; // Updated to use Result type
+import type { Result } from '@/types';
 import OlympicService from '@/services/OlympicService';
 
 const route = useRoute();
-const country = ref<Result | null>(null); // Updated to use Result type
+const country = ref<Result | null>(null);
 
-onMounted(() => {
-  const code = route.params.code as string;
-
+function loadCountryData(code: string) {
   OlympicService.getOlympic()
     .then((response) => {
       const countryData = response.data.results.find(
-        (item: Result) => item.country.code === code // Updated to match the new structure
+        (item: Result) => item.country.code === code
       );
-      country.value = countryData;
+      country.value = countryData || null;
     })
     .catch((error) => {
       console.error('There was an error!', error);
     });
+}
+
+onMounted(() => {
+  loadCountryData(route.params.code as string);
 });
+
+// Watch for route changes and reload the data
+watch(
+  () => route.params.code,
+  (newCode) => {
+    loadCountryData(newCode as string);
+  }
+);
 </script>
+
 <template>
-    <div>
-      <h1>Country Detail Page</h1>
-      <h1>{{ country?.country.name }}</h1> <!-- Updated to display the country's name -->
-      <p>Gold: {{ country?.medals.gold }}</p> <!-- Updated to use medals.gold -->
-      <p>Silver: {{ country?.medals.silver }}</p> <!-- Updated to use medals.silver -->
-      <p>Bronze: {{ country?.medals.bronze }}</p> <!-- Updated to use medals.bronze -->
-      <p>Total: {{ country?.medals.total }}</p> <!-- Updated to use medals.total -->
-    </div>
-  </template>
-  
+  <div>
+    <h1>Country Detail Page</h1>
+    <h1>{{ country?.country.name }}</h1>
+    <p>Gold: {{ country?.medals.gold }}</p>
+    <p>Silver: {{ country?.medals.silver }}</p>
+    <p>Bronze: {{ country?.medals.bronze }}</p>
+    <p>Total: {{ country?.medals.total }}</p>
+  </div>
+</template>

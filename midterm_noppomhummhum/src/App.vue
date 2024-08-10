@@ -10,10 +10,7 @@ import { RouterLink, RouterView } from 'vue-router';
     <header>
       <HeadBar/>
     </header>
-    <main>
-      <MedalsView/>
-    </main>
-    <RouterView/>
+    <router-view></router-view>
   </div>
 </template>
 

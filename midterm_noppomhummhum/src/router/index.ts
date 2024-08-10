@@ -13,7 +13,8 @@ const router = createRouter({
     {
       path: '/country/:code',
       name: 'country-detail',
-      component: CountryDetailView
+      component: CountryDetailView,
+      props: true,
     }
   ]
 })
