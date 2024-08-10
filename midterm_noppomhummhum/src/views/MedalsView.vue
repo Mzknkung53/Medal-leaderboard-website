@@ -1,67 +1,35 @@
 <script setup lang="ts">
-import { onMounted, ref, computed } from 'vue'
+import { onMounted, ref } from 'vue';
 import type { Ref } from 'vue';
-import type { MedalNOC } from '../types'
-import OlympicService from '../services/OlympicService'
+import type { Result } from '../types';
+import OlympicService from '../services/OlympicService';
 import CountryCard from '@/components/CountryCard.vue';
 
-const olympic: Ref<MedalNOC[]> = ref([]);
-const searchQuery = ref('');  // Variable to hold the search query
-const numberOfCountries = ref(olympic.value.length); // Variable to hold the number of countries to display
+const olympic: Ref<Result[]> = ref([]); // Updated to use Result[] type
 
 onMounted(() => {
   OlympicService.getOlympic()
     .then((response) => {
-      const aggregatedData = aggregateByCountry(response.data.medalNOC);
+      const aggregatedData = response.data.results; // Adjusted to match the structure
       olympic.value = aggregatedData;
-      numberOfCountries.value = olympic.value.length; // Initialize number of countries
     })
     .catch((error) => {
       console.error('There was an error!', error);
     });
 });
-
-function aggregateByCountry(data: MedalNOC[]): MedalNOC[] {
-  const countryMap: Record<string, MedalNOC> = {};
-
-  data.forEach((item) => {
-    const countryKey = item.organisation.description;
-
-    if (!countryMap[countryKey]) {
-      countryMap[countryKey] = { ...item };
-    } else {
-      countryMap[countryKey].gold += item.gold;
-      countryMap[countryKey].silver += item.silver;
-      countryMap[countryKey].bronze += item.bronze;
-      countryMap[countryKey].total += item.total;
-    }
-  });
-
-  return Object.values(countryMap).sort((a, b) => b.gold - a.gold);
-}
-
-// Computed property to filter countries based on search query and number of countries
-const filteredCountries = computed(() => {
-  let filtered = olympic.value;
-  
-  if (searchQuery.value) {
-    filtered = filtered.filter(country =>
-      country.organisation.description.toLowerCase().includes(searchQuery.value.toLowerCase())
-    );
-  }
-  
-  return filtered.slice(0, numberOfCountries.value);
-});
-
-function countrysubmit() {
-  // This function will automatically filter based on searchQuery because of v-model
-}
-
-function numberofcountry() {
-  // This function will automatically limit the number of displayed countries
-  // based on the numberOfCountries variable because of v-model.number
-}
 </script>
+
+
+<template>
+  <div class="country-container flex justify-center items-center flex-col">
+    <CountryCard
+      v-for="country in olympic"
+      :key="country.country.code" 
+      :country="country"
+    />
+  </div>
+</template>
+
 
 <template>
   <div class="p-6 min-h-screen">
