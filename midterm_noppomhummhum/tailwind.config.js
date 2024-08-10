@@ -8,6 +8,10 @@ export default {
     extend: {
       fontFamily: {
         sans: ['Avenir', 'Helvetica', 'Arial', 'sans-serif'],
+      },
+      colors: {
+        'dark-blue': '#2D3250',
+        'medium-gray': '#7077A1'
       }
     },
   },
