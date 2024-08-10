@@ -8,7 +8,7 @@ import { RouterLink, RouterView } from 'vue-router';
 <template>
   <div>
     <header>
-      <HeadBar></HeadBar>
+      <HeadBar/>
     </header>
     <main>
       <MedalsView/>

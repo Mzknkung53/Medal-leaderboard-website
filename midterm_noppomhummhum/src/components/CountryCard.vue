@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { MedalNOC } from '@/types'
+import { RouterLink } from 'vue-router';
 
 defineProps<{
   country: MedalNOC
@@ -8,9 +9,9 @@ defineProps<{
 </script>
 
 <template>
-  <div class="event-card text-center w-full p-3">
+  <div class="text-center w-full p-3">
     <div
-      class="cursor-pointer border border-gray-600 p-6 bg-white hover:scale-105 hover:shadow-lg transition-transform duration-300"
+      class="cursor-pointer border-4 border-light-gray p-6 bg-cookie hover:scale-105 hover:shadow-lg transition-transform duration-300 rounded-lg"
     >
       <h2 class="text-xl font-bold mb-4">{{ country.organisation.description }}</h2>
       <p class="mt-2">

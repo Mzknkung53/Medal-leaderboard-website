@@ -11,7 +11,9 @@ export default {
       },
       colors: {
         'dark-blue': '#2D3250',
-        'medium-gray': '#7077A1'
+        'medium-gray': '#7077A1',
+        'light-gray': '#B6BBC4',
+        'cookie': '#EADBC8'
       }
     },
   },
