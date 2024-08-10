@@ -93,9 +93,9 @@ function handleNumberOfCountriesSubmit() {
     <!-- Country Cards -->
     <div class="flex justify-center flex-wrap gap-3">
       <CountryCard
-      v-for="country in olympic"
-      :key="country.country.code" 
-      :country="country"
+        v-for="country in filteredCountries"
+        :key="country.country.code" 
+        :country="country"
         class="w-full sm:w-1/2 md:w-1/3 lg:w-1/5 p-3"
       />
     </div>
