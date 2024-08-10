@@ -1,31 +1,23 @@
-// Define TypeScript types to match your API response
-export interface Organisation {
-    code: string;
-    description: string;
-    longDescription: string;
-    protocolOrder: number;
-    descriptionOrder: number;
-    longDescriptionOrder: number;
-  }
-  
-  export interface MedalNOC {
-    gender: string;
-    sport: string;
-    gold: number;
-    silver: number;
-    bronze: number;
-    total: number;
-    rank: number;
-    rankEqual: string;
-    sortRank: number;
-    rankTotal: number;
-    rankTotalEqual: string;
-    sortRankTotal: number;
-    org: string;
-    organisation: Organisation;
-  }
-  
-  export interface Olympics {
-    medalNOC: MedalNOC[];
-  }
-  
+export interface MedalResults {
+  results: Result[];
+}
+
+export interface Result {
+  country: Country;
+  medals: Medals;
+  rank: number;
+}
+
+export interface Country {
+  code: string;
+  iso_alpha_2: string;
+  iso_alpha_3: string;
+  name: string;
+}
+
+export interface Medals {
+  bronze: number;
+  gold: number;
+  silver: number;
+  total: number;
+}

@@ -1,24 +1,34 @@
 <script setup lang="ts">
-import type { MedalNOC } from '@/types'
+import type { Result } from '@/types';
+import { useRouter } from 'vue-router';
 
-defineProps<{
-  country: MedalNOC
-}>()
+const props = defineProps<{
+  country: Result; // Updated to use Result type
+}>();
 
+const router = useRouter();
+
+function goToCountryDetail() {
+  router.push({ name: 'country-detail', params: { code: props.country.country.code } }); // Updated to match the new type structure
+  console.log('pushed');
+}
 </script>
+
 
 <template>
   <div class="event-card text-center w-[300px] m-[5px]">
     <div
       class="cursor-pointer border border-gray-600 p-8 w-[350px] mb-4 hover:scale-105 hover:shadow-lg"
+      @click="goToCountryDetail"
     >
-      <h2 class="text-xl font-bold mb-4">{{ country.organisation.description }}</h2>
+      <h2 class="text-xl font-bold mb-4">{{ country.country.name }}</h2> <!-- Updated to use country.name -->
       <p class="mt-2">
-        Gold: {{ country.gold }}, 
-        Silver: {{ country.silver }}, 
-        Bronze: {{ country.bronze }}
-        <span class="block mt-2">Total: {{ country.total }}</span>
+        Gold: {{ country.medals.gold }},  <!-- Updated to use medals.gold -->
+        Silver: {{ country.medals.silver }},  <!-- Updated to use medals.silver -->
+        Bronze: {{ country.medals.bronze }}
+        <span class="block mt-2">Total: {{ country.medals.total }}</span> <!-- Updated to use medals.total -->
       </p>
     </div>
   </div>
 </template>
+

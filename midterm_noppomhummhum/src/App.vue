@@ -13,6 +13,7 @@ import { RouterLink, RouterView } from 'vue-router';
     <main>
       <MedalsView/>
     </main>
+    <RouterView/>
   </div>
 </template>
 
