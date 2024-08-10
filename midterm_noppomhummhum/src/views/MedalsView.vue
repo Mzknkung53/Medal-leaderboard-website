@@ -21,12 +21,39 @@ onMounted(() => {
 
 
 <template>
+  <div>
+    <!-- Search Forms -->
+  <div class="flex justify-center mb-6 space-x-6">
+      <form @submit.prevent="countrysubmit" class="flex items-center space-x-2 bg-white p-2 rounded-lg shadow-md text-gray-700">
+        <input 
+          class="rounded-md border border-gray-300 p-2 w-full max-w-xs"
+          type="text" 
+          id="inputData1"
+          v-model="searchQuery" 
+          placeholder="Country" 
+          required
+        />
+      </form>
+
+      <form @submit.prevent="numberofcountry" class="flex items-center space-x-2 bg-white p-2 rounded-lg shadow-md text-gray-700">
+        <input 
+          class="rounded-md border border-gray-300 p-2 w-full max-w-xs"
+          type="number" 
+          id="inputData2" 
+          v-model.number="numberOfCountries" 
+          placeholder="Number of Countries" 
+          required
+        />
+      </form>
+  </div>
+
   <div class="country-container flex justify-center items-center flex-col">
     <CountryCard
       v-for="country in olympic"
       :key="country.country.code" 
       :country="country"
     />
+  </div>
   </div>
 </template>
 
