@@ -1,40 +1,59 @@
+<template>
+  <div class="country-container flex justify-center items-center flex-col">
+    <CountryCard
+      v-for="country in olympic"
+      :key="country.organisation.code"
+      :country="country"
+    />
+  </div>
+</template>
+
 <script setup lang="ts">
-import { onMounted, ref, toRaw } from 'vue'
+import { onMounted, ref } from 'vue'
 import type { Ref } from 'vue';
 import type { MedalNOC } from '../types'
 import OlympicService from '../services/OlympicService'
+import CountryCard from '@/components/CountryCard.vue';
 
-// Initialize 'olympic' with the correct type
 const olympic: Ref<MedalNOC[]> = ref([])
 
 onMounted(() => {
   OlympicService.getOlympic()
     .then((response) => {
-      // Check the structure of the response
-      console.log('Full API Response:', response.data)
-      
-      // Access the 'medalNOC' array from the response
-      olympic.value = response.data.medalNOC
-      
-      // Log the unwrapped data for inspection
-      console.log('Olympic Data:', toRaw(olympic.value))
+      const aggregatedData = aggregateByCountry(response.data.medalNOC)
+      olympic.value = aggregatedData
     })
     .catch((error) => {
       console.error('There was an error!', error)
     })
 })
+
+function aggregateByCountry(data: MedalNOC[]): MedalNOC[] {
+  const countryMap: Record<string, MedalNOC> = {};
+
+  data.forEach((item) => {
+    const countryKey = item.organisation.description;
+
+    if (!countryMap[countryKey]) {
+      countryMap[countryKey] = { ...item };
+    } else {
+      countryMap[countryKey].gold += item.gold;
+      countryMap[countryKey].silver += item.silver;
+      countryMap[countryKey].bronze += item.bronze;
+      countryMap[countryKey].total += item.total;
+    }
+  });
+
+  return Object.values(countryMap).sort((a, b) => b.gold - a.gold);
+}
 </script>
 
-<template>
-  <div>
-    <div v-for="event in olympic" :key="event.sport + '-' + event.gender">
-      <h1>{{ event.organisation.description }} - {{ event.sport }}</h1>
-      <p>Gold: {{ event.gold }}</p>
-      <p>Silver: {{ event.silver }}</p>
-      <p>Bronze: {{ event.bronze }}</p>
-      <p>Total: {{ event.total }}</p>
-      <p>Rank: {{ event.rank }}</p>
-      <p>Rank Total: {{ event.rankTotal }}</p>
-    </div>
-  </div>
-</template>
+<style scoped>
+.event-container {
+  display: flex;
+  justify-content: center; 
+  align-items: center;     
+  flex-direction: column;  
+  min-height: 100vh;       
+}
+</style>
