@@ -1,10 +1,10 @@
 <template>
-  <div class="country-container flex justify-center items-center flex-wrap">
+  <div class="country-container flex justify-center flex-wrap">
     <CountryCard
       v-for="country in olympic"
       :key="country.organisation.code"
       :country="country"
-      class="flex-grow-0 flex-shrink-0 w-1/5 p-3"
+      class="w-full sm:w-1/2 md:w-1/3 lg:w-1/4 p-3"
     />
   </div>
 </template>

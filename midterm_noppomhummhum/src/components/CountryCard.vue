@@ -8,9 +8,9 @@ defineProps<{
 </script>
 
 <template>
-  <div class="event-card text-center w-[300px] m-[5px]">
+  <div class="event-card text-center w-full p-3">
     <div
-      class="cursor-pointer border border-gray-600 p-8 w-[350px] mb-4 hover:scale-105 hover:shadow-lg"
+      class="cursor-pointer border border-gray-600 p-6 bg-white hover:scale-105 hover:shadow-lg transition-transform duration-300"
     >
       <h2 class="text-xl font-bold mb-4">{{ country.organisation.description }}</h2>
       <p class="mt-2">
