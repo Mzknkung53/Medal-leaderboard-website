@@ -16,10 +16,13 @@ function goToCountryDetail() {
 <template>
   <div class="event-card text-center w-[300px] m-[5px]">
     <div
-      class="ursor-pointer border-4 border-color4 p-6 bg-color2 hover:scale-105 hover:shadow-lg transition-transform duration-300 rounded-lg"
+      class="cursor-pointer border-4 border-color4 p-6 bg-color2 hover:scale-105 hover:shadow-lg transition-transform duration-300 rounded-lg"
       @click="goToCountryDetail"
     >
-      <h2 class="text-xl font-bold mb-4">{{ country.country.name }}</h2> <!-- Display country name -->
+      <div class="flex items-center gap-3 justify-center">
+        <img :src="`https://flagsapi.com/${country.country.iso_alpha_2}/flat/64.png`" alt="Flag of {{ country.country.name }}">
+        <h2 class="text-xl font-bold">{{ country.country.name }}</h2> <!-- Display country name -->
+      </div>
       <p class="mt-2">
         Gold: {{ country.medals.gold }}, 
         Silver: {{ country.medals.silver }}, 
