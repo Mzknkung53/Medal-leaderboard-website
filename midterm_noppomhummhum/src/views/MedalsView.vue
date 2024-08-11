@@ -14,7 +14,7 @@ onMounted(() => {
     .then((response) => {
       const aggregatedData = aggregateByCountry(response.data.results); // Ensure this matches the API response structure
       olympic.value = aggregatedData;
-      numberOfCountries.value = olympic.value.length; // Initialize number of countries
+      numberOfCountries.value = olympic.value.length; // Set number of countries to the total available
     })
     .catch((error) => {
       console.error('There was an error!', error);
@@ -50,18 +50,25 @@ const filteredCountries = computed(() => {
     );
   }
 
-  return filtered.slice(0, numberOfCountries.value);
+  // Ensure the number of countries displayed does not exceed the total number of available countries
+  return filtered.slice(0, Math.min(numberOfCountries.value, filtered.length));
 });
 
 function countrysubmit() {
-  // This function will automatically filter based on searchQuery because of v-model
+  // The filtering is handled automatically by v-model and computed properties
 }
 
 function numberofcountry() {
-  // This function will automatically limit the number of displayed countries
-  // based on the numberOfCountries variable because of v-model.number
+  // The limiting of displayed countries is handled automatically by v-model.number and computed properties
+}
+
+function resetNumberOfCountries() {
+  if (!numberOfCountries.value) {
+    numberOfCountries.value = olympic.value.length;
+  }
 }
 </script>
+
 
 
 <template>
@@ -85,6 +92,7 @@ function numberofcountry() {
           type="number" 
           id="inputData2" 
           v-model.number="numberOfCountries" 
+          @blur="resetNumberOfCountries"
           placeholder="Number of Countries" 
           required
         />
