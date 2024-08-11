@@ -34,12 +34,16 @@ watch(
 </script>
 
 <template>
-  <div>
-    <h1>Country Detail Page</h1>
-    <h1>{{ country?.country.name }}</h1>
-    <p>Gold: {{ country?.medals.gold }}</p>
-    <p>Silver: {{ country?.medals.silver }}</p>
-    <p>Bronze: {{ country?.medals.bronze }}</p>
-    <p>Total: {{ country?.medals.total }}</p>
+  <div class="flex items-center justify-center text-center m-5">
+    <div class=" flex-col ursor-pointer border-4 border-color4 p-6 bg-color2 rounded-lg">
+        <h1 class="font-bold text-[25px]">{{ country?.country.name }}</h1>
+        <div class="flex justify-around items-center space-x-4 mb-4">
+            <p>Gold: {{ country?.medals.gold }}</p>
+            <p>Silver: {{ country?.medals.silver }}</p>
+            <p>Bronze: {{ country?.medals.bronze }}</p>
+        </div>
+        <p>Total: {{ country?.medals.total }}</p>
+    </div>
+    
   </div>
 </template>
