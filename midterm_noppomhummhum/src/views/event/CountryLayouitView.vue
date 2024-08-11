@@ -36,12 +36,14 @@ watch(
 
 <template>
   <div v-if="country">
-    <div class="flex items-center justify-center">
-      <router-link :to="{ name: 'country-detail' }">Details</router-link>
-      |
-      <router-link :to="{name: ''}">Sport</router-link>
+    <div class="flex items-center justify-center m-5 text-lg ">
+      <div class="">
+        <router-link class="hover:text-white" :to="{ name: 'country-detail' }">Details</router-link>
+        |
+        <router-link class="hover:text-white" :to="{name: ''}">Sport</router-link>
+      </div>
     </div>
-    <router-view :country="country"></router-view> <!-- Pass the country as a prop -->
+    <router-view  :country="country"></router-view> <!-- Pass the country as a prop -->
   </div>
 </template>
 
