@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import MedalsView from '@/views/MedalsView.vue'
 import CountryDetailView from '@/views/event/CountryDetailView.vue'
+import CountryLayouitView from '@/views/event/CountryLayouitView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -12,9 +13,16 @@ const router = createRouter({
     },
     {
       path: '/country/:code',
-      name: 'country-detail',
-      component: CountryDetailView,
+      name: 'country-layout',
+      component: CountryLayouitView,
       props: true,
+      children: [
+        {
+          path: '',
+          name: 'country-detail',
+          component: CountryDetailView
+        }
+      ]
     }
   ]
 })
