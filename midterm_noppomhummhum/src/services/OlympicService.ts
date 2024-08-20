@@ -10,11 +10,11 @@ const apiClient = axios.create({
 })
 
 export default {
-  getEvents(perPage: Number, page: Number): Promise<AxiosResponse<Event[]>> {
+  getCountries(perPage: Number, page: Number): Promise<AxiosResponse<Event[]>> {
     return apiClient.get<Event[]>(`/countries?_limit=${perPage}&_page=${page}`)
   },
 
-  getEventById(id: Number): Promise<AxiosResponse<Event>> {
+  getCountrieById(id: Number): Promise<AxiosResponse<Event>> {
     return apiClient.get<Event>(`/countries/${id}`)
   }
 }
