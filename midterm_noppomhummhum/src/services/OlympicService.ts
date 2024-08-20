@@ -1,17 +1,20 @@
-import axios from 'axios'
+import axios, { type AxiosResponse } from 'axios'
 
 const apiClient = axios.create({
-    baseURL: 'https://api.olympics.kevle.xyz',
-    withCredentials: false,
-    headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json'
-    }
+  baseURL: 'https://my-json-server.typicode.com/OwnNUphaT/ProjectDatabase/',
+  withCredentials: false,
+  headers: {
+    Accept: 'application/json',
+    'Content-Type': 'application/json'
+  }
 })
 
-
 export default {
-    getOlympic() {
-        return apiClient.get('/medals')
-    }
+  getEvents(perPage: Number, page: Number): Promise<AxiosResponse<Event[]>> {
+    return apiClient.get<Event[]>(`/countries?_limit=${perPage}&_page=${page}`)
+  },
+
+  getEventById(id: Number): Promise<AxiosResponse<Event>> {
+    return apiClient.get<Event>(`/countries/${id}`)
+  }
 }
