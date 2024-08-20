@@ -9,7 +9,7 @@ const props = defineProps<{
 const router = useRouter();
 
 function goToCountryDetail() {
-  router.push({ name: 'country-detail', params: { code: props.country.country.code } }); // Updated to use the country code
+  router.push({ name: 'country-detail', params: { code: props.country.country.countryName } }); // Updated to use the country code
 }
 </script>
 
@@ -20,15 +20,15 @@ function goToCountryDetail() {
       @click="goToCountryDetail"
     >
       <div class="flex items-center gap-3 justify-center">
-        <img :src="`https://flagsapi.com/${country.country.iso_alpha_2}/flat/64.png`" alt="Flag of {{ country.country.name }}">
-        <h2 class="text-xl font-bold">{{ country.country.name }}</h2> <!-- Display country name -->
+        <img :src="`https://flagsapi.com/${country.country.Alpha2}/flat/64.png`" alt="Flag of {{ country.country.countryName }}">
+        <h2 class="text-xl font-bold">{{ country.country.countryName }}</h2> <!-- Display country name -->
       </div>
-      <p class="mt-2">
-        Gold: {{ country.medals.gold }}, 
+      <!-- <p class="mt-2">
+        Gold: {{ country.medal.gold }}, 
         Silver: {{ country.medals.silver }}, 
         Bronze: {{ country.medals.bronze }}
         <span class="block mt-2">Total: {{ country.medals.total }}</span>
-      </p>
+      </p> -->
     </div>
   </div>
 </template>

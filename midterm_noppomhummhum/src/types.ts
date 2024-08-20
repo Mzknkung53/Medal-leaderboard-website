@@ -1,6 +1,6 @@
 export interface Country {
   countryName: string,
-  Alpha3: string,
+  Alpha2: string,
   detail: {
     capital : string,
     population : string,
@@ -8,8 +8,13 @@ export interface Country {
   }
 }
 
+export interface Result{
+  country: Country,
+  medal: Medals
+}
+
 export interface Medals {
-  Alpha3 : string,
+  Alpha2 : string,
   goldMedals : [
       {
         amount: number,

@@ -1,44 +1,24 @@
 <script setup lang="ts">
 import { onMounted, ref, computed } from 'vue';
 import type { Ref } from 'vue';
-import type { Result } from '../types';  // Import the correct type
+import type { Country } from '../types';  // Import the correct type
 import OlympicService from '../services/OlympicService';
-import CountryCard from '@/components/CountryCard.vue';
 
-const olympic: Ref<Result[]> = ref([]);
+const olympic: Ref<Country[]> = ref([]);
 const searchQuery = ref('');  // Variable to hold the search query
 const numberOfCountries = ref(0); // Initialize with 0 until data is loaded
 
 onMounted(() => {
-  OlympicService.getOlympic()
+  OlympicService.getCountries(15, 1)
     .then((response) => {
-      const aggregatedData = aggregateByCountry(response.data.results); // Ensure this matches the API response structure
-      olympic.value = aggregatedData;
-      numberOfCountries.value = olympic.value.length; // Set number of countries to the total available
+      olympic.value = response.data; // Ensure response.data is an array of Result
+      numberOfCountries.value = olympic.value.length; // Update numberOfCountries with the fetched data length
+      console.log(olympic.value)
     })
     .catch((error) => {
       console.error('There was an error!', error);
     });
 });
-
-function aggregateByCountry(data: Result[]): Result[] {
-  const countryMap: Record<string, Result> = {};
-
-  data.forEach((item) => {
-    const countryKey = item.country.code;
-
-    if (!countryMap[countryKey]) {
-      countryMap[countryKey] = { ...item };
-    } else {
-      countryMap[countryKey].medals.gold += item.medals.gold;
-      countryMap[countryKey].medals.silver += item.medals.silver;
-      countryMap[countryKey].medals.bronze += item.medals.bronze;
-      countryMap[countryKey].medals.total += item.medals.total;
-    }
-  });
-
-  return Object.values(countryMap).sort((a, b) => b.medals.gold - a.medals.gold);
-}
 
 // Computed property to filter countries based on search query and number of countries
 const filteredCountries = computed(() => {
@@ -46,67 +26,30 @@ const filteredCountries = computed(() => {
 
   if (searchQuery.value) {
     filtered = filtered.filter(country =>
-      country.country.name.toLowerCase().includes(searchQuery.value.toLowerCase())
+      country?.countryName?.toLowerCase().includes(searchQuery.value.toLowerCase())
     );
   }
 
   // Ensure the number of countries displayed does not exceed the total number of available countries
   return filtered.slice(0, Math.min(numberOfCountries.value, filtered.length));
 });
-
-function countrysubmit() {
-  // The filtering is handled automatically by v-model and computed properties
-}
-
-function numberofcountry() {
-  // The limiting of displayed countries is handled automatically by v-model.number and computed properties
-}
-
-function resetNumberOfCountries() {
-  if (!numberOfCountries.value) {
-    numberOfCountries.value = olympic.value.length;
-  }
-}
 </script>
 
 
-
 <template>
-  <div class="p-6 min-h-screen">
-    <!-- Search Forms -->
-    <div class="flex justify-center mb-6 space-x-6">
-      <form @submit.prevent="countrysubmit" class="flex items-center space-x-2 bg-white p-2 rounded-lg shadow-md text-gray-700">
-        <input 
-          class="rounded-md border border-gray-300 p-2 w-full max-w-xs"
-          type="text" 
-          id="inputData1"
-          v-model="searchQuery" 
-          placeholder="Country" 
-          required
-        />
-      </form>
-
-      <form @submit.prevent="numberofcountry" class="flex items-center space-x-2 bg-white p-2 rounded-lg shadow-md text-gray-700">
-        <input 
-          class="rounded-md border border-gray-300 p-2 w-full max-w-xs"
-          type="number" 
-          id="inputData2" 
-          v-model.number="numberOfCountries" 
-          @blur="resetNumberOfCountries"
-          placeholder="Number of Countries" 
-          required
-        />
-      </form>
+  <div>
+    <div class="search-bar">
+      <input v-model="searchQuery" type="text" placeholder="Search countries" />
     </div>
 
-    <!-- Country Cards -->
-    <div class="flex justify-center flex-wrap gap-3">
-      <CountryCard
-        v-for="country in filteredCountries"
-        :key="country.country.code"
-        :country="country"
-        class="w-full sm:w-1/2 md:w-1/3 lg:w-1/5 p-3"
-      />
+    <div class="country-list">
+      <div v-for="country in filteredCountries" :key="country?.countryName" class="event-card text-center w-[300px] m-[5px]">
+        <div class="flex items-center gap-3 justify-center">
+          <img v-if="country?.Alpha2" :src="`https://flagsapi.com/${country?.Alpha2}/flat/64.png`" :alt="`Flag of ${country?.countryName}`" />
+          <h2 class="text-xl font-bold">{{ country?.countryName || 'Unknown Country' }}</h2>
+        </div>
+      </div>
     </div>
   </div>
 </template>
+
