@@ -1,23 +1,31 @@
-export interface MedalResults {
-  results: Result[];
-}
-
-export interface Result {
-  country: Country;
-  medals: Medals;
-  rank: number;
-}
-
 export interface Country {
-  code: string;
-  iso_alpha_2: string;
-  iso_alpha_3: string;
-  name: string;
+  countryName: string,
+  Alpha3: string,
+  detail: {
+    capital : string,
+    population : string,
+    area : string
+  }
 }
 
 export interface Medals {
-  bronze: number;
-  gold: number;
-  silver: number;
-  total: number;
+  Alpha3 : string,
+  goldMedals : [
+      {
+        amount: number,
+        sport: string[]
+      }
+  ],
+  silverMedals : [
+      {
+        amount: number,
+        sport: string[]
+      }
+  ],
+  bronzeMedals : [
+      {
+        amount: number,
+        sport: string[]
+      }
+  ]
 }
