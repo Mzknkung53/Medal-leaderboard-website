@@ -10,11 +10,10 @@ const apiClient = axios.create({
 })
 
 export default {
-  getMedals(perPage: Number, page: Number): Promise<AxiosResponse<Event[]>> {
-    return apiClient.get<Event[]>(`/medals?_limit=${perPage}&_page=${page}`)
-  },
-
-  getMedalById(id: Number): Promise<AxiosResponse<Event>> {
-    return apiClient.get<Event>(`/events/${id}`)
-  }
+    getMedals(perPage: number, page: number) {
+      return apiClient.get('/medals?_limit=' + perPage + '&_page=' + page)
+    },
+    getMedalById(id: number) {
+      return apiClient.get(`/medals/${id}`)
+    }
 }
