@@ -40,12 +40,13 @@ const totalMedals = computed(() => {
 </script>
 
 <template>
-  <div class=" columns-2 gap-2 mx-auto w-1/2">
+  <div class=" columns-2 gap-2 mx-auto w-1/2 p-6 rounded-lg bg-white">
     <div>
       <img :src="`https://flagsapi.com/${ country?.alpha2 }/flat/64.png`" alt="Flag of {{ country.country.name }}"/>
       <p>Gold: {{ country?.medals.gold }}</p>
       <p>Silver: {{ country?.medals.silver }}</p>
       <p>Bronze: {{ country?.medals.bronze }}</p>
+      <p>Total: {{ totalMedals }}</p>
     </div>
     <div>
       <p>{{ country?.country }}</p>

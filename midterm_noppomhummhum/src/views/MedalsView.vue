@@ -70,26 +70,21 @@ const sortCountries = computed(() => {
 
 
 <template>
-  <div class="p-6">
-    <div class="mb-4">
-      <input
-        v-model="searchQuery"
-        type="text"
-        placeholder="Search countries..."
-        class="w-full p-2 border border-gray-300 rounded-md shadow-sm"
-      />
-    </div>
+  <div class="p-6 m-6">
     <div class="overflow-x-auto">
       <table class="min-w-full divide-y divide-gray-200">
-        <thead class="bg-gray-50">
+        <thead class="bg-transarant">
           <tr>
-            <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider text-center">
+            <th class="px-6 py-3 text-xs font-medium text-white uppercase tracking-wider text-center">
+              No.
+            </th>
+            <th class="px-6 py-3 text-xs font-medium text-white uppercase tracking-wider text-center">
               Flag
             </th>
-            <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th class="px-6 py-3 text-xs font-medium text-white uppercase tracking-wider">
               Country
             </th>
-            <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th class="px-6 py-3 text-xs font-medium text-white uppercase tracking-wider">
               <div class="flex items-center justify-center">
                 <span>
                   <img src="../assets/gold-medal.png" alt="gold medals" class="w-[24px]">
@@ -97,7 +92,7 @@ const sortCountries = computed(() => {
                 Gold
               </div>
             </th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">
               <div class="flex items-center justify-center">
                 <span>
                   <img src="../assets/silver-medal.png" alt="silver medals" class="w-[24px]">
@@ -106,7 +101,7 @@ const sortCountries = computed(() => {
               </div>
               
             </th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">
               <div class="flex items-center justify-center">
                 <span>
                   <img src="../assets/bronze-medal.png" alt="bronze medals" class="w-[24px]">
@@ -116,8 +111,8 @@ const sortCountries = computed(() => {
             </th>
           </tr>
         </thead>
-        <tbody class="bg-white divide-y divide-gray-200">
-          <CountryCard v-for="country in sortCountries" :key="country.country" :countryData="country" />
+        <tbody class="bg-transaprant divide-y divide-gray-200">
+          <CountryCard  v-for="(country, index) in sortCountries" :key="country.country" :no="index + 1" :countryData="country" />
         </tbody>
       </table>
     </div>

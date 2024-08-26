@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router';
 
 const props = defineProps<{
   countryData: Country;
+  no: number
 }>();
 
 const router = useRouter()
@@ -14,21 +15,24 @@ function goToCountryDetail() {
 </script>
 
 <template>
-  <tr class="hover:bg-gray-100 cursor-pointer text-center" @click="goToCountryDetail">
+  <tr class=" hover:bg-color4 cursor-pointer text-center" @click="goToCountryDetail">
+    <td class="px-6 py-4 text-white">
+      {{ no }}
+    </td>
     <td class="px-6 py-4 flex justify-center items-center">
       <img :src="`https://flagsapi.com/${countryData.alpha2 || 'default'}/flat/64.png`" alt="Flag of {{ countryData.country }}" class="w-12 h-8 object-contain">
     </td>
     <td class="px-6 py-4 whitespace-nowrap">
-      <div class="text-sm font-medium text-gray-900">{{ countryData.country }}</div>
+      <div class="text-sm font-medium text-white">{{ countryData.country }}</div>
     </td>
     <td class="px-6 py-4 whitespace-nowrap">
-      <div class="text-sm text-gray-500">{{ countryData.medals.gold }}</div>
+      <div class="text-sm text-white">{{ countryData.medals.gold }}</div>
     </td>
     <td class="px-6 py-4 whitespace-nowrap">
-      <div class="text-sm text-gray-500">{{ countryData.medals.silver }}</div>
+      <div class="text-sm text-white">{{ countryData.medals.silver }}</div>
     </td>
     <td class="px-6 py-4 whitespace-nowrap">
-      <div class="text-sm text-gray-500">{{ countryData.medals.bronze }}</div>
+      <div class="text-sm text-white">{{ countryData.medals.bronze }}</div>
     </td>
   </tr>
 </template>
