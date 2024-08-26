@@ -13,7 +13,7 @@ import { RouterLink } from 'vue-router';
           :to="{ name: 'medals-view' }"
         >
           <img src="../assets/olympic.png" alt="Medals Icon" class="w-[100px] object-contain" />
-          <p class="ml-5">OYMPIC CHART</p>
+          <p class="ml-5 font-newAmsterdam text-3xl font-normal">OYMPIC CHART</p>
         </RouterLink>
       </div>
       <div class="flex justify-center mt-6 space-x-6">

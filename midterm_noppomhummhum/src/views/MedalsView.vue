@@ -83,18 +83,18 @@ const sortCountries = computed(() => {
   <div class="p-6 m-6">
     <div class="overflow-x-auto">
       <table class="min-w-full divide-y divide-gray-200">
-        <thead class="bg-transarant">
+        <thead class="bg-transarant font-bebasNeue">
           <tr>
-            <th class="px-6 py-3 text-xs font-medium text-white uppercase tracking-wider text-center">
+            <th class="px-6 py-3 text-xl font-medium text-white uppercase tracking-wider text-center">
               No.
             </th>
-            <th class="px-6 py-3 text-xs font-medium text-white uppercase tracking-wider text-center">
+            <th class="px-6 py-3 text-xl font-medium text-white uppercase tracking-wider text-center">
               Flag
             </th>
-            <th class="px-6 py-3 text-xs font-medium text-white uppercase tracking-wider">
+            <th class="px-6 py-3 text-xl font-medium text-white uppercase tracking-wider">
               Country
             </th>
-            <th class="px-6 py-3 text-xs font-medium text-white uppercase tracking-wider">
+            <th class="px-6 py-3 text-xl font-medium text-white uppercase tracking-wider">
               <div class="flex items-center justify-center">
                 <span>
                   <img src="../assets/gold-medal.png" alt="gold medals" class="w-[24px]">
@@ -102,7 +102,7 @@ const sortCountries = computed(() => {
                 Gold
               </div>
             </th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">
+            <th class="px-6 py-3 text-left text-xl font-medium text-white uppercase tracking-wider">
               <div class="flex items-center justify-center">
                 <span>
                   <img src="../assets/silver-medal.png" alt="silver medals" class="w-[24px]">
@@ -111,7 +111,7 @@ const sortCountries = computed(() => {
               </div>
               
             </th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">
+            <th class="px-6 py-3 text-left text-xl font-medium text-white uppercase tracking-wider">
               <div class="flex items-center justify-center">
                 <span>
                   <img src="../assets/bronze-medal.png" alt="bronze medals" class="w-[24px]">

@@ -18,27 +18,42 @@ function loadCountryData(id: number) {
     });
 }
 
+// Helper function to safely parse the route parameter
+function getIdFromRouteParam(param: string | string[]): number | null {
+  if (typeof param === 'string') {
+    const parsedId = parseInt(param, 10);
+    return isNaN(parsedId) ? null : parsedId;
+  }
+  return null;
+}
+
 onMounted(() => {
-  loadCountryData(route.params.code);
+  const id = getIdFromRouteParam(route.params.code);
+  if (id !== null) {
+    loadCountryData(id);
+  }
 });
 
 // Watch for route changes and reload the data
 watch(
   () => route.params.code,
   (newCode) => {
-    loadCountryData(newCode as string);
+    const id = getIdFromRouteParam(newCode);
+    if (id !== null) {
+      loadCountryData(id);
+    }
   }
-);
+)
 </script>
 
 <!-- CountryLayoutView.vue -->
 <template>
   <div v-if="country">
-    <div class="flex items-center justify-center m-5 text-lg ">
-      <div class="">
-        <router-link class="hover:text-white" :to="{ name: 'country-detail', params: { code: route.params.code } }">Details</router-link>
-        |
-        <router-link class="hover:text-white" :to="{ name: 'cheerup', params: { code: route.params.code } }">Cheer Up</router-link>
+    <div class="flex items-center justify-center m-5 font-bebasNeue text-2xl font-normal">
+      <div class="flex gap-3">
+        <router-link class=" text-white hover:text-color-4" :to="{ name: 'country-detail' }">Details</router-link>
+        <div class="text-color4">|</div>
+        <router-link class=" text-white hover:text-color4" :to="{name: ''}">Sport</router-link>
       </div>
     </div>
     <router-view :country="country"></router-view> <!-- Pass the country as a prop -->
