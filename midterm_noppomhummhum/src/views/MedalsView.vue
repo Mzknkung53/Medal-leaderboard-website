@@ -47,8 +47,10 @@ const filteredCountries = computed(() => {
   let filtered = olympic.value;
 
   if (searchQuery.value) {
+    const query = searchQuery.value.toLowerCase();
     filtered = filtered.filter(country =>
-      country.name?.toLowerCase().includes(searchQuery.value.toLowerCase())
+      (country.country?.toLowerCase().includes(query)) ||
+      (country.alpha2?.toLowerCase().includes(query))
     );
   }
 
@@ -104,7 +106,7 @@ const filteredCountries = computed(() => {
           </tr>
         </thead>
         <tbody class="bg-white divide-y divide-gray-200">
-          <CountryCard v-for="country in filteredCountries" :key="country.code" :countryData="country" />
+          <CountryCard v-for="country in filteredCountries" :key="country.country" :countryData="country" />
         </tbody>
       </table>
     </div>
