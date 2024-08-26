@@ -24,9 +24,8 @@ function loadCountries() {
       olympic.value = response.data;
       numberOfCountries.value = olympic.value.length;
       
-      // Check if this is the last page
       if (numberOfCountries.value < itemsPerPage) {
-        LastPage.value = true; // Disable the next button if fewer items are fetched
+        LastPage.value = true; 
       } else {
         LastPage.value = false;
       }
@@ -132,7 +131,8 @@ const filteredCountries = computed(() => {
       <button 
         @click="nextPage"
         :disabled="LastPage"
-        class="px-4 py-2 bg-gray-800 text-white rounded"
+        class="px-4 py-2"
+        :class="LastPage ? 'bg-gray-200 text-gray-800 cursor-not-allowed opacity-50' : 'bg-gray-800 text-white'"
       >
         Next
       </button>
