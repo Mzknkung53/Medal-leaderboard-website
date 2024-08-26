@@ -1,18 +1,24 @@
 <script setup lang="ts">
 import type { Country } from '@/types';
-import { useRouter } from 'vue-router';
+import { useRouter, useRoute } from 'vue-router';
 
 const props = defineProps<{
   countryData: Country;
-  no: number
+  no: number;
 }>();
 
-const router = useRouter()
+const router = useRouter();
+const route = useRoute();
 
 function goToCountryDetail() {
-  router.push({name: 'country-detail', params: { code: props.countryData.id }})
+  router.push({
+    name: 'country-detail',
+    params: { code: props.countryData.id },
+    query: { page: route.query.page || 1 } 
+  });
 }
 </script>
+
 
 <template>
   <tr class=" hover:bg-color4 cursor-pointer text-center" @click="goToCountryDetail">

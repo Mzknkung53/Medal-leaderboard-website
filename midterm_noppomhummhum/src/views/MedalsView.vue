@@ -15,8 +15,13 @@ const itemsPerPage = 5;
 const LastPage = ref(false); 
 
 onMounted(() => {
+  const pageFromQuery = router.currentRoute.value.query.page;
+  if (pageFromQuery) {
+    currentPage.value = parseInt(pageFromQuery as string);
+  }
   loadCountries();
 });
+
 
 function loadCountries() {
   OlympicService.getCountries()
@@ -42,7 +47,7 @@ function nextPage() {
   if (!LastPage.value) {
     currentPage.value += 1;
     loadCountries();
-    router.push(`/page${currentPage.value}`);
+    router.push({ path: `/page${currentPage.value}`, query: { page: currentPage.value } });
   }
 }
 
@@ -50,9 +55,10 @@ function prevPage() {
   if (currentPage.value > 1) {
     currentPage.value -= 1;
     loadCountries();
-    router.push(`/page${currentPage.value}`);
+    router.push({ path: `/page${currentPage.value}`, query: { page: currentPage.value } });
   }
 }
+
 
 const sortCountries = computed(() => {
   let sortCountry = olympic.value;
