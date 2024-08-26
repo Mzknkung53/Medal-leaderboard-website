@@ -20,9 +20,9 @@ function submitCheerUp() {
 </script>
 
 <template>
-  <div class="p-6 m-6">
-    <h2 class="text-2xl mb-4">Cheer Up for {{ countryCode }}</h2>
+  <div class="p-6 m-6 w-1/2 flex flex-col items-center mx-auto">
+    <h2 class="text-3xl mb-4 font-bebasNeue font-normal text-white">Cheer Up for {{ countryCode }}</h2>
     <textarea v-model="cheerUpMessage" class="w-full p-2 border rounded mb-4" rows="4" placeholder="Type your cheer-up message..."></textarea>
-    <button @click="submitCheerUp" class="px-4 py-2 bg-blue-500 text-white rounded">Submit</button>
+    <button @click="submitCheerUp" class="px-4 py-2 bg-color4 text-white font-oswald font-normal text-xl rounded">Submit</button>
   </div>
 </template>

@@ -47,7 +47,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="flex lg:flex-row justify-center items-start mx-auto w-full max-w-[34rem] p-2 bg-spiral-pattern text-white  rounded-lg shadow-lg font-oswald">
+  <div class="flex flex-col justify-center items-start mx-auto w-full max-w-[34rem] p-2 bg-spiral-pattern text-white  rounded-lg shadow-lg font-oswald">
       <div class="flex lg:flex-row justify-center items-start mx-auto w-full max-w-xl p-8 bg-color1 bg-opacity-60  rounded-lg shadow-lg space-y-6 lg:space-y-0 lg:space-x-8">
       <!-- Flag and Medals Column -->
       <div class="flex flex-col items-center lg:items-start space-y-1 ">
@@ -76,6 +76,15 @@ onMounted(() => {
         <p class="text-lg">Area: {{ country?.area }} km²</p>
         <p class="text-lg">Population: {{ country?.population }}</p>
       </div>
+    </div>
+    <!-- Cheer Up Messages Section -->
+    <div class="my-5 p-4 w-full text-md bg-color1 bg-opacity-60 rounded-lg">
+      <h3 class="text-xl text-center font-bebasNeue font-normal mb-4">Cheer Up Messages</h3>
+      <ul>
+        <li v-for="(message, index) in cheerUpMessages" :key="index" class="mt-2 p-2 bg-color1 bg-opacity-60 rounded shadow-sm">
+          {{ message }}
+        </li>
+      </ul>
     </div>
   </div>
 </template>

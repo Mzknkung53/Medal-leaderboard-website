@@ -53,7 +53,7 @@ watch(
       <div class="flex gap-3">
         <router-link class=" text-white hover:text-color-4" :to="{ name: 'country-detail' }">Details</router-link>
         <div class="text-color4">|</div>
-        <router-link class=" text-white hover:text-color4" :to="{name: ''}">Sport</router-link>
+        <router-link class="hover:text-white" :to="{ name: 'cheerup', params: { code: route.params.code } }">Cheer Up</router-link>
       </div>
     </div>
     <router-view :country="country"></router-view> <!-- Pass the country as a prop -->
