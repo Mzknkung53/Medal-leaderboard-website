@@ -1,7 +1,9 @@
-import { createRouter, createWebHistory } from 'vue-router'
-import MedalsView from '@/views/MedalsView.vue'
-import CountryDetailView from '@/views/event/CountryDetailView.vue'
-import CountryLayouitView from '@/views/event/CountryLayoutView.vue'
+// index.ts
+import { createRouter, createWebHistory } from 'vue-router';
+import MedalsView from '@/views/MedalsView.vue';
+import CountryDetailView from '@/views/event/CountryDetailView.vue';
+import CountryLayoutView from '@/views/event/CountryLayoutView.vue';
+import CheerUpView from '@/views/event/CheerUpView.vue';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -20,18 +22,22 @@ const router = createRouter({
     {
       path: '/country/:code',
       name: 'country-layout',
-      component: CountryLayouitView,
+      component: CountryLayoutView,
       props: true,
       children: [
         {
           path: '',
           name: 'country-detail',
           component: CountryDetailView
+        },
+        {
+          path: 'cheerup',
+          name: 'cheerup',
+          component: CheerUpView
         }
       ]
     }
   ]
-})
+});
 
-
-export default router
+export default router;
