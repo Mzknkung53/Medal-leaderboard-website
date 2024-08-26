@@ -53,18 +53,20 @@ function prevPage() {
   }
 }
 
-const filteredCountries = computed(() => {
-  let filtered = olympic.value;
+const sortCountries = computed(() => {
+  let sortCountry = olympic.value;
 
   if (searchQuery.value) {
-    filtered = filtered.filter(country =>
+    sortCountry = sortCountry.filter(country =>
       country.country?.toLowerCase().includes(searchQuery.value.toLowerCase())
     );
   }
 
-  return filtered.slice(0, Math.min(numberOfCountries.value, filtered.length));
+  sortCountry.sort((a, b) => b.medals.gold - a.medals.gold);
+  return sortCountry.slice(0, Math.min(numberOfCountries.value, sortCountry.length));
 });
 </script>
+
 
 <template>
   <div class="p-6">
@@ -114,7 +116,7 @@ const filteredCountries = computed(() => {
           </tr>
         </thead>
         <tbody class="bg-white divide-y divide-gray-200">
-          <CountryCard v-for="country in filteredCountries" :key="country.country" :countryData="country" />
+          <CountryCard v-for="country in sortCountries" :key="country.country" :countryData="country" />
         </tbody>
       </table>
     </div>
