@@ -4,13 +4,14 @@ import { useRouter } from 'vue-router';
 import type { Ref } from 'vue';
 import type { Country } from '../types';  
 import OlympicService from '../services/OlympicService';
+import CountryCard from '@/components/CountryCard.vue';
 
 const router = useRouter();
 const olympic: Ref<Country[]> = ref([]);
 const searchQuery = ref(''); 
 const numberOfCountries = ref(0); 
-const currentPage = ref(1);  // Track the current page
-const itemsPerPage = 15;  // Define the number of items per page
+const currentPage = ref(1);  
+const itemsPerPage = 5;  
 
 onMounted(() => {
   loadCountries();
