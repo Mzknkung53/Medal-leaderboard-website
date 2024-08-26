@@ -1,13 +1,21 @@
 export interface Country {
   id: number,
-  name: string,
-  code: string,
-  pop: string,
-  area: string,
+  country: string,
+  countryDetail: string,
+  alpha2: string,
+  population: number,
+  area: number,
   medals: {
     gold: number,
     silver: number,
     bronze: number,
-    sports: string[] 
-  }
+  },
+  sportsWithMedals: [
+    sport: string,
+    medals: {
+      gold: number,
+      silver: number,
+      bronze: number,
+    }
+  ]
 }

@@ -70,20 +70,36 @@ const filteredCountries = computed(() => {
       <table class="min-w-full divide-y divide-gray-200">
         <thead class="bg-gray-50">
           <tr>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider text-center">
               Flag
             </th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">
               Country
             </th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Gold
+            <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <div class="flex items-center justify-center">
+                <span>
+                  <img src="../assets/gold-medal.png" alt="gold medals" class="w-[24px]">
+                </span>
+                Gold
+              </div>
             </th>
             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Silver
+              <div class="flex items-center justify-center">
+                <span>
+                  <img src="../assets/silver-medal.png" alt="gold medals" class="w-[24px]">
+                </span>
+                Silver
+              </div>
+              
             </th>
             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-              Bronze
+              <div class="flex items-center justify-center">
+                <span>
+                  <img src="../assets/bronze-medal.png" alt="gold medals" class="w-[24px]">
+                </span>
+                Bronze
+              </div>
             </th>
           </tr>
         </thead>
