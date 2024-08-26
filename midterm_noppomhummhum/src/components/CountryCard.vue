@@ -15,22 +15,21 @@ function goToCountryDetail() {
 </script>
 
 <template>
-  <div v-if="countryData" class="event-card text-center w-[300px] m-[5px]">
-    <div
-      class="cursor-pointer border-4 border-color4 p-6 bg-color2 hover:scale-105 hover:shadow-lg transition-transform duration-300 rounded-lg"
-      @click="goToCountryDetail"
-    >
-      <div class="flex items-center gap-3 justify-center">
-        <h2 class="text-xl font-bold">{{ countryData.name }}</h2> <!-- Display country name -->
-      </div>
-      <p class="mt-2">
-        Gold: {{ countryData.medals.gold }},
-        Silver: {{ countryData.medals.silver }}, 
-        Bronze: {{ countryData.medals.bronze }}
-      </p>
-    </div>
-  </div>
-  <div v-else>
-    <p>No data available.</p>
-  </div>
+  <tr class="hover:bg-gray-100 cursor-pointer" @click="goToCountryDetail">
+    <td class="px-6 py-4">
+      <img :src="`https://flagsapi.com/${countryData.code || 'default'}/flat/64.png`" alt="Flag of {{ countryData.name }}" class="w-12 h-8 object-contain">
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap">
+      <div class="text-sm font-medium text-gray-900">{{ countryData.name }}</div>
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap">
+      <div class="text-sm text-gray-500">{{ countryData.medals.gold }}</div>
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap">
+      <div class="text-sm text-gray-500">{{ countryData.medals.silver }}</div>
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap">
+      <div class="text-sm text-gray-500">{{ countryData.medals.bronze }}</div>
+    </td>
+  </tr>
 </template>

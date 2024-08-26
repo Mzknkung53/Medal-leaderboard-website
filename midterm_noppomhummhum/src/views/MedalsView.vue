@@ -68,23 +68,7 @@ const filteredCountries = computed(() => {
           </tr>
         </thead>
         <tbody class="bg-white divide-y divide-gray-200">
-          <tr v-for="country in filteredCountries" :key="country.code" class="hover:bg-gray-100 cursor-pointer">
-            <td class=" px-6 py-4 ">
-              <img :src="`https://flagsapi.com/${country.code || 'default'}/flat/64.png`" alt="Flag of {{ country.name }}" class="w-12 h-8 object-contain">
-            </td>
-            <td class="px-6 py-4 whitespace-nowrap">
-              <div class="text-sm font-medium text-gray-900">{{ country.name }}</div>
-            </td>
-            <td class="px-6 py-4 whitespace-nowrap">
-              <div class="text-sm text-gray-500">{{ country.medals.gold }}</div>
-            </td>
-            <td class="px-6 py-4 whitespace-nowrap">
-              <div class="text-sm text-gray-500">{{ country.medals.silver }}</div>
-            </td>
-            <td class="px-6 py-4 whitespace-nowrap">
-              <div class="text-sm text-gray-500">{{ country.medals.bronze }}</div>
-            </td>
-          </tr>
+          <CountryCard v-for="country in filteredCountries" :key="country.code" :countryData="country" />
         </tbody>
       </table>
     </div>
