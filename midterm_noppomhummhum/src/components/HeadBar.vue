@@ -9,7 +9,7 @@ import { RouterLink } from 'vue-router';
     <div class="text-white font-bold text-m">
       <div class="flex justify-center items-center h-full">
         <RouterLink 
-          class="inline-flex items-center py-2 px-4 rounded-lg shadow-md transition-colors duration-300 bg-white"
+          class="inline-flex items-center py-2 px-4 rounded-lg transition-colors duration-300"
           :to="{ name: 'medals-view' }"
         >
           <img src="../assets/olympic.png" alt="Medals Icon" class="w-[300px] object-contain" />
