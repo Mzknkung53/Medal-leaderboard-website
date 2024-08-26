@@ -1,27 +1,47 @@
 <script setup lang="ts">
 import { onMounted, ref, computed } from 'vue';
+import { useRouter } from 'vue-router';
 import type { Ref } from 'vue';
-import type { Country } from '../types';  // Import the correct type
+import type { Country } from '../types';  
 import OlympicService from '../services/OlympicService';
-import CountryCard from '@/components/CountryCard.vue';
 
+const router = useRouter();
 const olympic: Ref<Country[]> = ref([]);
-const searchQuery = ref('');  // Variable to hold the search query
-const numberOfCountries = ref(0); // Initialize with 0 until data is loaded
+const searchQuery = ref(''); 
+const numberOfCountries = ref(0); 
+const currentPage = ref(1);  // Track the current page
+const itemsPerPage = 15;  // Define the number of items per page
 
 onMounted(() => {
-  OlympicService.getCountries(15, 1)
+  loadCountries();
+});
+
+function loadCountries() {
+  OlympicService.getCountries(itemsPerPage, currentPage.value)
     .then((response) => {
-      olympic.value = response.data; // Ensure response.data is an array of Result
-      numberOfCountries.value = olympic.value.length; // Update numberOfCountries with the fetched data length
+      olympic.value = response.data;
+      numberOfCountries.value = olympic.value.length;
       console.log(olympic.value);
     })
     .catch((error) => {
       console.error('There was an error!', error);
     });
-});
+}
 
-// Computed property to filter countries based on search query and number of countries
+function nextPage() {
+  currentPage.value += 1;
+  loadCountries();
+  router.push(`/page${currentPage.value}`);
+}
+
+function prevPage() {
+  if (currentPage.value > 1) {
+    currentPage.value -= 1;
+    loadCountries();
+    router.push(`/page${currentPage.value}`);
+  }
+}
+
 const filteredCountries = computed(() => {
   let filtered = olympic.value;
 
@@ -31,7 +51,6 @@ const filteredCountries = computed(() => {
     );
   }
 
-  // Ensure the number of countries displayed does not exceed the total number of available countries
   return filtered.slice(0, Math.min(numberOfCountries.value, filtered.length));
 });
 </script>
@@ -88,5 +107,23 @@ const filteredCountries = computed(() => {
         </tbody>
       </table>
     </div>
+    
+    <!-- Pagination Buttons -->
+    <div class="mt-4 flex justify-between">
+      <button 
+        @click="prevPage"
+        :disabled="currentPage === 1"
+        class="px-4 py-2 bg-gray-200 text-gray-800 rounded disabled:opacity-50"
+      >
+        Prev
+      </button>
+      <button 
+        @click="nextPage"
+        class="px-4 py-2 bg-gray-800 text-white rounded"
+      >
+        Next
+      </button>
+    </div>
   </div>
 </template>
+
