@@ -8,13 +8,10 @@ import OlympicService from '@/services/OlympicService';
 const route = useRoute();
 const country = ref<Country | null>(null);
 
-function loadCountryData(code: string) {
-  OlympicService.getCountries(1,1)
+function loadCountryData(id: number) {
+  OlympicService.getCountrieById(id)
     .then((response) => {
-      const countryData = response.data.results.find(
-        (item: Country) => item.code === code
-      );
-      country.value = countryData || null;
+      country.value = response.data
     })
     .catch((error) => {
       console.error('There was an error!', error);
@@ -22,7 +19,7 @@ function loadCountryData(code: string) {
 }
 
 onMounted(() => {
-  loadCountryData(route.params.code as string);
+  loadCountryData(route.params.code);
 });
 
 // Watch for route changes and reload the data

@@ -9,7 +9,7 @@ const props = defineProps<{
 const router = useRouter()
 
 function goToCountryDetail() {
-  router.push({name: 'country-detail', params: { code: props.countryData.country }})
+  router.push({name: 'country-detail', params: { code: props.countryData.id }})
 }
 
 </script>
