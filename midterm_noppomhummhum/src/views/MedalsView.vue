@@ -57,12 +57,9 @@ const sortCountries = computed(() => {
   let sortCountry = olympic.value;
 
   if (searchQuery.value) {
-      (country.country?.toLowerCase().includes(query)) ||
-    const query = searchQuery.value.toLowerCase();
-    filtered = filtered.filter(country =>
-      (country.alpha2?.toLowerCase().includes(query))
     sortCountry = sortCountry.filter(country =>
-      country.country?.toLowerCase().includes(searchQuery.value.toLowerCase())
+      country.country?.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
+      country.alpha2?.toLowerCase().includes(searchQuery.value.toLowerCase())
     );
   }
 
