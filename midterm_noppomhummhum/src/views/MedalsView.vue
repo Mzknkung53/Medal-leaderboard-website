@@ -19,12 +19,12 @@ onMounted(() => {
 });
 
 function loadCountries() {
-  OlympicService.getCountries(itemsPerPage, currentPage.value)
+  OlympicService.getCountries()
     .then((response) => {
       olympic.value = response.data;
       numberOfCountries.value = olympic.value.length;
       
-      if (numberOfCountries.value < itemsPerPage) {
+      if (numberOfCountries.value <= currentPage.value * itemsPerPage) {
         LastPage.value = true; 
       } else {
         LastPage.value = false;
@@ -36,6 +36,7 @@ function loadCountries() {
       console.error('There was an error!', error);
     });
 }
+
 
 function nextPage() {
   if (!LastPage.value) {
@@ -64,8 +65,12 @@ const sortCountries = computed(() => {
   }
 
   sortCountry.sort((a, b) => b.medals.gold - a.medals.gold);
-  return sortCountry.slice(0, Math.min(numberOfCountries.value, sortCountry.length));
+
+  const start = (currentPage.value - 1) * itemsPerPage;
+  const end = start + itemsPerPage;
+  return sortCountry.slice(start, end);
 });
+
 </script>
 
 
@@ -122,7 +127,6 @@ const sortCountries = computed(() => {
       </table>
     </div>
     
-    <!-- Pagination Buttons -->
     <div class="mt-4 flex justify-between">
       <button 
         @click="prevPage"
