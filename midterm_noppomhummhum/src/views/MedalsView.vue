@@ -73,7 +73,6 @@ const sortCountries = computed(() => {
 
 </script>
 
-
 <template>
   <div class="p-6 m-6">
     <div class="overflow-x-auto">
@@ -117,7 +116,12 @@ const sortCountries = computed(() => {
           </tr>
         </thead>
         <tbody class="bg-transaprant divide-y divide-gray-200">
-          <CountryCard  v-for="(country, index) in sortCountries" :key="country.country" :no="index + 1" :countryData="country" />
+          <CountryCard  
+            v-for="(country, index) in sortCountries" 
+            :key="country.country" 
+            :no="(currentPage - 1) * itemsPerPage + index + 1" 
+            :countryData="country" 
+          />
         </tbody>
       </table>
     </div>
