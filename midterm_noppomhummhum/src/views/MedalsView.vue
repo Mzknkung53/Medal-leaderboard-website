@@ -12,6 +12,7 @@ const searchQuery = ref('');
 const numberOfCountries = ref(0); 
 const currentPage = ref(1);  
 const itemsPerPage = 5;  
+const LastPage = ref(false); 
 
 onMounted(() => {
   loadCountries();
@@ -22,6 +23,14 @@ function loadCountries() {
     .then((response) => {
       olympic.value = response.data;
       numberOfCountries.value = olympic.value.length;
+      
+      // Check if this is the last page
+      if (numberOfCountries.value < itemsPerPage) {
+        LastPage.value = true; // Disable the next button if fewer items are fetched
+      } else {
+        LastPage.value = false;
+      }
+
       console.log(olympic.value);
     })
     .catch((error) => {
@@ -30,9 +39,11 @@ function loadCountries() {
 }
 
 function nextPage() {
-  currentPage.value += 1;
-  loadCountries();
-  router.push(`/page${currentPage.value}`);
+  if (!LastPage.value) {
+    currentPage.value += 1;
+    loadCountries();
+    router.push(`/page${currentPage.value}`);
+  }
 }
 
 function prevPage() {
@@ -48,7 +59,7 @@ const filteredCountries = computed(() => {
 
   if (searchQuery.value) {
     filtered = filtered.filter(country =>
-      country.name?.toLowerCase().includes(searchQuery.value.toLowerCase())
+      country.country?.toLowerCase().includes(searchQuery.value.toLowerCase())
     );
   }
 
@@ -87,7 +98,7 @@ const filteredCountries = computed(() => {
             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
               <div class="flex items-center justify-center">
                 <span>
-                  <img src="../assets/silver-medal.png" alt="gold medals" class="w-[24px]">
+                  <img src="../assets/silver-medal.png" alt="silver medals" class="w-[24px]">
                 </span>
                 Silver
               </div>
@@ -96,7 +107,7 @@ const filteredCountries = computed(() => {
             <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
               <div class="flex items-center justify-center">
                 <span>
-                  <img src="../assets/bronze-medal.png" alt="gold medals" class="w-[24px]">
+                  <img src="../assets/bronze-medal.png" alt="bronze medals" class="w-[24px]">
                 </span>
                 Bronze
               </div>
@@ -104,7 +115,7 @@ const filteredCountries = computed(() => {
           </tr>
         </thead>
         <tbody class="bg-white divide-y divide-gray-200">
-          <CountryCard v-for="country in filteredCountries" :key="country.code" :countryData="country" />
+          <CountryCard v-for="country in filteredCountries" :key="country.country" :countryData="country" />
         </tbody>
       </table>
     </div>
@@ -120,6 +131,7 @@ const filteredCountries = computed(() => {
       </button>
       <button 
         @click="nextPage"
+        :disabled="LastPage"
         class="px-4 py-2 bg-gray-800 text-white rounded"
       >
         Next
@@ -127,4 +139,3 @@ const filteredCountries = computed(() => {
     </div>
   </div>
 </template>
-
