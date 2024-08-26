@@ -2,17 +2,17 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import type { Result } from '@/types';
+import type { Country } from '@/types';
 import OlympicService from '@/services/OlympicService';
 
 const route = useRoute();
-const country = ref<Result | null>(null);
+const country = ref<Country | null>(null);
 
 function loadCountryData(code: string) {
-  OlympicService.getOlympic()
+  OlympicService.getCountries(1,1)
     .then((response) => {
       const countryData = response.data.results.find(
-        (item: Result) => item.country.code === code
+        (item: Country) => item.code === code
       );
       country.value = countryData || null;
     })

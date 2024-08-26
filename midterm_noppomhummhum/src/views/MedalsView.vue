@@ -37,15 +37,56 @@ const filteredCountries = computed(() => {
 </script>
 
 <template>
-  <div>
-    <div class="search-bar">
-      <input v-model="searchQuery" type="text" placeholder="Search countries" />
+  <div class="p-6">
+    <div class="mb-4">
+      <input
+        v-model="searchQuery"
+        type="text"
+        placeholder="Search countries..."
+        class="w-full p-2 border border-gray-300 rounded-md shadow-sm"
+      />
     </div>
-
-    <div class="country-list">
-      <div v-for="country in filteredCountries" :key="country?.id" class="event-card text-center w-[300px] m-[5px]">
-        <CountryCard :countryData="country" />
-      </div>
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y divide-gray-200">
+        <thead class="bg-gray-50">
+          <tr>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              Flag
+            </th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              Country
+            </th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              Gold
+            </th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              Silver
+            </th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              Bronze
+            </th>
+          </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-gray-200">
+          <tr v-for="country in filteredCountries" :key="country.code" class="hover:bg-gray-100 cursor-pointer">
+            <td class=" px-6 py-4 ">
+              <img :src="`https://flagsapi.com/${country.code || 'default'}/flat/64.png`" alt="Flag of {{ country.name }}" class="w-12 h-8 object-contain">
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <div class="text-sm font-medium text-gray-900">{{ country.name }}</div>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <div class="text-sm text-gray-500">{{ country.medals.gold }}</div>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <div class="text-sm text-gray-500">{{ country.medals.silver }}</div>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <div class="text-sm text-gray-500">{{ country.medals.bronze }}</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </template>

@@ -35,7 +35,7 @@ watch(
 
 <template>
   <div class="flex items-center justify-center text-center m-5">
-    <div class=" flex-col ursor-pointer border-4 border-color4 p-6 bg-color2 rounded-lg">
+    <div class=" cursor-pointer border-4 border-color4 p-6 bg-color2 rounded-lg">
       <div class="flex items-center gap-3 justify-center">
         <img :src="`https://flagsapi.com/${country?.country.iso_alpha_2}/flat/64.png`" alt="Flag of {{ country.country.name }}">
         <h1 class="font-bold text-[25px]">{{ country?.country.name }}</h1>
