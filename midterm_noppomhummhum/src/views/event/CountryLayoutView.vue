@@ -56,6 +56,6 @@ watch(
         <router-link class="hover:text-white" :to="{ name: 'cheerup', params: { code: route.params.code } }">Cheer Up</router-link>
       </div>
     </div>
-    <router-view :country="country"></router-view> <!-- Pass the country as a prop -->
+    <router-view :country="country"></router-view>
   </div>
 </template>

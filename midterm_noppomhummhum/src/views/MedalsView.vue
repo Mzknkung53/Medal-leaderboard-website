@@ -5,6 +5,7 @@ import type { Ref } from 'vue';
 import type { Country } from '../types';  
 import OlympicService from '../services/OlympicService';
 import CountryCard from '@/components/CountryCard.vue';
+import NetworkError from '../components/NetworkError.vue';
 
 const router = useRouter();
 const olympic: Ref<Country[]> = ref([]);
@@ -13,6 +14,7 @@ const numberOfCountries = ref(0);
 const currentPage = ref(1);  
 const itemsPerPage = 5;  
 const LastPage = ref(false); 
+const networkError = ref(false); 
 
 onMounted(() => {
   const pageFromQuery = router.currentRoute.value.query.page;
@@ -22,26 +24,19 @@ onMounted(() => {
   loadCountries();
 });
 
-
 function loadCountries() {
+  networkError.value = false; 
   OlympicService.getCountries()
     .then((response) => {
       olympic.value = response.data;
       numberOfCountries.value = olympic.value.length;
-      
-      if (numberOfCountries.value <= currentPage.value * itemsPerPage) {
-        LastPage.value = true; 
-      } else {
-        LastPage.value = false;
-      }
-
-      console.log(olympic.value);
+      LastPage.value = numberOfCountries.value <= currentPage.value * itemsPerPage;
     })
     .catch((error) => {
       console.error('There was an error!', error);
+      networkError.value = true; 
     });
 }
-
 
 function nextPage() {
   if (!LastPage.value) {
@@ -58,7 +53,6 @@ function prevPage() {
     router.push({ path: `/page${currentPage.value}`, query: { page: currentPage.value } });
   }
 }
-
 
 const sortCountries = computed(() => {
   let sortCountry = olympic.value;
@@ -81,41 +75,32 @@ const sortCountries = computed(() => {
 
 <template>
   <div class="p-6 m-6">
-    <div class="overflow-x-auto">
+    <div v-if="networkError">
+      <NetworkError /> 
+    </div>
+    <div v-else class="overflow-x-auto">
+      <!-- Your table and pagination code here -->
       <table class="min-w-full divide-y divide-gray-200">
         <thead class="bg-transarant font-bebasNeue">
           <tr>
-            <th class="px-6 py-3 text-xl font-medium text-white uppercase tracking-wider text-center">
-              No.
-            </th>
-            <th class="px-6 py-3 text-xl font-medium text-white uppercase tracking-wider text-center">
-              Flag
-            </th>
-            <th class="px-6 py-3 text-xl font-medium text-white uppercase tracking-wider">
-              Country
-            </th>
+            <th class="px-6 py-3 text-xl font-medium text-white uppercase tracking-wider text-center">No.</th>
+            <th class="px-6 py-3 text-xl font-medium text-white uppercase tracking-wider text-center">Flag</th>
+            <th class="px-6 py-3 text-xl font-medium text-white uppercase tracking-wider">Country</th>
             <th class="px-6 py-3 text-xl font-medium text-white uppercase tracking-wider">
               <div class="flex items-center justify-center">
-                <span>
-                  <img src="../assets/gold-medal.png" alt="gold medals" class="w-[24px]">
-                </span>
+                <span><img src="../assets/gold-medal.png" alt="gold medals" class="w-[24px]"></span>
                 Gold
               </div>
             </th>
             <th class="px-6 py-3 text-left text-xl font-medium text-white uppercase tracking-wider">
               <div class="flex items-center justify-center">
-                <span>
-                  <img src="../assets/silver-medal.png" alt="silver medals" class="w-[24px]">
-                </span>
+                <span><img src="../assets/silver-medal.png" alt="silver medals" class="w-[24px]"></span>
                 Silver
               </div>
-              
             </th>
             <th class="px-6 py-3 text-left text-xl font-medium text-white uppercase tracking-wider">
               <div class="flex items-center justify-center">
-                <span>
-                  <img src="../assets/bronze-medal.png" alt="bronze medals" class="w-[24px]">
-                </span>
+                <span><img src="../assets/bronze-medal.png" alt="bronze medals" class="w-[24px]"></span>
                 Bronze
               </div>
             </th>
@@ -131,8 +116,7 @@ const sortCountries = computed(() => {
         </tbody>
       </table>
     </div>
-    
-    <div class="mt-4 flex justify-between">
+    <div v-if="!networkError" class="mt-4 flex justify-between">
       <button 
         @click="prevPage"
         :disabled="currentPage === 1"
