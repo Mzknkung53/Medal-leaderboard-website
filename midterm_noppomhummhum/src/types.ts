@@ -10,12 +10,12 @@ export interface Country {
     silver: number,
     bronze: number,
   },
-  sportsWithMedals: [
-    sport: string,
+  sportsWithMedals: {
+    sportName: string,
     medals: {
       gold: number,
       silver: number,
       bronze: number,
     }
-  ]
+  }
 }

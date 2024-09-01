@@ -4,6 +4,7 @@ import MedalsView from '@/views/MedalsView.vue';
 import CountryDetailView from '@/views/event/CountryDetailView.vue';
 import CountryLayoutView from '@/views/event/CountryLayoutView.vue';
 import CheerUpView from '@/views/event/CheerUpView.vue';
+import SportView from '@/views/event/SportView.vue';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -34,6 +35,11 @@ const router = createRouter({
           path: 'cheerup',
           name: 'cheerup',
           component: CheerUpView
+        },
+        {
+          path: 'sport',
+          name: 'sport',
+          component: SportView
         }
       ]
     }

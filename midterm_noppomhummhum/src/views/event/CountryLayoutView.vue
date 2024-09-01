@@ -51,11 +51,20 @@ watch(
   <div v-if="country">
     <div class="flex items-center justify-center m-5 font-bebasNeue text-2xl font-normal">
       <div class="flex gap-3">
-        <router-link class=" text-white hover:text-color-4" :to="{ name: 'country-detail' }">Details</router-link>
+        <router-link 
+          :class="[$route.name === 'country-detail' ? 'text-[#4C3BCF] hover:text-white' : 'text-white hover:text-white']" 
+          :to="{ name: 'country-detail' }">Details</router-link>
         <div class="text-color4">|</div>
-        <router-link class="hover:text-white" :to="{ name: 'cheerup', params: { code: route.params.code } }">Cheer Up</router-link>
+        <router-link 
+          :class="[$route.name === 'sport' ? 'text-[#4C3BCF] hover:text-white' : 'text-white hover:text-white']" 
+          :to="{ name: 'sport', params: { code: $route.params.code } }">Sport</router-link>
+        <div class="text-color4">|</div>
+        <router-link 
+          :class="[$route.name === 'cheerup' ? 'text-[#4C3BCF] hover:text-white' : 'text-white hover:text-white']" 
+          :to="{ name: 'cheerup', params: { code: $route.params.code } }">Cheer Up</router-link>
       </div>
     </div>
     <router-view :country="country"></router-view> <!-- Pass the country as a prop -->
   </div>
 </template>
+
