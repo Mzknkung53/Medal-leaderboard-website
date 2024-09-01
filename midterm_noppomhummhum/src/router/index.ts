@@ -1,4 +1,7 @@
+// index.ts
 import { createRouter, createWebHistory } from 'vue-router';
+import NProgress from 'nprogress';
+import 'nprogress/nprogress.css'; 
 import MedalsView from '@/views/MedalsView.vue';
 import CountryDetailView from '@/views/event/CountryDetailView.vue';
 import CountryLayoutView from '@/views/event/CountryLayoutView.vue';
@@ -7,7 +10,7 @@ import NetworkError from '@/components/NetworkError.vue';
 import { useCountryStore } from '@/stores/countryStore'; 
 import OlympicService from '@/services/OlympicService';
 import NotFoundPage from '@/components/NotFoundPage.vue';
-
+import CountrySportView from '@/views/event/CountrySportView.vue';
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -28,20 +31,23 @@ const router = createRouter({
       component: CountryLayoutView,
       props: true,
       beforeEnter: (to) => {
-        const code = parseInt(to.params.code as string, 10);
+        NProgress.start(); 
+
+        const code = parseInt(to.params.code as string);
         const countryStore = useCountryStore();
         return OlympicService.getCountrieById(code)
           .then((response) => {
             countryStore.setCountry(response.data);
+            NProgress.done(); 
           })
           .catch((error) => {
+            NProgress.done(); 
             if (error.response && error.response.status === 404) {
               return {
                 name: 'not-found-page',
                 params: { resource: 'country' }
               };
             } else if (!error.response) {
-              // Handle network error
               return {
                 name: 'network-error'
               };
@@ -58,6 +64,11 @@ const router = createRouter({
           path: 'cheerup',
           name: 'cheerup',
           component: CheerUpView
+        },
+        {
+          path: 'sport',
+          name: 'sport',
+          component: CountrySportView
         }
       ]
     },
@@ -74,8 +85,17 @@ const router = createRouter({
     {
       path: '/:pathMatch(.*)*',
       redirect: '/not-found'
-    }
+    },
   ]
+});
+
+router.beforeEach((to, from, next) => {
+  NProgress.start(); 
+  next();
+});
+
+router.afterEach(() => {
+  NProgress.done(); 
 });
 
 export default router;
