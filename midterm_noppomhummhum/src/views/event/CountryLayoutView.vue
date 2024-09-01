@@ -1,61 +1,48 @@
-<!-- CountryLayoutView.vue -->
+// CountryLayoutView.vue
 <script setup lang="ts">
-import { onMounted, ref, watch } from 'vue';
+import { onMounted, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import type { Country } from '@/types';
-import OlympicService from '@/services/OlympicService';
+import { useCountryStore } from '@/stores/countryStore.ts';
 
 const route = useRoute();
-const country = ref<Country | null>(null);
+const countryStore = useCountryStore();
 
-function loadCountryData(id: number) {
-  OlympicService.getCountrieById(id)
-    .then((response) => {
-      country.value = response.data
-    })
-    .catch((error) => {
-      console.error('There was an error!', error);
-    });
-}
-
-// Helper function to safely parse the route parameter
-function getIdFromRouteParam(param: string | string[]): number | null {
-  if (typeof param === 'string') {
-    const parsedId = parseInt(param, 10);
-    return isNaN(parsedId) ? null : parsedId;
-  }
-  return null;
-}
-
+// onMounted lifecycle hook to fetch data when the component is first mounted
 onMounted(() => {
-  const id = getIdFromRouteParam(route.params.code);
-  if (id !== null) {
-    loadCountryData(id);
+  const code = parseInt(route.params.code as string) ;
+  if (code) {
+    countryStore.fetchCountry(code);
   }
 });
 
 // Watch for route changes and reload the data
 watch(
-  () => route.params.code,
+  () => parseInt(route.params.code as string),
   (newCode) => {
-    const id = getIdFromRouteParam(newCode);
-    if (id !== null) {
-      loadCountryData(id);
+    if (newCode) {
+      countryStore.fetchCountry(newCode);
     }
   }
-)
+);
 </script>
 
-<!-- CountryLayoutView.vue -->
 <template>
-  <div v-if="country">
+  <div v-if="countryStore.error">
+    <h1>{{ countryStore.error }}</h1>
+    <!-- Optionally provide a back button or link to home -->
+    <router-link to="/">Back to Home</router-link>
+  </div>
+  <div v-else-if="countryStore.country">
     <div class="flex items-center justify-center m-5 font-bebasNeue text-2xl font-normal">
       <div class="flex gap-3">
-        <router-link class=" text-white hover:text-color-4" :to="{ name: 'country-detail' }">Details</router-link>
+        <router-link class="text-white hover:text-color-4" :to="{ name: 'country-detail' }">Details</router-link>
         <div class="text-color4">|</div>
         <router-link class="hover:text-white" :to="{ name: 'cheerup', params: { code: route.params.code } }">Cheer Up</router-link>
       </div>
     </div>
-    <router-view :country="country"></router-view> <!-- Pass the country as a prop -->
+    <router-view :country="countryStore.country"></router-view> <!-- Pass the country as a prop -->
+  </div>
+  <div v-else>
+    <p>Loading...</p>
   </div>
 </template>

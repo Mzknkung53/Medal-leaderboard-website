@@ -4,6 +4,8 @@ import MedalsView from '@/views/MedalsView.vue';
 import CountryDetailView from '@/views/event/CountryDetailView.vue';
 import CountryLayoutView from '@/views/event/CountryLayoutView.vue';
 import CheerUpView from '@/views/event/CheerUpView.vue';
+import { useCountryStore } from '@/stores/countryStore'; 
+import OlympicService from '@/services/OlympicService';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -24,6 +26,24 @@ const router = createRouter({
       name: 'country-layout',
       component: CountryLayoutView,
       props: true,
+      beforeEnter: (to) => {
+        const code = parseInt(to.params.code as string);
+        const countryStore = useCountryStore();
+        return OlympicService.getCountrieById(code)
+          .then((response) => {
+            countryStore.setCountry(response.data);
+          })
+          .catch((error) => {
+            if (error.response && error.response.status === 404) {
+              return {
+                name: '404-resource-view',
+                params: { resource: 'country' }
+              };
+            } else {
+              console.log("no network")
+            }
+          });
+      },
       children: [
         {
           path: '',
@@ -36,7 +56,7 @@ const router = createRouter({
           component: CheerUpView
         }
       ]
-    }
+    },
   ]
 });
 
