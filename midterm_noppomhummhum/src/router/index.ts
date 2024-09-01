@@ -4,7 +4,7 @@ import MedalsView from '@/views/MedalsView.vue';
 import CountryDetailView from '@/views/event/CountryDetailView.vue';
 import CountryLayoutView from '@/views/event/CountryLayoutView.vue';
 import CheerUpView from '@/views/event/CheerUpView.vue';
-import NetworkError from '@/views/NetworkError.vue'; // Import the NetworkError component
+import NetworkError from '@/components/NetworkError.vue';
 import { useCountryStore } from '@/stores/countryStore'; 
 import OlympicService from '@/services/OlympicService';
 
@@ -41,6 +41,7 @@ const router = createRouter({
                 params: { resource: 'country' }
               };
             } else if (!error.response) {
+              // Handle network error
               return {
                 name: 'network-error'
               };
