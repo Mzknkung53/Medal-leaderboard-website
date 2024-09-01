@@ -66,6 +66,8 @@ const router = createRouter({
       path:'/not-found',
       name: 'not-found-page',
       component: NotFoundPage
+    },
+    {
       path: '/network-error',
       name: 'network-error',
       component: NetworkError
