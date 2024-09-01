@@ -1,7 +1,7 @@
 // index.ts
 import { createRouter, createWebHistory } from 'vue-router';
 import NProgress from 'nprogress';
-import 'nprogress/nprogress.css'; // Import the CSS for NProgress
+import 'nprogress/nprogress.css'; 
 import MedalsView from '@/views/MedalsView.vue';
 import CountryDetailView from '@/views/event/CountryDetailView.vue';
 import CountryLayoutView from '@/views/event/CountryLayoutView.vue';
@@ -30,17 +30,17 @@ const router = createRouter({
       component: CountryLayoutView,
       props: true,
       beforeEnter: (to) => {
-        NProgress.start(); // Start the progress bar before entering the route
+        NProgress.start(); 
 
         const code = parseInt(to.params.code as string);
         const countryStore = useCountryStore();
         return OlympicService.getCountrieById(code)
           .then((response) => {
             countryStore.setCountry(response.data);
-            NProgress.done(); // Finish the progress bar once data is loaded
+            NProgress.done(); 
           })
           .catch((error) => {
-            NProgress.done(); // Finish the progress bar in case of an error
+            NProgress.done(); 
             if (error.response && error.response.status === 404) {
               return {
                 name: '404-resource-view',
