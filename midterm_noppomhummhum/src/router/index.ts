@@ -1,4 +1,7 @@
+// index.ts
 import { createRouter, createWebHistory } from 'vue-router';
+import NProgress from 'nprogress';
+import 'nprogress/nprogress.css'; // Import the CSS for NProgress
 import MedalsView from '@/views/MedalsView.vue';
 import CountryDetailView from '@/views/event/CountryDetailView.vue';
 import CountryLayoutView from '@/views/event/CountryLayoutView.vue';
@@ -6,7 +9,6 @@ import CheerUpView from '@/views/event/CheerUpView.vue';
 import NetworkError from '@/components/NetworkError.vue';
 import { useCountryStore } from '@/stores/countryStore'; 
 import OlympicService from '@/services/OlympicService';
-import NotFoundPage from '@/components/NotFoundPage.vue';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -28,20 +30,23 @@ const router = createRouter({
       component: CountryLayoutView,
       props: true,
       beforeEnter: (to) => {
-        const code = parseInt(to.params.code as string, 10);
+        NProgress.start(); // Start the progress bar before entering the route
+
+        const code = parseInt(to.params.code as string);
         const countryStore = useCountryStore();
         return OlympicService.getCountrieById(code)
           .then((response) => {
             countryStore.setCountry(response.data);
+            NProgress.done(); // Finish the progress bar once data is loaded
           })
           .catch((error) => {
+            NProgress.done(); // Finish the progress bar in case of an error
             if (error.response && error.response.status === 404) {
               return {
-                name: 'not-found-page',
+                name: '404-resource-view',
                 params: { resource: 'country' }
               };
             } else if (!error.response) {
-              // Handle network error
               return {
                 name: 'network-error'
               };
@@ -62,20 +67,24 @@ const router = createRouter({
       ]
     },
     {
-      path: '/not-found',
-      name: 'not-found-page',
-      component: NotFoundPage
-    },
-    {
       path: '/network-error',
       name: 'network-error',
       component: NetworkError
     },
     {
       path: '/:pathMatch(.*)*',
-      redirect: '/not-found'
+      redirect: '/network-error'
     }
   ]
+});
+
+router.beforeEach((to, from, next) => {
+  NProgress.start(); 
+  next();
+});
+
+router.afterEach(() => {
+  NProgress.done(); 
 });
 
 export default router;
