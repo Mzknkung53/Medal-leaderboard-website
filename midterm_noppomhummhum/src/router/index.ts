@@ -1,4 +1,3 @@
-// index.ts
 import { createRouter, createWebHistory } from 'vue-router';
 import MedalsView from '@/views/MedalsView.vue';
 import CountryDetailView from '@/views/event/CountryDetailView.vue';
@@ -29,7 +28,7 @@ const router = createRouter({
       component: CountryLayoutView,
       props: true,
       beforeEnter: (to) => {
-        const code = parseInt(to.params.code as string);
+        const code = parseInt(to.params.code as string, 10);
         const countryStore = useCountryStore();
         return OlympicService.getCountrieById(code)
           .then((response) => {
@@ -63,7 +62,7 @@ const router = createRouter({
       ]
     },
     {
-      path:'/not-found',
+      path: '/not-found',
       name: 'not-found-page',
       component: NotFoundPage
     },
@@ -74,7 +73,7 @@ const router = createRouter({
     },
     {
       path: '/:pathMatch(.*)*',
-      redirect: '/network-error'
+      redirect: '/not-found'
     }
   ]
 });
