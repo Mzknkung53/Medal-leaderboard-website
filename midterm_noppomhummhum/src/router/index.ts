@@ -1,16 +1,43 @@
-import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
+// index.ts
+import { createRouter, createWebHistory } from 'vue-router';
+import MedalsView from '@/views/MedalsView.vue';
+import CountryDetailView from '@/views/event/CountryDetailView.vue';
+import CountryLayoutView from '@/views/event/CountryLayoutView.vue';
+import CheerUpView from '@/views/event/CheerUpView.vue';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
       path: '/',
-      name: 'home',
-      component: HomeView
+      name: 'medals-view',
+      component: MedalsView
     },
-
+    {
+      path: '/page:pageNumber',
+      name: 'medals-page-view',
+      component: MedalsView,
+      props: true
+    },
+    {
+      path: '/country/:code',
+      name: 'country-layout',
+      component: CountryLayoutView,
+      props: true,
+      children: [
+        {
+          path: '',
+          name: 'country-detail',
+          component: CountryDetailView
+        },
+        {
+          path: 'cheerup',
+          name: 'cheerup',
+          component: CheerUpView
+        }
+      ]
+    }
   ]
-})
+});
 
-export default router
+export default router;

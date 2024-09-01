@@ -1,11 +1,18 @@
 <script setup lang="ts">
+//@ts-ignore
+import HeadBar from '@/components/HeadBar.vue';
+import MedalsView from '@/views/MedalsView.vue'
+import { RouterLink, RouterView } from 'vue-router';
 </script>
 
 <template>
-  <header>
-    <h1 class=" text-red-700">Hello MFK</h1>
-  </header>
-
+  <div class="bg-color1">
+    <header>
+      <HeadBar/>
+    </header>
+    <router-view></router-view>
+  </div>
 </template>
+
 
 
