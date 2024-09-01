@@ -5,6 +5,7 @@ import type { Ref } from 'vue';
 import type { Country } from '../types';  
 import OlympicService from '../services/OlympicService';
 import CountryCard from '@/components/CountryCard.vue';
+import NetworkError from '@/components/NetworkError.vue';
 
 const router = useRouter();
 const olympic: Ref<Country[]> = ref([]);
