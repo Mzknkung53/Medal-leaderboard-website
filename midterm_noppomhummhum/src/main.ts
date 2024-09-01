@@ -7,7 +7,9 @@ import router from './router'
 
 const app = createApp(App)
 
+import { inject } from '@vercel/analytics'
 app.use(createPinia())
 app.use(router)
+inject()
 
 app.mount('#app')
