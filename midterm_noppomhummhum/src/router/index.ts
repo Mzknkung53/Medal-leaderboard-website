@@ -7,6 +7,7 @@ import NetworkError from '@/components/NetworkError.vue';
 import { useCountryStore } from '@/stores/countryStore'; 
 import OlympicService from '@/services/OlympicService';
 import NotFoundPage from '@/components/NotFoundPage.vue';
+import SportTable from '@/components/SportTable.vue';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -58,6 +59,11 @@ const router = createRouter({
           path: 'cheerup',
           name: 'cheerup',
           component: CheerUpView
+        },
+        {
+          path: 'sport',
+          name: 'sport',
+          component: SportTable
         }
       ]
     },
@@ -74,7 +80,8 @@ const router = createRouter({
     {
       path: '/:pathMatch(.*)*',
       redirect: '/not-found'
-    }
+    },
+    
   ]
 });
 
