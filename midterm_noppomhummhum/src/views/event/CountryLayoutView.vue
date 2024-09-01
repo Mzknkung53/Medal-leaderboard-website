@@ -2,7 +2,7 @@
 <script setup lang="ts">
 import { onMounted, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import { useCountryStore } from '@/stores/countryStore.ts';
+import { useCountryStore } from '@/stores/countryStore';
 
 const route = useRoute();
 const countryStore = useCountryStore();
