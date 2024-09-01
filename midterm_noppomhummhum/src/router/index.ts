@@ -6,6 +6,7 @@ import CountryLayoutView from '@/views/event/CountryLayoutView.vue';
 import CheerUpView from '@/views/event/CheerUpView.vue';
 import { useCountryStore } from '@/stores/countryStore'; 
 import OlympicService from '@/services/OlympicService';
+import NotFoundPage from '@/components/NotFoundPage.vue';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -36,7 +37,7 @@ const router = createRouter({
           .catch((error) => {
             if (error.response && error.response.status === 404) {
               return {
-                name: '404-resource-view',
+                name: 'not-found-page',
                 params: { resource: 'country' }
               };
             } else {
@@ -57,6 +58,11 @@ const router = createRouter({
         }
       ]
     },
+    {
+      path:'/not-found',
+      name: 'not-found-page',
+      component: NotFoundPage
+    }
   ]
 });
 
