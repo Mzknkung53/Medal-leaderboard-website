@@ -10,7 +10,7 @@ const countryCode = ref(route.params.code);
 
 function submitCheerUp() {
   // Save the cheer-up message to the localStorage or an API call here
-  const savedMessages = JSON.parse(localStorage.getItem(`cheerup_${countryCode.value}`)) || [];
+  const savedMessages = JSON.parse(localStorage.getItem(`cheerup_${countryCode.value}`) || '[]') ;
   savedMessages.push(cheerUpMessage.value);
   localStorage.setItem(`cheerup_${countryCode.value}`, JSON.stringify(savedMessages));
 

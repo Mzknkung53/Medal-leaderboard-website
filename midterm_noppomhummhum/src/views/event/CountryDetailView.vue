@@ -41,7 +41,7 @@ const totalMedals = computed(() => {
 const cheerUpMessages = ref<string[]>([]);
 
 onMounted(() => {
-  const messages = JSON.parse(localStorage.getItem(`cheerup_${route.params.code}`)) || [];
+  const messages = JSON.parse(localStorage.getItem(`cheerup_${route.params.code}`) || "[]");
   cheerUpMessages.value = messages;
 });
 </script>
