@@ -1,8 +1,8 @@
 {
-    "routes": [
+    "rewrites": [
       {
-        "src": "/(.*)",
-        "dest": "text/index.html"
+        "source": "/(.*)",
+        "destination": "text/index.html"
       }
     ]
   }
