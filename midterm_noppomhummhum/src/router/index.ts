@@ -10,7 +10,7 @@ import NetworkError from '@/components/NetworkError.vue';
 import { useCountryStore } from '@/stores/countryStore'; 
 import OlympicService from '@/services/OlympicService';
 import NotFoundPage from '@/components/NotFoundPage.vue';
-import SportTable from '@/components/SportTable.vue';
+import CountrySportView from '@/views/event/CountrySportView.vue';
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -68,7 +68,7 @@ const router = createRouter({
         {
           path: 'sport',
           name: 'sport',
-          component: SportTable
+          component: CountrySportView
         }
       ]
     },

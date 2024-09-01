@@ -4,67 +4,57 @@ import { onMounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import type { Country } from '@/types';
 import OlympicService from '@/services/OlympicService';
+import { useCountryStore } from '@/stores/countryStore';
 
 const route = useRoute();
-const country = ref<Country | null>(null);
-
-function loadCountryData(id: number) {
-  OlympicService.getCountrieById(id)
-    .then((response) => {
-      country.value = response.data
-    })
-    .catch((error) => {
-      console.error('There was an error!', error);
-    });
-}
-
-// Helper function to safely parse the route parameter
-function getIdFromRouteParam(param: string | string[]): number | null {
-  if (typeof param === 'string') {
-    const parsedId = parseInt(param, 10);
-    return isNaN(parsedId) ? null : parsedId;
-  }
-  return null;
-}
+const countryStore = useCountryStore();
 
 onMounted(() => {
-  const id = getIdFromRouteParam(route.params.code);
-  if (id !== null) {
-    loadCountryData(id);
+  const code = parseInt(route.params.code as string);
+  if (!isNaN(code)) {
+    countryStore.fetchCountry(code);
   }
 });
 
 // Watch for route changes and reload the data
 watch(
-  () => route.params.code,
+  () => parseInt(route.params.code as string),
   (newCode) => {
-    const id = getIdFromRouteParam(newCode);
-    if (id !== null) {
-      loadCountryData(id);
+    if (!isNaN(newCode)) {
+      countryStore.fetchCountry(newCode);
     }
   }
-)
+);
 </script>
 
-<!-- CountryLayoutView.vue -->
 <template>
-  <div v-if="country">
+  <div v-if="countryStore.error">
+    <h1>{{ countryStore.error }}</h1>
+    <!-- Optionally provide a back button or link to home -->
+    <router-link to="/">Back to Home</router-link>
+  </div>
+  <div v-else-if="countryStore.country">
     <div class="flex items-center justify-center m-5 font-bebasNeue text-2xl font-normal">
       <div class="flex gap-3">
-        <router-link 
-          :class="[$route.name === 'country-detail' ? 'text-[#4C3BCF] hover:text-white' : 'text-white hover:text-white']" 
-          :to="{ name: 'country-detail' }">Details</router-link>
+        <router-link
+          :class="[$route.name === 'country-detail' ? 'text-[#4C3BCF] hover:text-white' : 'text-white hover:text-[#4C3BCF]']"
+          :to="{ name: 'country-detail' }"
+        >Details</router-link>
         <div class="text-color4">|</div>
-        <router-link 
-          :class="[$route.name === 'sport' ? 'text-[#4C3BCF] hover:text-white' : 'text-white hover:text-white']" 
-          :to="{ name: 'sport', params: { code: $route.params.code } }">Sport</router-link>
+        <router-link
+          :class="[$route.name === 'sport' ? 'text-[#4C3BCF] hover:text-white' : 'text-white hover:text-[#4C3BCF]']"
+          :to="{ name: 'sport' }"
+        >Sports</router-link>
         <div class="text-color4">|</div>
-        <router-link 
-          :class="[$route.name === 'cheerup' ? 'text-[#4C3BCF] hover:text-white' : 'text-white hover:text-white']" 
-          :to="{ name: 'cheerup', params: { code: $route.params.code } }">Cheer Up</router-link>
+        <router-link
+          :class="[$route.name === 'cheerup' ? 'text-[#4C3BCF] hover:text-white' : 'text-white hover:text-[#4C3BCF]']"
+          :to="{ name: 'cheerup', params: { code: route.params.code } }"
+        >Cheer Up</router-link>
       </div>
     </div>
-    <router-view :country="country"></router-view> <!-- Pass the country as a prop -->
+    <router-view :country="countryStore.country"></router-view> <!-- Pass the country as a prop -->
+  </div>
+  <div v-else>
+    <p>Loading...</p>
   </div>
 </template>
-
