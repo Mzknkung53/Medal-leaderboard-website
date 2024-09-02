@@ -15,6 +15,11 @@ import { RouterLink } from 'vue-router';
           <img src="../assets/olympic.png" alt="Medals Icon" class="w-[100px] object-contain" />
           <p class="ml-5 font-newAmsterdam text-3xl font-normal">OYMPIC CHART</p>
         </RouterLink>
+        <div>
+          <RouterLink :to="{name: 'about-us-page'}">
+            <p class="pr-5 font-newAmsterdam text-xl font-normal">About Us</p>
+          </RouterLink>
+        </div>
       </div>
       <div class="flex justify-center mt-6 space-x-6">
 
