@@ -1,20 +1,20 @@
 <script setup lang="ts">
-import { onMounted, ref, computed } from 'vue';
+import { onMounted, ref, computed, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import type { Ref } from 'vue';
-import type { Country } from '../types';  
+import type { Country } from '../types';
 import OlympicService from '../services/OlympicService';
 import CountryCard from '@/components/CountryCard.vue';
 import NetworkError from '@/components/NetworkError.vue';
 
 const router = useRouter();
 const olympic: Ref<Country[]> = ref([]);
-const searchQuery = ref(''); 
-const numberOfCountries = ref(0); 
-const currentPage = ref(1);  
-const itemsPerPage = 5;  
-const LastPage = ref(false); 
-const networkError = ref(false); 
+const searchQuery = ref('');
+const numberOfCountries = ref(0);
+const currentPage = ref(1);
+const itemsPerPage = ref(5); // Now reactive to allow dynamic adjustment
+const LastPage = ref(false);
+const networkError = ref(false);
 
 onMounted(() => {
   const pageFromQuery = router.currentRoute.value.query.page;
@@ -25,16 +25,16 @@ onMounted(() => {
 });
 
 function loadCountries() {
-  networkError.value = false; 
+  networkError.value = false;
   OlympicService.getCountries()
     .then((response) => {
       olympic.value = response.data;
       numberOfCountries.value = olympic.value.length;
-      LastPage.value = numberOfCountries.value <= currentPage.value * itemsPerPage;
+      LastPage.value = numberOfCountries.value <= currentPage.value * itemsPerPage.value;
     })
     .catch((error) => {
       console.error('There was an error!', error);
-      networkError.value = true; 
+      networkError.value = true;
     });
 }
 
@@ -66,22 +66,35 @@ const sortCountries = computed(() => {
 
   sortCountry.sort((a, b) => b.medals.gold - a.medals.gold);
 
-  const start = (currentPage.value - 1) * itemsPerPage;
-  const end = start + itemsPerPage;
+  const start = (currentPage.value - 1) * itemsPerPage.value;
+  const end = start + itemsPerPage.value;
   return sortCountry.slice(start, end);
 });
 
+// Watch for changes in itemsPerPage and reset the current page to 1
+watch(itemsPerPage, () => {
+  currentPage.value = 1;
+  loadCountries();
+});
 </script>
 
 <template>
   <div class="p-6 m-6">
     <div v-if="networkError">
-      <NetworkError /> 
+      <NetworkError />
     </div>
     <div v-else class="overflow-x-auto">
+      <!-- Items per page dropdown -->
+      <div class="flex justify-between items-center mb-4">
+        <label for="itemsPerPage" class="text-white text-xl">Countries per page:</label>
+        <select id="itemsPerPage" v-model="itemsPerPage" class="px-4 py-2 rounded">
+          <option v-for="num in [5, 10, 15]" :key="num" :value="num">{{ num }}</option>
+        </select>
+      </div>
+
       <!-- Your table and pagination code here -->
       <table class="min-w-full divide-y divide-gray-200">
-        <thead class="bg-transarant font-bebasNeue">
+        <thead class="bg-transparent font-bebasNeue">
           <tr>
             <th class="px-6 py-3 text-xl font-medium text-white uppercase tracking-wider text-center">No.</th>
             <th class="px-6 py-3 text-xl font-medium text-white uppercase tracking-wider text-center">Flag</th>
@@ -106,7 +119,7 @@ const sortCountries = computed(() => {
             </th>
           </tr>
         </thead>
-        <tbody class="bg-transaprant divide-y divide-gray-200">
+        <tbody class="bg-transparent divide-y divide-gray-200">
           <CountryCard  
             v-for="(country, index) in sortCountries" 
             :key="country.country" 
