@@ -11,7 +11,7 @@ import { useCountryStore } from '@/stores/countryStore';
 import OlympicService from '@/services/OlympicService';
 import NotFoundPage from '@/components/NotFoundPage.vue';
 import CountrySportView from '@/views/event/CountrySportView.vue';
-import AboutUsPage from '@/views/AboutUsPage.vue';
+import AboutUsPage from '@/views/AboutUsPage.vue'
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
