@@ -133,7 +133,7 @@ watch(itemsPerPage, () => {
       <button 
         @click="prevPage"
         :disabled="currentPage === 1"
-        class="px-4 py-2 bg-gray-200 text-gray-800 rounded disabled:opacity-50"
+        class="px-4 py-2 bg-white text-gray-800 rounded disabled:opacity-50"
       >
         Prev
       </button>
@@ -141,7 +141,7 @@ watch(itemsPerPage, () => {
         @click="nextPage"
         :disabled="LastPage"
         class="px-4 py-2"
-        :class="LastPage ? 'bg-gray-200 text-gray-800 cursor-not-allowed opacity-50' : 'bg-gray-800 text-white'"
+        :class="LastPage ? 'bg-gray-200 rounded-lg text-gray-800 cursor-not-allowed opacity-50' : 'bg-color4 rounded-lg text-white'"
       >
         Next
       </button>
