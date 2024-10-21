@@ -1,21 +1,14 @@
+export interface SportMedal {
+  sportId: number;       
+  sportName: string;     
+  medalType: 'GOLD' | 'SILVER' | 'BRONZE'; 
+  medalCount: number;    
+}
+
 export interface Country {
-  id: number,
-  country: string,
-  countryDetail: string,
-  alpha2: string,
-  population: number,
-  area: number,
-  medals: {
-    gold: number,
-    silver: number,
-    bronze: number,
-  },
-  sportsWithMedals: {
-    sport: string,
-    medals: {
-      gold: number,
-      silver: number,
-      bronze: number,
-    }
-  }[];
+  countryId: number;           
+  countryName: string;        
+  countryCode: string;         
+  countryDescription: string;  
+  sportMedals: SportMedal[];   
 }
