@@ -12,7 +12,7 @@ const olympic: Ref<Country[]> = ref([]);
 const searchQuery = ref('');
 const numberOfCountries = ref(0);
 const currentPage = ref(1);
-const itemsPerPage = ref(5); // Now reactive to allow dynamic adjustment
+const itemsPerPage = ref(5); 
 const LastPage = ref(false);
 const networkError = ref(false);
 
@@ -54,17 +54,26 @@ function prevPage() {
   }
 }
 
+// Helper function to sum medals by type
+function getMedalCount(country: Country, medalType: 'GOLD' | 'SILVER' | 'BRONZE'): number {
+  return country.sportMedals
+    .filter((medal) => medal.medalType === medalType)
+    .reduce((total, medal) => total + medal.medalCount, 0);
+}
+
+// Computed property to sort countries based on gold medals
 const sortCountries = computed(() => {
   let sortCountry = olympic.value;
 
   if (searchQuery.value) {
     sortCountry = sortCountry.filter(country =>
-      country.country?.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
-      country.alpha2?.toLowerCase().includes(searchQuery.value.toLowerCase())
+      country.countryName?.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
+      country.countryCode?.toLowerCase().includes(searchQuery.value.toLowerCase())
     );
   }
 
-  sortCountry.sort((a, b) => b.medals.gold - a.medals.gold);
+  // Sort based on the total gold medals
+  sortCountry.sort((a, b) => getMedalCount(b, 'GOLD') - getMedalCount(a, 'GOLD'));
 
   const start = (currentPage.value - 1) * itemsPerPage.value;
   const end = start + itemsPerPage.value;
@@ -77,6 +86,7 @@ watch(itemsPerPage, () => {
   loadCountries();
 });
 </script>
+
 
 <template>
   <div class="p-6 m-6">
@@ -122,7 +132,7 @@ watch(itemsPerPage, () => {
         <tbody class="bg-transparent divide-y divide-gray-200">
           <CountryCard  
             v-for="(country, index) in sortCountries" 
-            :key="country.country" 
+            :key="country.countryName" 
             :no="(currentPage - 1) * itemsPerPage + index + 1" 
             :countryData="country" 
           />
