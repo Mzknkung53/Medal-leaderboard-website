@@ -22,7 +22,6 @@ function goToCountryDetail() {
     name: 'country-detail',
     params: { code: props.countryData.countryId },
     query: { page: route.query.page || 1 },
-    query: { page: route.query.page || 1 } 
   });
 }
 
@@ -46,9 +45,6 @@ const totalBronzeMedals = computed(() => {
       {{ no }}
     </td>
     <td class="px-6 py-4 flex justify-center items-center">
-      <img :src="`https://flagsapi.com/${countryData.countryCode || 'default'}/flat/64.png`" 
-           alt="Flag of {{ countryData.countryName }}" 
-           class="w-12 h-8 object-contain" />
       <img :src="`https://flagsapi.com/${countryData.countryCode || 'default'}/flat/64.png`" alt="Flag of {{ countryData.country }}" class="w-12 h-8 object-contain">
     </td>
     <td class="px-6 py-4 whitespace-nowrap">
