@@ -11,11 +11,7 @@ const props = defineProps<{
 const router = useRouter();
 const route = useRoute();
 
-function getMedalCount(medalType: 'GOLD' | 'SILVER' | 'BRONZE'): number {
-  return props.countryData.sportMedals
-    .filter((medal) => medal.medalType === medalType)
-    .reduce((total, medal) => total + medal.medalCount, 0);
-}
+
 
 function goToCountryDetail() {
   router.push({

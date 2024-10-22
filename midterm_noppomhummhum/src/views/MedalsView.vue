@@ -12,7 +12,7 @@ const olympic: Ref<Country[]> = ref([]);
 const searchQuery = ref('');
 const numberOfCountries = ref(0);
 const currentPage = ref(1);
-const itemsPerPage = ref(5); 
+const itemsPerPage = 5; 
 const LastPage = ref(false);
 const networkError = ref(false);
 
@@ -85,7 +85,6 @@ const sortCountries = computed(() => {
   }
 
   // Sort based on the total gold medals
-  sortCountry.sort((a, b) => getMedalCount(b, 'GOLD') - getMedalCount(a, 'GOLD'));
   sortCountry.sort((a, b) => b.sportMedals.goldMedalCount - a.sportMedals.goldMedalCount);
 
   // Paginate the data using currentPage and itemsPerPage
