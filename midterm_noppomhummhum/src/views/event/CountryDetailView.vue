@@ -8,14 +8,22 @@ const countryStore = useCountryStore();
 
 const country = computed(() => countryStore.country);
 
-function getMedalCount(medalType: 'GOLD' | 'SILVER' | 'BRONZE'): number {
-  return country.value?.sportMedals
-    .filter((medal) => medal.medalType === medalType)
-    .reduce((total, medal) => total + medal.medalCount, 0) || 0;
-}
+// Compute medals and total medals based on the country data
+// Calculate total medals
+const totalGoldMedals = computed(() => {
+  return country.value?.sportMedals?.reduce((total, sport) => total + sport.goldMedalCount, 0) || 0;
+});
+
+const totalSilverMedals = computed(() => {
+  return country.value?.sportMedals?.reduce((total, sport) => total + sport.silverMedalCount, 0) || 0;
+});
+
+const totalBronzeMedals = computed(() => {
+  return country.value?.sportMedals?.reduce((total, sport) => total + sport.bronzeMedalCount, 0) || 0;
+});
 
 const totalMedals = computed(() => {
-  return getMedalCount('GOLD') + getMedalCount('SILVER') + getMedalCount('BRONZE');
+  return totalGoldMedals.value + totalSilverMedals.value + totalBronzeMedals.value;
 });
 
 // Cheer up messages from local storage
@@ -27,39 +35,41 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="flex flex-col justify-center items-start mx-auto w-full max-w-[34rem] p-4 sm:p-6 bg-spiral-pattern text-white rounded-lg shadow-lg font-oswald">
-    <div class="flex flex-col lg:flex-row justify-center items-center lg:items-start mx-auto w-full bg-color1 bg-opacity-60 rounded-lg shadow-lg space-y-6 lg:space-y-0 lg:space-x-8 p-4 sm:p-8">
+  <div class="flex flex-col justify-center items-start mx-auto w-full max-w-[34rem] p-2 bg-spiral-pattern text-white rounded-lg shadow-lg font-oswald">
+    <div class="flex lg:flex-row justify-center items-start mx-auto w-full max-w-xl p-8 bg-color1 bg-opacity-60 rounded-lg shadow-lg space-y-6 lg:space-y-0 lg:space-x-8">
+      
       <!-- Flag and Medals Column -->
       <div class="flex flex-col items-center lg:items-start space-y-1">
-        <img :src="`https://flagsapi.com/${country?.countryCode}/flat/64.png`" 
-             alt="Flag of {{ country?.countryName }}" 
-             class="w-16 h-16 sm:w-24 sm:h-24 object-contain" />
-        <div class="text-base sm:text-lg font-semibold space-y-4">
+        <img 
+          :src="`https://flagsapi.com/${country?.countryCode}/flat/64.png`" 
+          :alt="`Flag of ${country?.countryName}`" 
+          class="w-24 h-24 object-contain" 
+        />
+        <div class="text-lg font-semibold space-y-4">
           <span class="flex gap-1">
-            <img src="../../assets/gold-medal.png" alt="gold medals" class="w-5 h-5 sm:w-[24px] sm:h-[24px]" />
-            <p>{{ getMedalCount('GOLD') }}</p>
+            <img src="../../assets/gold-medal.png" alt="gold medals" class="w-[24px]" />
+            <p>{{ totalGoldMedals }}</p>
           </span>
           <span class="flex gap-1">
-            <img src="../../assets/silver-medal.png" alt="silver medals" class="w-5 h-5 sm:w-[24px] sm:h-[24px]" />
-            <p>{{ getMedalCount('SILVER') }}</p>
+            <img src="../../assets/silver-medal.png" alt="silver medals" class="w-[24px]" />
+            <p>{{ totalSilverMedals }}</p>
           </span>
           <span class="flex gap-1">
-            <img src="../../assets/bronze-medal.png" alt="bronze medals" class="w-5 h-5 sm:w-[24px] sm:h-[24px]" />
-            <p>{{ getMedalCount('BRONZE') }}</p>
+            <img src="../../assets/bronze-medal.png" alt="bronze medals" class="w-[24px]" />
+            <p>{{ totalBronzeMedals }}</p>
           </span>
           <p class="text-lg sm:text-xl font-bebasNeue font-normal">Total: {{ totalMedals }}</p>
         </div>
       </div>
 
       <!-- Country Details Column -->
-      <div class="flex flex-col items-center lg:items-start justify-center space-y-3 lg:w-1/2 pt-3">
-        <p class="text-2xl sm:text-3xl font-bebasNeue font-normal text-center lg:text-left">
-          {{ country?.countryName }}
-        </p>
-        <p class="text-gray-400 text-center lg:text-left">{{ country?.countryDescription }}</p>
+      <div class="flex flex-col items-start justify-center lg:items-start space-y-3 lg:w-1/2 pt-3">
+        <p class="text-3xl font-bebasNeue font-normal">{{ country?.countryName }}</p>
+        <p class="text-gray-400">{{ country?.countryDescription }}</p>
       </div>
+      
     </div>
-
+    
     <!-- Cheer Up Messages Section -->
     <div class="mt-6 p-4 w-full text-base sm:text-md bg-color1 bg-opacity-60 rounded-lg">
       <h3 class="text-lg sm:text-xl text-center font-bebasNeue font-normal mb-4">Cheer Up Messages</h3>

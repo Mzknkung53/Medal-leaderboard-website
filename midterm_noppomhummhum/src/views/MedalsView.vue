@@ -74,6 +74,7 @@ const sortCountries = computed(() => {
 
   // Sort based on the total gold medals
   sortCountry.sort((a, b) => getMedalCount(b, 'GOLD') - getMedalCount(a, 'GOLD'));
+  sortCountry.sort((a, b) => b.sportMedals.goldMedalCount - a.sportMedals.goldMedalCount);
 
   const start = (currentPage.value - 1) * itemsPerPage.value;
   const end = start + itemsPerPage.value;
