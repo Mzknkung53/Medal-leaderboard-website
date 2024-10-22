@@ -10,8 +10,13 @@ const apiClient = axios.create({
 });
 
 export default {
-  getCountries() {
-    return apiClient.get('/countries');
+  getCountries(page = 1, limit = 5) {
+    return apiClient.get(`/countries`, {
+      params: {
+        _limit: limit,
+        _page: page,
+      },
+    });
   },
   getCountrieById(id: number) {
     return apiClient.get(`/countries/${id}`);

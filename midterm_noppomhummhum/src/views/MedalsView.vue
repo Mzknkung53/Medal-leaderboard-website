@@ -29,14 +29,32 @@ function loadCountries() {
   OlympicService.getCountries()
     .then((response) => {
       olympic.value = response.data;
-      numberOfCountries.value = olympic.value.length;
-      LastPage.value = numberOfCountries.value <= currentPage.value * itemsPerPage;
+      const totalCount = response.headers['x-total-count'];
+      // Ensure we parse and store the total count correctly
+      if (totalCount) {
+        numberOfCountries.value = parseInt(totalCount, 10);
+        console.log("Total countries available:", numberOfCountries.value); // Debugging: Log total count
+      } else {
+        console.error('x-total-count header is missing or invalid');
+        numberOfCountries.value = 0;
+      }
+
+      // Calculate LastPage based on total countries and items per page
+      LastPage.value = (currentPage.value * itemsPerPage) >= numberOfCountries.value;
+      
+      console.log("Countries fetched:", olympic.value.length); // Debugging: Track fetched data
+      console.log("LastPage value:", LastPage.value); // Debugging: Track LastPage state
     })
     .catch((error) => {
       console.error('There was an error!', error);
-      networkError.value = true; 
+      networkError.value = true;
     });
 }
+
+
+const totalPages = computed(() => {
+  return Math.ceil(numberOfCountries.value / itemsPerPage);
+});
 
 function nextPage() {
   if (!LastPage.value) {
@@ -46,6 +64,7 @@ function nextPage() {
   }
 }
 
+
 function prevPage() {
   if (currentPage.value > 1) {
     currentPage.value -= 1;
@@ -53,6 +72,7 @@ function prevPage() {
     router.push({ path: `/page${currentPage.value}`, query: { page: currentPage.value } });
   }
 }
+
 
 const sortCountries = computed(() => {
   let sortCountry = olympic.value;
@@ -66,10 +86,12 @@ const sortCountries = computed(() => {
 
   sortCountry.sort((a, b) => b.sportMedals.goldMedalCount - a.sportMedals.goldMedalCount);
 
+  // Paginate the data using currentPage and itemsPerPage
   const start = (currentPage.value - 1) * itemsPerPage;
   const end = start + itemsPerPage;
   return sortCountry.slice(start, end);
 });
+
 
 </script>
 
@@ -126,7 +148,7 @@ const sortCountries = computed(() => {
       </button>
       <button 
         @click="nextPage"
-        :disabled="LastPage"
+        :disabled="currentPage === totalPages"
         class="px-4 py-2"
         :class="LastPage ? 'bg-gray-200 text-gray-800 cursor-not-allowed opacity-50' : 'bg-gray-800 text-white'"
       >
