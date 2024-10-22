@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Country } from '@/types';
+import { computed } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 
 const props = defineProps<{
@@ -13,10 +14,23 @@ const route = useRoute();
 function goToCountryDetail() {
   router.push({
     name: 'country-detail',
-    params: { code: props.countryData.id },
+    params: { code: props.countryData.countryId },
     query: { page: route.query.page || 1 } 
   });
 }
+
+// Calculate total medals
+const totalGoldMedals = computed(() => {
+  return props.countryData.sportMedals?.reduce((total, sport) => total + sport.goldMedalCount, 0);
+});
+
+const totalSilverMedals = computed(() => {
+  return props.countryData.sportMedals?.reduce((total, sport) => total + sport.silverMedalCount, 0);
+});
+
+const totalBronzeMedals = computed(() => {
+  return props.countryData.sportMedals?.reduce((total, sport) => total + sport.bronzeMedalCount, 0);
+});
 </script>
 
 
@@ -26,19 +40,19 @@ function goToCountryDetail() {
       {{ no }}
     </td>
     <td class="px-6 py-4 flex justify-center items-center">
-      <img :src="`https://flagsapi.com/${countryData.alpha2 || 'default'}/flat/64.png`" alt="Flag of {{ countryData.country }}" class="w-12 h-8 object-contain">
+      <img :src="`https://flagsapi.com/${countryData.countryCode || 'default'}/flat/64.png`" alt="Flag of {{ countryData.country }}" class="w-12 h-8 object-contain">
     </td>
     <td class="px-6 py-4 whitespace-nowrap">
-      <div class="text-md font-medium text-white">{{ countryData.country }}</div>
+      <div class="text-md font-medium text-white">{{ countryData.countryName }}</div>
     </td>
     <td class="px-6 py-4 whitespace-nowrap">
-      <div class="text-md text-white">{{ countryData.medals.gold }}</div>
+      <div class="text-md text-white">{{ totalGoldMedals }}</div>
     </td>
     <td class="px-6 py-4 whitespace-nowrap">
-      <div class="text-md text-white">{{ countryData.medals.silver }}</div>
+      <div class="text-md text-white">{{ totalSilverMedals }}</div>
     </td>
     <td class="px-6 py-4 whitespace-nowrap">
-      <div class="text-md text-white">{{ countryData.medals.bronze }}</div>
+      <div class="text-md text-white">{{ totalBronzeMedals }}</div>
     </td>
   </tr>
 </template>

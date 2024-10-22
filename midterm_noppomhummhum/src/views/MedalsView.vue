@@ -59,12 +59,12 @@ const sortCountries = computed(() => {
 
   if (searchQuery.value) {
     sortCountry = sortCountry.filter(country =>
-      country.country?.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
-      country.alpha2?.toLowerCase().includes(searchQuery.value.toLowerCase())
+      country.countryName?.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
+      country.countryCode?.toLowerCase().includes(searchQuery.value.toLowerCase())
     );
   }
 
-  sortCountry.sort((a, b) => b.medals.gold - a.medals.gold);
+  sortCountry.sort((a, b) => b.sportMedals.goldMedalCount - a.sportMedals.goldMedalCount);
 
   const start = (currentPage.value - 1) * itemsPerPage;
   const end = start + itemsPerPage;
@@ -109,7 +109,7 @@ const sortCountries = computed(() => {
         <tbody class="bg-transaprant divide-y divide-gray-200">
           <CountryCard  
             v-for="(country, index) in sortCountries" 
-            :key="country.country" 
+            :key="country.countryName" 
             :no="(currentPage - 1) * itemsPerPage + index + 1" 
             :countryData="country" 
           />
