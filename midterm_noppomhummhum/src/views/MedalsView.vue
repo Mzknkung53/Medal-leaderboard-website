@@ -8,40 +8,25 @@ import CountryCard from '@/components/CountryCard.vue';
 import NetworkError from '@/components/NetworkError.vue';
 
 const router = useRouter();
-const olympic: Ref<Country[]> = ref([]);
+const allCountries: Ref<Country[]> = ref([]);
 const searchQuery = ref('');
 const numberOfCountries = ref(0);
 const currentPage = ref(1);
-const itemsPerPage = ref(5); 
+const itemsPerPage = ref(5);
 const LastPage = ref(false);
 const networkError = ref(false);
 
 onMounted(() => {
-  const pageFromQuery = router.currentRoute.value.query.page;
-  if (pageFromQuery) {
-    currentPage.value = parseInt(pageFromQuery as string);
-  }
-  loadCountries();
+  loadAllCountries();
 });
 
-function loadCountries() {
+function loadAllCountries() {
   networkError.value = false;
-  OlympicService.getCountries(currentPage.value, itemsPerPage.value)
+  OlympicService.getAllCountries()
     .then((response) => {
-      olympic.value = response.data;
-      const totalCount = response.headers['x-total-count'];
-      if (totalCount) {
-        numberOfCountries.value = parseInt(totalCount, 10);
-        console.log("Total countries available:", numberOfCountries.value);
-      } else {
-        console.error('x-total-count header is missing or invalid');
-        numberOfCountries.value = 0;
-      }
-
-      LastPage.value = (currentPage.value * itemsPerPage.value) >= numberOfCountries.value;
-      
-      console.log("Countries fetched:", olympic.value.length);
-      console.log("LastPage value:", LastPage.value);
+      allCountries.value = response.data;
+      numberOfCountries.value = allCountries.value.length; // Update the total count
+      loadCountries();
     })
     .catch((error) => {
       console.error('There was an error!', error);
@@ -49,9 +34,34 @@ function loadCountries() {
     });
 }
 
-const totalPages = computed(() => {
-  return Math.ceil(numberOfCountries.value / itemsPerPage.value);
-});
+function loadCountries() {
+  networkError.value = false;
+  
+  // Filtering based on search query
+  let filteredCountries = allCountries.value.filter(country =>
+    country.countryName?.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
+    country.countryCode?.toLowerCase().includes(searchQuery.value.toLowerCase())
+  );
+
+  // Sort by total gold medals
+  filteredCountries.sort((a, b) => totalGoldMedals(b) - totalGoldMedals(a));
+
+  // Update number of countries after filtering and sorting
+  numberOfCountries.value = filteredCountries.length;
+
+  // Determine last page
+  LastPage.value = (currentPage.value * itemsPerPage.value) >= numberOfCountries.value;
+
+  // Slice for pagination
+  const start = (currentPage.value - 1) * itemsPerPage.value;
+  const end = start + itemsPerPage.value;
+  return filteredCountries.slice(start, end);
+}
+
+// Calculate total gold medals for sorting
+const totalGoldMedals = (country: Country) => {
+  return country.sportMedals?.reduce((total, sport) => total + sport.goldMedalCount, 0) || 0;
+};
 
 function nextPage() {
   if (!LastPage.value) {
@@ -69,24 +79,13 @@ function prevPage() {
   }
 }
 
-const sortCountries = computed(() => {
-  let sortCountry = olympic.value;
-
-  if (searchQuery.value) {
-    sortCountry = sortCountry.filter(country =>
-      country.countryName?.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
-      country.countryCode?.toLowerCase().includes(searchQuery.value.toLowerCase())
-    );
-  }
-
-  sortCountry.sort((a, b) => b.sportMedals.goldMedalCount - a.sportMedals.goldMedalCount);
-
-  const start = (currentPage.value - 1) * itemsPerPage.value;
-  const end = start + itemsPerPage.value;
-  return sortCountry.slice(start, end);
+// Watch for changes in the search query or current page
+watch([searchQuery, currentPage], () => {
+  loadCountries();
 });
 
 </script>
+
 
 
 
@@ -135,7 +134,7 @@ const sortCountries = computed(() => {
         </thead>
         <tbody class="bg-transparent divide-y divide-gray-200">
           <CountryCard
-            v-for="(country, index) in olympic"
+            v-for="(country, index) in loadCountries()"
             :key="country.countryId"
             :countryData="country"
             :no="index + 1 + (currentPage - 1) * itemsPerPage"

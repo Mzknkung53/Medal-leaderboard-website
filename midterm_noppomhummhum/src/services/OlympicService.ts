@@ -18,6 +18,9 @@ export default {
       },
     });
   },
+  getAllCountries() {
+    return apiClient.get('/all-countries')
+  },
   getCountrieById(id: number) {
     return apiClient.get(`/countries/${id}`);
   },
