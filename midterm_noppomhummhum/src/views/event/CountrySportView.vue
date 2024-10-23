@@ -5,14 +5,21 @@ import type { Country } from '@/types';
 // Define the prop to accept country data
 const props = defineProps<{ country: Country }>();
 
-// Computed property to access sportsWithMedals from the country data
-const sportsWithMedals = computed(() => props.country.sportsWithMedals);
+// Check if the country prop is received correctly
+console.log('Country props received:', props.country);
+
+// Computed property to access sportsMedals from the country data
+const sportsMedals = computed(() => {
+  // Log sports medals data
+  console.log('Sports medals data:', props.country?.sportMedals);
+  return props.country?.sportMedals || [];
+});
 
 </script>
 
 <template>
-  <div v-if="country" class="overflow-x-auto p-6 m-6">
-    <!-- Your table and pagination code here -->
+  <div v-if="sportsMedals.length > 0" class="overflow-x-auto p-6 m-6">
+    <h2 class="text-2xl font-bold text-white mb-4">{{ props.country.countryName }} Medals</h2>
     <table class="min-w-full divide-y divide-gray-200">
       <thead class="bg-transparent font-bebasNeue">
         <tr>
@@ -37,28 +44,29 @@ const sportsWithMedals = computed(() => props.country.sportsWithMedals);
           </th>
         </tr>
       </thead>
-      <div>
-
-      </div>
       <tbody class="bg-transparent divide-y divide-gray-200">
-        <tr v-for="(sport, index) in sportsWithMedals" :key="index" class="hover:bg-color4 cursor-pointer text-center font-oswald">
+        <tr 
+          v-for="(sport, index) in sportsMedals" 
+          :key="index" 
+          class="hover:bg-color4 cursor-pointer text-center font-oswald"
+        >
           <td class="px-6 py-4 whitespace-nowrap">
-            <div class="text-md font-medium text-white">{{ sport.sport }}</div>
+            <div class="text-md font-medium text-white">{{ sport.sportName }}</div>
           </td>
           <td class="px-6 py-4 whitespace-nowrap">
-            <div class="text-md text-white">{{ sport.medals.gold }}</div>
+            <div class="text-md text-white">{{ sport.goldMedalCount }}</div>
           </td>
           <td class="px-6 py-4 whitespace-nowrap">
-            <div class="text-md text-white">{{ sport.medals.silver }}</div>
+            <div class="text-md text-white">{{ sport.silverMedalCount }}</div>
           </td>
           <td class="px-6 py-4 whitespace-nowrap">
-            <div class="text-md text-white">{{ sport.medals.bronze }}</div>
+            <div class="text-md text-white">{{ sport.bronzeMedalCount }}</div>
           </td>
         </tr>
       </tbody>
     </table>
   </div>
   <div v-else>
-    <p>Loading...</p>
+    <p class="text-white">No medal data available for {{ props.country.countryName }}.</p>
   </div>
 </template>
