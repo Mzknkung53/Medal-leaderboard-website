@@ -12,7 +12,7 @@ const olympic: Ref<Country[]> = ref([]);
 const searchQuery = ref('');
 const numberOfCountries = ref(0);
 const currentPage = ref(1);
-const itemsPerPage = 5; 
+const itemsPerPage = ref(5); 
 const LastPage = ref(false);
 const networkError = ref(false);
 
@@ -26,24 +26,22 @@ onMounted(() => {
 
 function loadCountries() {
   networkError.value = false;
-  OlympicService.getCountries()
+  OlympicService.getCountries(currentPage.value, itemsPerPage.value)
     .then((response) => {
       olympic.value = response.data;
       const totalCount = response.headers['x-total-count'];
-      // Ensure we parse and store the total count correctly
       if (totalCount) {
         numberOfCountries.value = parseInt(totalCount, 10);
-        console.log("Total countries available:", numberOfCountries.value); // Debugging: Log total count
+        console.log("Total countries available:", numberOfCountries.value);
       } else {
         console.error('x-total-count header is missing or invalid');
         numberOfCountries.value = 0;
       }
 
-      // Calculate LastPage based on total countries and items per page
-      LastPage.value = (currentPage.value * itemsPerPage) >= numberOfCountries.value;
+      LastPage.value = (currentPage.value * itemsPerPage.value) >= numberOfCountries.value;
       
-      console.log("Countries fetched:", olympic.value.length); // Debugging: Track fetched data
-      console.log("LastPage value:", LastPage.value); // Debugging: Track LastPage state
+      console.log("Countries fetched:", olympic.value.length);
+      console.log("LastPage value:", LastPage.value);
     })
     .catch((error) => {
       console.error('There was an error!', error);
@@ -51,9 +49,8 @@ function loadCountries() {
     });
 }
 
-
 const totalPages = computed(() => {
-  return Math.ceil(numberOfCountries.value / itemsPerPage);
+  return Math.ceil(numberOfCountries.value / itemsPerPage.value);
 });
 
 function nextPage() {
@@ -64,7 +61,6 @@ function nextPage() {
   }
 }
 
-
 function prevPage() {
   if (currentPage.value > 1) {
     currentPage.value -= 1;
@@ -72,7 +68,6 @@ function prevPage() {
     router.push({ path: `/page${currentPage.value}`, query: { page: currentPage.value } });
   }
 }
-
 
 const sortCountries = computed(() => {
   let sortCountry = olympic.value;
@@ -84,17 +79,15 @@ const sortCountries = computed(() => {
     );
   }
 
-  // Sort based on the total gold medals
   sortCountry.sort((a, b) => b.sportMedals.goldMedalCount - a.sportMedals.goldMedalCount);
 
-  // Paginate the data using currentPage and itemsPerPage
-  const start = (currentPage.value - 1) * itemsPerPage;
-  const end = start + itemsPerPage;
+  const start = (currentPage.value - 1) * itemsPerPage.value;
+  const end = start + itemsPerPage.value;
   return sortCountry.slice(start, end);
 });
 
-
 </script>
+
 
 
 <template>
@@ -106,8 +99,10 @@ const sortCountries = computed(() => {
       <!-- Items per page dropdown -->
       <div class="flex justify-between items-center mb-4">
         <label for="itemsPerPage" class="text-white text-xl">Countries per page:</label>
-        <select id="itemsPerPage" v-model="itemsPerPage" class="px-4 py-2 rounded">
-          <option v-for="num in [5, 10, 15]" :key="num" :value="num">{{ num }}</option>
+        <select id="itemsPerPage" @change="loadCountries" v-model="itemsPerPage" class="px-4 py-2 rounded">
+          <option :value="5">5</option>
+        <option :value="10">10</option>
+        <option :value="20">20</option>
         </select>
       </div>
 
@@ -139,26 +134,24 @@ const sortCountries = computed(() => {
           </tr>
         </thead>
         <tbody class="bg-transparent divide-y divide-gray-200">
-          <CountryCard  
-            v-for="(country, index) in sortCountries" 
-            :key="country.countryName" 
-            :no="(currentPage - 1) * itemsPerPage + index + 1" 
-            :countryData="country" 
+          <CountryCard
+            v-for="(country, index) in olympic"
+            :key="country.countryId"
+            :countryData="country"
+            :no="index + 1 + (currentPage - 1) * itemsPerPage"
           />
         </tbody>
       </table>
     </div>
     <div v-if="!networkError" class="mt-4 flex justify-between">
       <button 
-        @click="prevPage"
-        :disabled="currentPage === 1"
+        @click="prevPage" :disabled="currentPage === 1"
         class="px-4 py-2 bg-white text-gray-800 rounded disabled:opacity-50"
       >
         Prev
       </button>
       <button 
-        @click="nextPage"
-        :disabled="currentPage === totalPages"
+       @click="nextPage" :disabled="LastPage"
         class="px-4 py-2"
         :class="LastPage ? 'bg-gray-200 rounded-lg text-gray-800 cursor-not-allowed opacity-50' : 'bg-color4 rounded-lg text-white'"
       >
