@@ -12,6 +12,7 @@ import OlympicService from '@/services/OlympicService';
 import NotFoundPage from '@/components/NotFoundPage.vue';
 import CountrySportView from '@/views/event/CountrySportView.vue';
 import AboutUsPage from '@/views/AboutUsPage.vue'
+import AddCountryView from '@/views/AddCountryView.vue';
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -19,6 +20,11 @@ const router = createRouter({
       path: '/',
       name: 'medals-view',
       component: MedalsView
+    },
+    {
+      path: '/add-country',
+      name: 'add-country',
+      component: AddCountryView,
     },
     {
       path: '/page:pageNumber',

@@ -40,13 +40,11 @@ function loadAllCountries() {
 function loadCountries() {
   networkError.value = false;
 
-  // Filter countries based on search query
   let filteredCountries = allCountries.value.filter(country =>
     country.countryName?.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
     country.countryCode?.toLowerCase().includes(searchQuery.value.toLowerCase())
   );
 
-  // Sort countries by total gold medals
   filteredCountries.sort((a, b) => totalGoldMedals(b) - totalGoldMedals(a));
 
   numberOfCountries.value = filteredCountries.length;
@@ -57,12 +55,10 @@ function loadCountries() {
   return filteredCountries.slice(start, end);
 }
 
-// Helper function to calculate total gold medals for sorting
 const totalGoldMedals = (country: Country) => {
   return country.sportMedals?.reduce((total, medal) => total + medal.goldMedalCount, 0) || 0;
 };
 
-// Navigate to the next page
 function nextPage() {
   if (!LastPage.value) {
     currentPage.value += 1;
@@ -71,7 +67,6 @@ function nextPage() {
   }
 }
 
-// Navigate to the previous page
 function prevPage() {
   if (currentPage.value > 1) {
     currentPage.value -= 1;
@@ -80,7 +75,6 @@ function prevPage() {
   }
 }
 
-// Update query parameters to reflect current state
 function updateQueryParams() {
   router.push({
     path: '/',
@@ -92,27 +86,47 @@ function updateQueryParams() {
   });
 }
 
-// Watch for changes in search query and page, and update query params
 watch([searchQuery, currentPage, itemsPerPage], () => {
   updateQueryParams();
   loadCountries();
 });
+
+// Navigate to the Add Country page or open a form
+function goToAddCountry() {
+  router.push({ path: '/add-country' }); // Or open a modal if you prefer
+}
 </script>
+
 
 <template>
   <div class="p-6 m-6">
     <div v-if="networkError">
       <NetworkError />
     </div>
-    <div v-else class="overflow-x-auto ">
-      <!-- Items per page dropdown -->
+    <div v-else class="overflow-x-auto">
+      <!-- Items per page dropdown and Add button -->
       <div class="flex justify-between items-center mb-4">
-        <label for="itemsPerPage" class="text-white text-xl">Countries per page:</label>
-        <select id="itemsPerPage" @change="loadCountries" v-model="itemsPerPage" class="px-4 py-2 rounded">
-          <option :value="5">5</option>
-        <option :value="10">10</option>
-        <option :value="20">20</option>
-        </select>
+        <div class="flex items-center space-x-4">
+          <label for="itemsPerPage" class="text-white text-xl">Countries per page:</label>
+          <select
+            id="itemsPerPage"
+            @change="loadCountries"
+            v-model="itemsPerPage"
+            class="px-4 py-2 rounded"
+          >
+            <option :value="5">5</option>
+            <option :value="10">10</option>
+            <option :value="20">20</option>
+          </select>
+        </div>
+
+        <!-- Add Country Button -->
+        <button
+          @click="goToAddCountry"
+          class="px-4 py-2 bg-color4 text-white rounded-lg shadow hover:bg-color3"
+        >
+          Add Country
+        </button>
       </div>
 
       <!-- Your table and pagination code here -->
@@ -153,14 +167,16 @@ watch([searchQuery, currentPage, itemsPerPage], () => {
       </table>
     </div>
     <div v-if="!networkError" class="mt-4 flex justify-between">
-      <button 
-        @click="prevPage" :disabled="currentPage === 1"
+      <button
+        @click="prevPage"
+        :disabled="currentPage === 1"
         class="px-4 py-2 bg-white text-gray-800 rounded disabled:opacity-50"
       >
         Prev
       </button>
-      <button 
-       @click="nextPage" :disabled="LastPage"
+      <button
+        @click="nextPage"
+        :disabled="LastPage"
         class="px-4 py-2"
         :class="LastPage ? 'bg-gray-200 rounded-lg text-gray-800 cursor-not-allowed opacity-50' : 'bg-color4 rounded-lg text-white'"
       >
@@ -169,3 +185,4 @@ watch([searchQuery, currentPage, itemsPerPage], () => {
     </div>
   </div>
 </template>
+
