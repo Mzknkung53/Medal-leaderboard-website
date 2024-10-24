@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref, computed, watch } from 'vue';
-import { useRouter } from 'vue-router';
+import { useRouter, useRoute } from 'vue-router';
 import type { Ref } from 'vue';
 import type { Country } from '../types';
 import OlympicService from '../services/OlympicService';
@@ -8,11 +8,14 @@ import CountryCard from '@/components/CountryCard.vue';
 import NetworkError from '@/components/NetworkError.vue';
 
 const router = useRouter();
+const route = useRoute();
+
 const allCountries: Ref<Country[]> = ref([]);
-const searchQuery = ref('');
+const searchQuery = ref<string>(route.query.search || '');
+const currentPage = ref<number>(parseInt(route.query.page as string) || 1);
+const itemsPerPage = ref<number>(parseInt(route.query.itemsPerPage as string) || 5);
+
 const numberOfCountries = ref(0);
-const currentPage = ref(1);
-const itemsPerPage = ref(5);
 const LastPage = ref(false);
 const networkError = ref(false);
 
@@ -25,7 +28,7 @@ function loadAllCountries() {
   OlympicService.getAllCountries()
     .then((response) => {
       allCountries.value = response.data;
-      numberOfCountries.value = allCountries.value.length; // Update the total count
+      numberOfCountries.value = allCountries.value.length;
       loadCountries();
     })
     .catch((error) => {
@@ -36,58 +39,65 @@ function loadAllCountries() {
 
 function loadCountries() {
   networkError.value = false;
-  
-  // Filtering based on search query
+
+  // Filter countries based on search query
   let filteredCountries = allCountries.value.filter(country =>
     country.countryName?.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
     country.countryCode?.toLowerCase().includes(searchQuery.value.toLowerCase())
   );
 
-  // Sort by total gold medals
+  // Sort countries by total gold medals
   filteredCountries.sort((a, b) => totalGoldMedals(b) - totalGoldMedals(a));
 
-  // Update number of countries after filtering and sorting
   numberOfCountries.value = filteredCountries.length;
-
-  // Determine last page
   LastPage.value = (currentPage.value * itemsPerPage.value) >= numberOfCountries.value;
 
-  // Slice for pagination
   const start = (currentPage.value - 1) * itemsPerPage.value;
   const end = start + itemsPerPage.value;
   return filteredCountries.slice(start, end);
 }
 
-// Calculate total gold medals for sorting
+// Helper function to calculate total gold medals for sorting
 const totalGoldMedals = (country: Country) => {
-  return country.sportMedals?.reduce((total, sport) => total + sport.goldMedalCount, 0) || 0;
+  return country.sportMedals?.reduce((total, medal) => total + medal.goldMedalCount, 0) || 0;
 };
 
+// Navigate to the next page
 function nextPage() {
   if (!LastPage.value) {
     currentPage.value += 1;
+    updateQueryParams();
     loadCountries();
-    router.push({ path: `/page${currentPage.value}`, query: { page: currentPage.value } });
   }
 }
 
+// Navigate to the previous page
 function prevPage() {
   if (currentPage.value > 1) {
     currentPage.value -= 1;
+    updateQueryParams();
     loadCountries();
-    router.push({ path: `/page${currentPage.value}`, query: { page: currentPage.value } });
   }
 }
 
-// Watch for changes in the search query or current page
-watch([searchQuery, currentPage], () => {
+// Update query parameters to reflect current state
+function updateQueryParams() {
+  router.push({
+    path: '/',
+    query: {
+      page: currentPage.value.toString(),
+      search: searchQuery.value,
+      itemsPerPage: itemsPerPage.value.toString(),
+    },
+  });
+}
+
+// Watch for changes in search query and page, and update query params
+watch([searchQuery, currentPage, itemsPerPage], () => {
+  updateQueryParams();
   loadCountries();
 });
-
 </script>
-
-
-
 
 <template>
   <div class="p-6 m-6">
