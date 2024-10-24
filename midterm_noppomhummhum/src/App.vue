@@ -16,7 +16,7 @@ watch(
 </script>
 
 <template>
-  <div class="bg-color1">
+  <div class="bg-color1 h-screen">
     <header>
       <HeadBar/>
     </header>

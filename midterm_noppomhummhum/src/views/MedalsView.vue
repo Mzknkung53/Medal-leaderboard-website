@@ -94,7 +94,7 @@ watch([searchQuery, currentPage], () => {
     <div v-if="networkError">
       <NetworkError />
     </div>
-    <div v-else class="overflow-x-auto">
+    <div v-else class="overflow-x-auto ">
       <!-- Items per page dropdown -->
       <div class="flex justify-between items-center mb-4">
         <label for="itemsPerPage" class="text-white text-xl">Countries per page:</label>

@@ -34,8 +34,8 @@ watch(
     <router-link to="/">Back to Home</router-link>
   </div>
   <div v-else-if="countryStore.country">
-    <div class="flex items-center justify-center m-5 font-bebasNeue text-2xl font-normal">
-      <div class="flex gap-3">
+    <div class="flex items-center justify-center font-bebasNeue text-2xl font-normal">
+      <div class="flex gap-3 justify-center items-center">
         <router-link
           :class="[$route.name === 'country-detail' ? 'text-[#4C3BCF] hover:text-white' : 'text-white hover:text-[#4C3BCF]']"
           :to="{ name: 'country-detail' }"

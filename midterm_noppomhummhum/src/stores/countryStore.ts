@@ -35,6 +35,11 @@ export const useCountryStore = defineStore('country', {
     clearCountry() {
       this.country = null;
       this.error = null;
+    },
+    setBackgroundImage(url: string) {
+      if (this.country) {
+        this.country.backgroundImage = url; // Update the background image directly
+      }
     }
   },
   getters: {

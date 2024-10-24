@@ -3,6 +3,7 @@ export interface Country {
   countryName: string;        
   countryCode: string;         
   countryDescription: string;  
+  backgroundImage: string;
   sportMedals: {
     sportId: number;       
     sportName: string;     

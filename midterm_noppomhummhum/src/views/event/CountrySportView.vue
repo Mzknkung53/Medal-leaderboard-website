@@ -18,7 +18,7 @@ const sportsMedals = computed(() => {
 </script>
 
 <template>
-  <div v-if="sportsMedals.length > 0" class="overflow-x-auto p-6 m-6">
+  <div v-if="sportsMedals.length > 0" class="overflow-x-auto p-6 m-6 ">
     <h2 class="text-2xl font-bold text-white mb-4">{{ props.country.countryName }} Medals</h2>
     <table class="min-w-full divide-y divide-gray-200">
       <thead class="bg-transparent font-bebasNeue">
