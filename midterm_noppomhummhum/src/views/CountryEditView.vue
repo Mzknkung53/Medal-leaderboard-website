@@ -40,6 +40,8 @@ async function updateCountry() {
       sportMedals: sportMedals.value,
     };
 
+    console.log('Sending updated medals:', sportMedals.value);  // Log medals array
+
     await axios.put(`http://localhost:8080/updatecountries/${route.params.code}`, countryData);
     alert('Country updated successfully!');
     router.push('/');
@@ -48,6 +50,7 @@ async function updateCountry() {
     alert('An error occurred while updating the country.');
   }
 }
+
 
 // Function to add a new sport medal
 function addMedal() {
@@ -59,10 +62,11 @@ function addMedal() {
   });
 }
 
-// Function to remove a sport medal by index
 function removeMedal(index: number) {
-  sportMedals.value.splice(index, 1);
+  sportMedals.value.splice(index, 1);  
+  sportMedals.value = [...sportMedals.value]; 
 }
+
 </script>
 
 <template>
