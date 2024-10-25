@@ -14,6 +14,8 @@ import CountrySportView from '@/views/event/CountrySportView.vue';
 import AboutUsPage from '@/views/AboutUsPage.vue'
 import AddCountryView from '@/views/AddCountryView.vue';
 import LoginViewPage from '@/views/LoginViewPage.vue';
+import CountryEditView from '@/views/CountryEditView.vue';
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -87,6 +89,12 @@ const router = createRouter({
           path: 'sport',
           name: 'sport',
           component: CountrySportView
+        },
+        {
+          path: 'edit',  
+          name: 'edit-country',
+          component: CountryEditView,
+          props: true
         }
       ]
     },
