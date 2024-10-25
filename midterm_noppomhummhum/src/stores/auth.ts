@@ -20,6 +20,9 @@ export const useAuthStore = defineStore('auth', {
     getters: {
         currentUserName(): string {
             return this.user?.username || '';
+        },
+        isAdmin(): boolean {
+            return this.user?.roles?.includes("ROLE_ADMIN") || false
         }
     },
     actions: {
@@ -29,15 +32,20 @@ export const useAuthStore = defineStore('auth', {
                 password: password
             }).then((response) => {
                 this.token = response.data.access_token;
+                // this.user = response.data.user
+                // console.log("USER: ", this.user)
         
                 // Ensure you are setting all required fields
                 this.user = {
-                    id: response.data.id, // Assuming your backend returns this
-                    firstname: response.data.firstname, // Assuming your backend returns this
-                    lastname: response.data.lastname, // Assuming your backend returns this
-                    username: response.data.username, // This is what you had
-                    email: response.data.email // Assuming your backend returns this
-                };  
+                    id: response.data.id,
+                    roles: response.data.roles,
+                    firstname: response.data.firstname,
+                    lastname: response.data.lastname,
+                    username: response.data.username,
+                    email: response.data.email,
+                };
+
+                console.log("Auth Store User:", this.user);
         
                 // Store in localStorage
                 localStorage.setItem('access_token', this.token as string);

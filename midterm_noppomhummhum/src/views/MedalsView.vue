@@ -6,10 +6,12 @@ import type { Country } from '../types';
 import OlympicService from '../services/OlympicService';
 import CountryCard from '@/components/CountryCard.vue';
 import NetworkError from '@/components/NetworkError.vue';
+import { useAuthStore } from '@/stores/auth';
 
 const router = useRouter();
 const route = useRoute();
 
+const authStore = useAuthStore()
 const allCountries: Ref<Country[]> = ref([]);
 const searchQuery = ref<string>(route.query.search || '');
 const currentPage = ref<number>(parseInt(route.query.page as string) || 1);
@@ -121,12 +123,14 @@ function goToAddCountry() {
         </div>
 
         <!-- Add Country Button -->
-        <button
-          @click="goToAddCountry"
-          class="px-4 py-2 bg-color4 text-white rounded-lg shadow hover:bg-color3"
-        >
-          Add Country
-        </button>
+        <span v-if="authStore.isAdmin">
+          <button
+            @click="goToAddCountry"
+            class="px-4 py-2 bg-color4 text-white rounded-lg shadow hover:bg-color3"
+          >
+            Add Country
+          </button>
+        </span>
       </div>
 
       <!-- Your table and pagination code here -->
