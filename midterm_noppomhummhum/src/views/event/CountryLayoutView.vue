@@ -5,9 +5,11 @@ import { useRoute } from 'vue-router';
 import type { Country } from '@/types';
 import OlympicService from '@/services/OlympicService';
 import { useCountryStore } from '@/stores/countryStore';
+import { useAuthStore } from '@/stores/auth';
 
 const route = useRoute();
 const countryStore = useCountryStore();
+const authStore = useAuthStore()
 
 onMounted(() => {
   const code = parseInt(route.params.code as string);
@@ -50,11 +52,14 @@ watch(
           :class="[$route.name === 'cheerup' ? 'text-[#4C3BCF] hover:text-white' : 'text-white hover:text-[#4C3BCF]']"
           :to="{ name: 'cheerup', params: { code: route.params.code } }"
         >Cheer Up</router-link>
-        <div class="text-color4">|</div>
-        <router-link
-          :class="[$route.name === 'edit-country' ? 'text-[#4C3BCF] hover:text-white' : 'text-white hover:text-[#4C3BCF]']"
-          :to="{ name: 'edit-country', params: { code: route.params.code } }"
-        >Edit Country</router-link>
+
+        <span v-if="authStore.isAdmin">
+          <div class="text-color4">|</div>
+          <router-link
+            :class="[$route.name === 'edit-country' ? 'text-[#4C3BCF] hover:text-white' : 'text-white hover:text-[#4C3BCF]']"
+            :to="{ name: 'edit-country', params: { code: route.params.code } }"
+          >Edit Country</router-link>
+        </span>
       </div>
     </div>
     <router-view :country="countryStore.country"></router-view> <!-- Pass the country as a prop -->
