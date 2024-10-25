@@ -50,6 +50,11 @@ watch(
           :class="[$route.name === 'cheerup' ? 'text-[#4C3BCF] hover:text-white' : 'text-white hover:text-[#4C3BCF]']"
           :to="{ name: 'cheerup', params: { code: route.params.code } }"
         >Cheer Up</router-link>
+        <div class="text-color4">|</div>
+        <router-link
+          :class="[$route.name === 'edit-country' ? 'text-[#4C3BCF] hover:text-white' : 'text-white hover:text-[#4C3BCF]']"
+          :to="{ name: 'edit-country', params: { code: route.params.code } }"
+        >Edit Country</router-link>
       </div>
     </div>
     <router-view :country="countryStore.country"></router-view> <!-- Pass the country as a prop -->
