@@ -1,6 +1,20 @@
 <script setup>
 import { ref } from 'vue'
 import { RouterLink } from 'vue-router';
+import { useAuthStore } from '@/stores/auth';
+import { useRouter } from 'vue-router';
+
+const authStore = useAuthStore();
+const router = useRouter();
+
+const token = localStorage.getItem('token')
+const user = localStorage.getItem('user')
+if (token && user) {
+  authStore.reload(token, JSON.parse(user))
+} else {
+  authStore.logout()
+}
+
 
 </script>
 
@@ -16,12 +30,35 @@ import { RouterLink } from 'vue-router';
           <p class="ml-5 font-newAmsterdam text-3xl font-normal">OYMPIC CHART</p>
         </RouterLink>
         <div>
-          
-        </div>
-        <div>
-          <RouterLink :to="{name: 'about-us-page'}">
-            <p class="pr-5 font-newAmsterdam text-xl font-normal">About Us</p>
-          </RouterLink>
+          <ul v-if="!authStore.currentUserName" class="flex navbar-nav ml-auto">
+            <li class="nav-item px-2">
+              <RouterLink :to="{name: 'login'}">
+                <p class="pr-5 font-newAmsterdam text-xl font-normal">Login</p>
+              </RouterLink>
+            </li>
+            <li class="nav-item px-2">
+              <RouterLink :to="{name: 'about-us-page'}">
+                <p class="pr-5 font-newAmsterdam text-xl font-normal">About Us</p>
+              </RouterLink>
+            </li>
+          </ul>
+          <ul v-if="authStore.currentUserName" class="flex navbar-nav ml-auto">
+            <li class="nav-item px-2">
+              <RouterLink :to="{name: ''}">
+                <p class="pr-5 font-newAmsterdam text-xl font-normal">{{ authStore.currentUserName }}</p>
+              </RouterLink>
+            </li>
+            <li class="nav-item px-2">
+              <RouterLink :to="{name: ''}">
+                <p class="pr-5 font-newAmsterdam text-xl font-normal">Log Out</p>
+              </RouterLink>
+            </li>
+            <li class="nav-item px-2">
+              <RouterLink :to="{name: 'about-us-page'}">
+                <p class="pr-5 font-newAmsterdam text-xl font-normal">About Us</p>
+              </RouterLink>
+            </li>
+          </ul>
         </div>
       </div>
       <div class="flex justify-center mt-6 space-x-6">

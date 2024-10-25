@@ -1,13 +1,4 @@
-import axios, { type AxiosResponse } from 'axios';
-
-const apiClient = axios.create({
-  baseURL: 'http://localhost:8080/',
-  withCredentials: false,
-  headers: {
-    Accept: 'application/json',
-    'Content-Type': 'application/json',
-  },
-});
+import apiClient from "./AxiosClient";
 
 export default {
   getCountries(page = 1, limit = 5) {

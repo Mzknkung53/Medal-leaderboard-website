@@ -24,7 +24,7 @@ const authStore = useAuthStore()
 const onSubmit = handleSubmit((values) => {
     authStore.login(values.username, values.password)
     .then(() => {
-        console.log("Login Success")
+        console.log("Login Success", authStore.currentUserName)
         router.push({name: 'medals-view'})
     })
     .catch(() => {
