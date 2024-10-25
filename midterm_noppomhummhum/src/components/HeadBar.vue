@@ -16,6 +16,9 @@ import { RouterLink } from 'vue-router';
           <p class="ml-5 font-newAmsterdam text-3xl font-normal">OYMPIC CHART</p>
         </RouterLink>
         <div>
+          
+        </div>
+        <div>
           <RouterLink :to="{name: 'about-us-page'}">
             <p class="pr-5 font-newAmsterdam text-xl font-normal">About Us</p>
           </RouterLink>

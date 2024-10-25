@@ -13,6 +13,7 @@ import NotFoundPage from '@/components/NotFoundPage.vue';
 import CountrySportView from '@/views/event/CountrySportView.vue';
 import AboutUsPage from '@/views/AboutUsPage.vue'
 import AddCountryView from '@/views/AddCountryView.vue';
+import LoginViewPage from '@/views/LoginViewPage.vue';
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -36,6 +37,11 @@ const router = createRouter({
       path: '/about-us',
       name: 'about-us-page',
       component: AboutUsPage
+    },
+    {
+      path: '/login',
+      name: 'login',
+      component: LoginViewPage
     },
     {
       path: '/country/:code',
