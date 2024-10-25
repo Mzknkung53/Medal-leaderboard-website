@@ -15,4 +15,7 @@ export default {
   getCountrieById(id: number) {
     return apiClient.get(`/countries/${id}`);
   },
+  getAllUsers() {
+    return apiClient.get('/getAllUser')
+  }
 };

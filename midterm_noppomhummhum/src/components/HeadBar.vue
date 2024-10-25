@@ -14,8 +14,6 @@ if (token && user) {
 } else {
   authStore.logout()
 }
-
-
 </script>
 
 <template>
@@ -49,7 +47,7 @@ if (token && user) {
               </RouterLink>
             </li>
             <li class="nav-item px-2">
-              <RouterLink :to="{name: ''}">
+              <RouterLink :to="{name: ''}" >
                 <p class="pr-5 font-newAmsterdam text-xl font-normal">Log Out</p>
               </RouterLink>
             </li>

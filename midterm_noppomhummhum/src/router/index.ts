@@ -14,6 +14,7 @@ import CountrySportView from '@/views/event/CountrySportView.vue';
 import AboutUsPage from '@/views/AboutUsPage.vue'
 import AddCountryView from '@/views/AddCountryView.vue';
 import LoginViewPage from '@/views/LoginViewPage.vue';
+import UserPageView from '@/views/UserPageView.vue';
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -32,6 +33,11 @@ const router = createRouter({
       name: 'medals-page-view',
       component: MedalsView,
       props: true
+    },
+    {
+      path: '/user-page',
+      name: 'user-page-view',
+      component: UserPageView
     },
     {
       path: '/about-us',
