@@ -3,16 +3,9 @@ import { ref } from 'vue';
 import { useAuthStore } from '@/stores/auth';
 import ImageUpload from '@/components/ImageUpload.vue';
 import type { Username } from '@/types';
+import { RouterLink } from 'vue-router';
+import apiClient from '@/services/AxiosClient';
 
-const user = ref<Username>({
-    id: 0,
-    firstname: '',
-    lastname: '',
-    username: '',
-    email: '',
-    roles: [],
-    avatar: [],
-});
 const authStore = useAuthStore();
 const firstname = ref('');
 const lastname = ref('');
@@ -27,27 +20,42 @@ const onFileChange = (event: Event) => {
     avatar.value = target.files ? target.files[0] : null;
 };
 
-const register = () => {
+const register = async () => {
     if (password.value !== confirmPassword.value) {
         alert('Passwords do not match!');
         return;
     }
-    authStore
-        .register(
+    try {
+        // First, register the user without the avatar
+        await authStore.register(
             firstname.value,
             lastname.value,
             username.value,
             email.value,
             password.value,
             avatar.value
-        )
-        .then(() => {
-            console.log('User registered successfully');
-        })
-        .catch((error) => {
-            console.error('Registration error:', error);
-        });
+        );
+
+        // After user registration, upload the avatar
+        if (avatar.value) {
+            const formData = new FormData();
+            formData.append('avatar', avatar.value);
+            formData.append('username', username.value); // Pass the username to identify the user
+
+            await apiClient.post('/uploadAvatar', formData, {
+                headers: {
+                    'Content-Type': 'multipart/form-data'
+                }
+            });
+
+            console.log('Avatar uploaded successfully');
+        }
+        console.log('User registered successfully');
+    } catch (error) {
+        console.error('Registration error:', error);
+    }
 };
+
 </script>
 
 <template>
@@ -149,12 +157,15 @@ const register = () => {
                 </div>
 
                 <div>
-                    <button
+                    <RouterLink :to="{name: 'login'}" @click.prevent="register">
+                        <button
                         type="submit"
                         class="w-full bg-indigo-600 text-white p-2 rounded-lg hover:bg-indigo-500 transition duration-200 focus:ring-2 focus:ring-indigo-400 shadow-lg"
                     >
                         Register
                     </button>
+                    </RouterLink>
+                    
                 </div>
             </form>
             <p class="mt-6 text-center text-sm text-gray-400">
