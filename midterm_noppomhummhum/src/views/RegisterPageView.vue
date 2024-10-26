@@ -1,7 +1,18 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { useAuthStore } from '@/stores/auth';
+import ImageUpload from '@/components/ImageUpload.vue';
+import type { Username } from '@/types';
 
+const user = ref<Username>({
+    id : 0,
+    firstname: '',
+    lastname: '',
+    username: '',
+    email: '',
+    roles: [],
+    avatar: [],
+})
 const authStore = useAuthStore();
 const firstname = ref('');
 const lastname = ref('');
@@ -13,7 +24,7 @@ const avatar = ref<File | null>(null);
 
 const onFileChange = (event: Event) => {
     const target = event.target as HTMLInputElement;
-    avatar.value = target.files ? target.files[0] : null;
+    const file = target.files ? target.files[0] : null;
 };
 
 const register = () => {
@@ -74,11 +85,7 @@ const register = () => {
                 </div>
                 <div class="mb-4">
                     <label class="block text-gray-700">Avatar</label>
-                    <input
-                        type="file"
-                        @change="onFileChange"
-                        class="w-full p-2 border rounded mt-1"
-                    />
+                    <ImageUpload v-model="user.avatar" />
                 </div>
                 <div class="mb-4">
                     <label class="block text-gray-700">Password</label>

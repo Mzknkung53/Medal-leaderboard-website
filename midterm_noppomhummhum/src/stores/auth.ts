@@ -40,6 +40,7 @@ export const useAuthStore = defineStore('auth', {
                     lastname: response.data.lastname,
                     username: response.data.username,
                     email: response.data.email,
+                    avatar: response.data.avatar
                 };
 
                 localStorage.setItem('access_token', this.token as string);
@@ -68,6 +69,7 @@ export const useAuthStore = defineStore('auth', {
                         lastname: response.data.lastname,
                         username: response.data.username,
                         email: response.data.email,
+                        avatar: response.data.avatar
                     };
 
                     localStorage.setItem('access_token', this.token as string);
