@@ -6,6 +6,15 @@ import { useCountryStore } from '@/stores/countryStore';
 const route = useRoute();
 const countryStore = useCountryStore();
 
+// Replace this string with your actual data source
+const userDataString = '{"roles":["ROLE_USER"],"username":"user"}';
+
+// Parse the JSON string to an object
+const userData = JSON.parse(userDataString);
+
+// Extract the username
+const username = ref(userData.username); // Use ref for reactivity
+
 const country = computed(() => countryStore.country);
 
 // Compute medals and total medals based on the country data
@@ -38,6 +47,7 @@ const hasBackgroundImage = computed(() => {
 });
 
 </script>
+
 
 <template>
   <div v-if="hasBackgroundImage" class="flex h-screen ">
@@ -85,14 +95,24 @@ const hasBackgroundImage = computed(() => {
       </div>
       
       <!-- Cheer Up Messages Section -->
-      <div class="mt-6 p-4 w-full text-base ml-5 sm:text-md bg-color1 bg-opacity-60 rounded-lg">
+      <div class="mt-6 p-4 w-1/2 max-w-[34rem] text-base ml-5 sm:text-md bg-spiral-pattern bg-opacity-60 rounded-lg">
         <h3 class="text-lg sm:text-xl text-start font-bebasNeue font-normal mb-4">Cheer Up Messages</h3>
         <ul>
           <li 
             v-for="(message, index) in cheerUpMessages" 
             :key="index" 
-            class="mt-2 p-2 bg-color1 bg-opacity-60 rounded shadow-sm">
-            {{ message }}
+            class="mt-2 p-5 flex flex-col  bg-color1 bg-opacity-60 border-1 rounded shadow-sm">
+            <div class="flex pb-4">
+              <img class="w-8 h-8 rounded-full object-cover mr-1" :src="country?.backgroundImage" alt="" /> 
+              <div class="text-md">
+                {{ username }}
+              </div>
+            </div>
+            <hr>
+            <div class="pt-2 pl-2">
+              {{ message }}
+            </div>
+            
           </li>
         </ul>
       </div>
@@ -135,7 +155,7 @@ const hasBackgroundImage = computed(() => {
     </div>
     
     <!-- Cheer Up Messages Section -->
-    <div class="mt-6 p-4 w-full text-base sm:text-md bg-color1 bg-opacity-60 rounded-lg">
+    <div class="mt-6 p-4 w-/5 text-base sm:text-md bg-color1 bg-opacity-60 rounded-lg">
       <h3 class="text-lg sm:text-xl text-center font-bebasNeue font-normal mb-4">Cheer Up Messages</h3>
       <ul>
         <li 
