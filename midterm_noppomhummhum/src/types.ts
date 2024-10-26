@@ -20,4 +20,5 @@ export interface Username{
   username: string;
   email: string;
   roles: string[];
+  avatar: string[];
 }
