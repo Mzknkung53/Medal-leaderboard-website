@@ -32,4 +32,7 @@ export default {
       },
     });
   },
+  getUser(username: string) {
+    return apiClient.get(`/getUser/${username}`)
+  }
 };

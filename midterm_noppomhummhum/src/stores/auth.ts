@@ -23,6 +23,9 @@ export const useAuthStore = defineStore('auth', {
         },
         isAdmin(): boolean {
             return this.user?.roles?.includes("ROLE_ADMIN") || false;
+        },
+        currentUserEmail(): string {
+            return this.user?.email || '';
         }
     },
     actions: {
@@ -32,7 +35,6 @@ export const useAuthStore = defineStore('auth', {
                 password: password
             }).then((response) => {
                 this.token = response.data.access_token;
-
                 this.user = {
                     id: response.data.id,
                     roles: response.data.roles,
@@ -80,7 +82,6 @@ export const useAuthStore = defineStore('auth', {
                 });
         },
         logout() {
-            console.log('logout');
             this.token = null;
             this.user = null;
             localStorage.removeItem('access_token');
@@ -92,4 +93,3 @@ export const useAuthStore = defineStore('auth', {
         }
     },
 });
-

@@ -19,6 +19,8 @@ import CountryEditView from '@/views/CountryEditView.vue';
 import UserPageView from '@/views/UserPageView.vue';
 import RegisterPageView from '@/views/RegisterPageView.vue';
 import ImageUpload from '@/components/ImageUpload.vue';
+import ProfilePage from '@/views/ProfilePage.vue';
+import EditeProfilePage from '@/views/EditeProfilePage.vue';
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -62,6 +64,16 @@ const router = createRouter({
       path: '/login',
       name: 'login',
       component: LoginViewPage
+    },
+    {
+      path: '/profile',
+      name: 'profile',
+      component: ProfilePage
+    },
+    {
+      path: '/profile-edit',
+      name: 'profile-edit',
+      component: EditeProfilePage
     },
     {
       path: '/country/:code',
