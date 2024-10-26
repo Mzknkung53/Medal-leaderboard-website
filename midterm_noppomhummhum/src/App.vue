@@ -16,11 +16,13 @@ watch(
 </script>
 
 <template>
-  <div class="bg-color1 h-screen">
+  <div class="bg-color1 min-h-screen flex flex-col">
     <header>
       <HeadBar/>
     </header>
-    <router-view></router-view>
+    <main class="flex-1 p-4">
+      <router-view></router-view>
+    </main>
   </div>
 </template>
 

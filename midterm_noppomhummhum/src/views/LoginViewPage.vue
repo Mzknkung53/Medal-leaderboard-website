@@ -33,7 +33,7 @@ const onSubmit = handleSubmit((values) => {
 })
 </script>
 <template>
-    <div class="flex min-h-full flex-1 flex-col justify-center px-6 py-12 lg:px-8">
+    <div class="flex flex-1 flex-col justify-center px-6 py-12  lg:px-8">
         <div class="sm:mx-auto sm:w-full sm:max-w-sm rounded-lg shadow-lg p-6 border border-indigo-500/30">
             <img class="mx-auto h-20 w-auto mb-4" src="../assets/olympic.png" alt="Your Company">
             <h2 class="text-center text-2xl font-bold tracking-tight text-white">Sign in to your account</h2>

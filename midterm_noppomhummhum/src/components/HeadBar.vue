@@ -14,10 +14,15 @@ if (token && user) {
 } else {
   authStore.logout()
 }
+
+const handleLogout = () => {
+  authStore.logout(); // Call the logout method from the store
+  router.push({ name: 'login' }); // Redirect to the login page if needed
+};
 </script>
 
 <template>
-  <nav class="bg-gradient-to-t from-color1 to-color4 p-6">
+  <nav class="bg-gradient-to-t from-color1 to-color4 p-6 h-full">
     <div class="text-white font-bold text-m">
       <div class="flex justify-between items-center h-full">
         <RouterLink 
@@ -52,7 +57,7 @@ if (token && user) {
               </RouterLink>
             </li>
             <li class="nav-item px-2">
-              <RouterLink :to="{name: 'login'}">
+              <RouterLink @click.prevent="handleLogout" :to="{name: 'login'}">
                 <p class="pr-5 font-newAmsterdam text-xl font-normal">Log Out</p>
               </RouterLink>
             </li>
