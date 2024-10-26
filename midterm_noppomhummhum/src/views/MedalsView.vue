@@ -27,7 +27,7 @@ onMounted(() => {
   loadAllCountries(); // Load countries on mount
 });
 
-// Fetch all countries
+// Fetch all countries from the API
 async function loadAllCountries() {
   networkError.value = false;
   try {
@@ -40,24 +40,31 @@ async function loadAllCountries() {
   }
 }
 
-// Filter countries based on the search query
+// Filter and sort countries based on the search query
 function filterCountries() {
   const query = searchQuery.value.toLowerCase();
 
-  searchResults.value = allCountries.value.filter(
-    (country) =>
-      country.countryName.toLowerCase().includes(query) ||
-      country.countryCode.toLowerCase().includes(query)
-  );
+  searchResults.value = allCountries.value
+    .filter(
+      (country) =>
+        country.countryName.toLowerCase().includes(query) ||
+        country.countryCode.toLowerCase().includes(query)
+    )
+    .sort((a, b) => totalGoldMedals(b) - totalGoldMedals(a)); // Sort by gold medals descending
 
   numberOfCountries.value = searchResults.value.length;
   LastPage.value = (currentPage.value * itemsPerPage.value) >= numberOfCountries.value;
   updateQueryParams(); // Ensure query params are reflected in the URL
 }
 
+// Calculate the total gold medals for a country
+function totalGoldMedals(country: Country): number {
+  return country.sportMedals?.reduce((total, medal) => total + medal.goldMedalCount, 0) || 0;
+}
+
 // Watch for changes in search query or pagination to update the view
 watch([searchQuery, currentPage, itemsPerPage], () => {
-  filterCountries();
+  filterCountries(); // Re-filter countries whenever any of these change
 });
 
 // Load countries for the current page with pagination
@@ -66,6 +73,9 @@ function loadCountriesForPage() {
   const end = start + itemsPerPage.value;
   return searchResults.value.slice(start, end);
 }
+
+// Calculate the starting index for the current page
+const startIndex = computed(() => (currentPage.value - 1) * itemsPerPage.value);
 
 // Pagination functions
 function nextPage() {
@@ -174,7 +184,7 @@ function goToAddCountry() {
             v-for="(country, index) in loadCountriesForPage()"
             :key="country.countryId"
             :countryData="country"
-            :no="index + 1 + (currentPage - 1) * itemsPerPage"
+            :no="startIndex + index + 1"
           />
         </tbody>
       </table>
@@ -192,8 +202,7 @@ function goToAddCountry() {
           @click="nextPage"
           :disabled="LastPage"
           class="px-4 py-2"
-          :class="LastPage ? 'bg-gray-200 text-gray-800 opacity-50' : 'bg-color4 text-white'"
-        >
+          :class="LastPage ? 'bg-gray-200 text-gray-800 opacity-50' : 'bg-color4 text-white'">
           Next
         </button>
       </div>
