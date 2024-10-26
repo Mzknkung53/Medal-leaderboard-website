@@ -41,7 +41,12 @@ if (token && user) {
             </li>
           </ul>
           <ul v-if="authStore.currentUserName" class="flex navbar-nav ml-auto">
-            <li class="nav-item px-2">
+            <li v-if="authStore.isAdmin" class="nav-item px-2">
+              <RouterLink :to="{name: 'user-page-view'}">
+                <p class="pr-5 font-newAmsterdam text-xl font-normal">{{ authStore.currentUserName }}</p>
+              </RouterLink>
+            </li>
+            <li v-else class="nav-item px-2">
               <RouterLink :to="{name: ''}">
                 <p class="pr-5 font-newAmsterdam text-xl font-normal">{{ authStore.currentUserName }}</p>
               </RouterLink>
