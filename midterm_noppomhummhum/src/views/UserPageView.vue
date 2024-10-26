@@ -3,9 +3,12 @@ import { onMounted, ref, type Ref } from 'vue';
 import OlympicService from '@/services/OlympicService';
 import type { Username } from '@/types';
 import axios from 'axios';
+import { useRouter } from 'vue-router';
+import path from 'path';
 
 // Define refs for users and network error tracking
 const allUser: Ref<Username[]> = ref([]);
+const router = useRouter()
 const networkError = ref(false);
 const errorMessage = ref(''); // To display error messages if needed
 
@@ -39,7 +42,8 @@ async function handleRoleChange(userId: number, currentRoles: string[]) {
             }
         });
 
-        alert('User role updated successfully!'); // User feedback for success
+        console.log('User role updated successfully!'); 
+        router.push({path: '/'})
     } catch (error) {
         console.error('Failed to update role:', error.response ? error.response.data : error.message);
         if (user) {

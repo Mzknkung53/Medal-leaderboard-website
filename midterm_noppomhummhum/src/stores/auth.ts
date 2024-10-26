@@ -3,14 +3,14 @@ import axios from 'axios';
 import type { AxiosInstance } from 'axios';
 import type { Username } from '@/types';
 
+// Set up the Axios instance
 const apiClient: AxiosInstance = axios.create({
     baseURL: "http://localhost:8080/",
-    withCredentials: false,
     headers: {
         Accept: 'application/json',
         'Content-Type': 'application/json'
     }
-})
+});
 
 export const useAuthStore = defineStore('auth', {
     state: () => ({
@@ -26,68 +26,50 @@ export const useAuthStore = defineStore('auth', {
         }
     },
     actions: {
-        login(username: string, password: string) {
-            return apiClient.post('/api/v1/auth/authenticate', {
-                username: username,
-                password: password
-            }).then((response) => {
-                this.token = response.data.access_token;
-
-                this.user = {
-                    id: response.data.id,
-                    roles: response.data.roles,
-                    firstname: response.data.firstname,
-                    lastname: response.data.lastname,
-                    username: response.data.username,
-                    email: response.data.email,
-                };
-
-                localStorage.setItem('access_token', this.token as string);
-                localStorage.setItem('user', JSON.stringify(this.user));
-
-                axios.defaults.headers.common['Authorization'] = `Bearer ${this.token}`;
-                return response;
+        async login(username: string, password: string) {
+            const response = await apiClient.post('/api/v1/auth/authenticate', {
+                username,
+                password
             });
-        },
-        register(firstname: string, lastname: string, username: string, email: string, password: string, avatar: File | null) {
-            const formData = new FormData();
-            formData.append('firstname', firstname);
-            formData.append('lastname', lastname);
-            formData.append('username', username);
-            formData.append('email', email);
-            formData.append('password', password);
-            if (avatar) formData.append('avatar', avatar);
 
-            return apiClient.post('/api/v1/auth/register', formData)
-                .then((response) => {
-                    this.token = response.data.accessToken;
-                    this.user = {
-                        id: response.data.id,
-                        roles: response.data.roles,
-                        firstname: response.data.firstname,
-                        lastname: response.data.lastname,
-                        username: response.data.username,
-                        email: response.data.email,
-                        avatar: response.data.avatar
-                    };
+            // Set token and user data from response
+            this.token = response.data.access_token;
+            this.user = {
+                id: response.data.id,
+                roles: response.data.roles,
+                firstname: response.data.firstname,
+                lastname: response.data.lastname,
+                username: response.data.username,
+                email: response.data.email,
+            };
 
-                    localStorage.setItem('access_token', this.token as string);
-                    localStorage.setItem('user', JSON.stringify(this.user));
+            // Store in localStorage
+            localStorage.setItem('access_token', this.token as string);
+            localStorage.setItem('user', JSON.stringify(this.user));
 
-                    axios.defaults.headers.common['Authorization'] = `Bearer ${this.token}`;
-                    return response;
-                });
+            // Set the default Authorization header for all Axios requests
+            axios.defaults.headers.common['Authorization'] = `Bearer ${this.token}`;
+            return response;
         },
         logout() {
-            console.log('logout');
             this.token = null;
             this.user = null;
             localStorage.removeItem('access_token');
             localStorage.removeItem('user');
+            delete axios.defaults.headers.common['Authorization'];
         },
-        reload(token: string, user: Username) {
-            this.token = token;
-            this.user = user;
+        reload() {
+            // Reload token and user from localStorage if they exist
+            const storedToken = localStorage.getItem('access_token');
+            const storedUser = localStorage.getItem('user');
+
+            if (storedToken && storedUser) {
+                this.token = storedToken;
+                this.user = JSON.parse(storedUser);
+
+                // Set the default Authorization header for all Axios requests
+                axios.defaults.headers.common['Authorization'] = `Bearer ${this.token}`;
+            }
         }
-    },
+    }
 });
