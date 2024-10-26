@@ -10,12 +10,24 @@ export default {
     });
   },
   getAllCountries() {
-    return apiClient.get('/all-countries')
+    return apiClient.get('/all-countries');
   },
   getCountrieById(id: number) {
     return apiClient.get(`/countries/${id}`);
   },
+
   getAllUsers() {
     return apiClient.get('/getAllUser')
   }
+
+  // New method for searching countries by name
+  searchCountries(name: string, page = 1, limit = 5) {
+    return apiClient.get(`/countries/search`, {
+      params: {
+        name,
+        _page: page,
+        _limit: limit,
+      },
+    });
+  },
 };
