@@ -14,7 +14,7 @@ const authStore = useAuthStore();
 
 const allCountries: Ref<Country[]> = ref([]); // Store all countries
 const searchResults: Ref<Country[]> = ref([]); // Store filtered search results
-const searchQuery = ref<string>(route.query.search || ''); // Bind search query from URL
+const searchQuery = ref<string>(Array.isArray(route.query.search) ? route.query.search[0] || '' : route.query.search || '');
 const currentPage = ref<number>(parseInt(route.query.page as string) || 1); // Page from URL
 const itemsPerPage = ref<number>(parseInt(route.query.itemsPerPage as string) || 5); // Items per page from URL
 
@@ -59,8 +59,14 @@ function filterCountries() {
 
 // Calculate the total gold medals for a country
 function totalGoldMedals(country: Country): number {
-  return country.sportMedals?.reduce((total, medal) => total + medal.goldMedalCount, 0) || 0;
+  if (!Array.isArray(country.sportMedals)) return 0;
+
+  return country.sportMedals.reduce(
+    (total, medal) => total + medal.goldMedalCount,
+    0
+  );
 }
+
 
 // Watch for changes in search query or pagination to update the view
 watch([searchQuery, currentPage, itemsPerPage], () => {

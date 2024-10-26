@@ -1,7 +1,18 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { useAuthStore } from '@/stores/auth';
+import ImageUpload from '@/components/ImageUpload.vue';
+import type { Username } from '@/types';
 
+const user = ref<Username>({
+    id: 0,
+    firstname: '',
+    lastname: '',
+    username: '',
+    email: '',
+    roles: [],
+    avatar: [],
+});
 const authStore = useAuthStore();
 const firstname = ref('');
 const lastname = ref('');
@@ -18,95 +29,140 @@ const onFileChange = (event: Event) => {
 
 const register = () => {
     if (password.value !== confirmPassword.value) {
-        alert("Passwords do not match!");
+        alert('Passwords do not match!');
         return;
     }
-    authStore.register(firstname.value, lastname.value, username.value, email.value, password.value, avatar.value)
+    authStore
+        .register(
+            firstname.value,
+            lastname.value,
+            username.value,
+            email.value,
+            password.value,
+            avatar.value
+        )
         .then(() => {
-            console.log("User registered successfully");
+            console.log('User registered successfully');
         })
         .catch((error) => {
-            console.error("Registration error:", error);
+            console.error('Registration error:', error);
         });
 };
 </script>
 
 <template>
-    <div class="flex items-center justify-center min-h-screen bg-gray-100">
-        <div class="bg-white p-8 rounded shadow-md w-full max-w-md">
-            <h2 class="text-2xl font-bold mb-6 text-center">Register</h2>
-            <form @submit.prevent="register">
-                <div class="mb-4">
-                    <label class="block text-gray-700">First Name</label>
+    <div class="flex items-center justify-center min-h-screen bg-gray-900 px-6 py-12 lg:px-8">
+        <div class="sm:mx-auto sm:w-full sm:max-w-sm bg-gray-800 rounded-lg shadow-lg p-6 border border-indigo-500/30">
+            <img class="mx-auto h-20 w-auto mb-4" src="../assets/olympic.png" alt="Olympic logo">
+            <h2 class="text-center text-2xl font-bold tracking-tight text-white mb-6">
+                Create your account
+            </h2>
+            <form @submit.prevent="register" class="space-y-6">
+                <div>
+                    <label for="firstname" class="block text-sm font-medium text-gray-300">
+                        First Name
+                    </label>
                     <input
                         v-model="firstname"
                         type="text"
-                        class="w-full p-2 border rounded mt-1"
+                        id="firstname"
                         placeholder="Enter your first name"
+                        class="mt-1 w-full p-2 rounded-lg focus:ring-2 focus:ring-indigo-500 shadow-sm bg-gray-700 text-white border-none"
                     />
                 </div>
-                <div class="mb-4">
-                    <label class="block text-gray-700">Last Name</label>
+
+                <div>
+                    <label for="lastname" class="block text-sm font-medium text-gray-300">
+                        Last Name
+                    </label>
                     <input
                         v-model="lastname"
                         type="text"
-                        class="w-full p-2 border rounded mt-1"
+                        id="lastname"
                         placeholder="Enter your last name"
+                        class="mt-1 w-full p-2 rounded-lg focus:ring-2 focus:ring-indigo-500 shadow-sm bg-gray-700 text-white border-none"
                     />
                 </div>
-                <div class="mb-4">
-                    <label class="block text-gray-700">Username</label>
+
+                <div>
+                    <label for="username" class="block text-sm font-medium text-gray-300">
+                        Username
+                    </label>
                     <input
                         v-model="username"
                         type="text"
-                        class="w-full p-2 border rounded mt-1"
+                        id="username"
                         placeholder="Enter your username"
+                        class="mt-1 w-full p-2 rounded-lg focus:ring-2 focus:ring-indigo-500 shadow-sm bg-gray-700 text-white border-none"
                     />
                 </div>
-                <div class="mb-4">
-                    <label class="block text-gray-700">Email</label>
+
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-300">
+                        Email
+                    </label>
                     <input
                         v-model="email"
                         type="email"
-                        class="w-full p-2 border rounded mt-1"
+                        id="email"
                         placeholder="Enter your email"
+                        class="mt-1 w-full p-2 rounded-lg focus:ring-2 focus:ring-indigo-500 shadow-sm bg-gray-700 text-white border-none"
                     />
                 </div>
-                <div class="mb-4">
-                    <label class="block text-gray-700">Avatar</label>
-                    <input
-                        type="file"
-                        @change="onFileChange"
-                        class="w-full p-2 border rounded mt-1"
-                    />
-                </div>
-                <div class="mb-4">
-                    <label class="block text-gray-700">Password</label>
+
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-300">
+                        Password
+                    </label>
                     <input
                         v-model="password"
                         type="password"
-                        class="w-full p-2 border rounded mt-1"
+                        id="password"
                         placeholder="Enter your password"
+                        class="mt-1 w-full p-2 rounded-lg focus:ring-2 focus:ring-indigo-500 shadow-sm bg-gray-700 text-white border-none"
                     />
                 </div>
-                <div class="mb-6">
-                    <label class="block text-gray-700">Confirm Password</label>
+
+                <div>
+                    <label for="confirmPassword" class="block text-sm font-medium text-gray-300">
+                        Confirm Password
+                    </label>
                     <input
                         v-model="confirmPassword"
                         type="password"
-                        class="w-full p-2 border rounded mt-1"
+                        id="confirmPassword"
                         placeholder="Confirm your password"
+                        class="mt-1 w-full p-2 rounded-lg focus:ring-2 focus:ring-indigo-500 shadow-sm bg-gray-700 text-white border-none"
                     />
                 </div>
-                <RouterLink :to="{ name: 'login' }" @click.prevent="register">
-                <button 
-                    type="submit"
-                    class="w-full bg-blue-500 text-white p-2 rounded hover:bg-blue-600"
-                >
-                    Register
-                </button>
-                </RouterLink>
+
+                <div>
+                    <label for="avatar" class="block text-sm font-medium text-gray-300">
+                        Avatar
+                    </label>
+                    <input
+                        @change="onFileChange"
+                        type="file"
+                        id="avatar"
+                        class="mt-1 w-full p-2 rounded-lg focus:ring-2 focus:ring-indigo-500 shadow-sm bg-gray-700 text-white border-none"
+                    />
+                </div>
+
+                <div>
+                    <button
+                        type="submit"
+                        class="w-full bg-indigo-600 text-white p-2 rounded-lg hover:bg-indigo-500 transition duration-200 focus:ring-2 focus:ring-indigo-400 shadow-lg"
+                    >
+                        Register
+                    </button>
+                </div>
             </form>
+            <p class="mt-6 text-center text-sm text-gray-400">
+                Already have an account?
+                <router-link to="{ name: 'login' }" class="font-semibold text-indigo-400 hover:text-indigo-300">
+                    Log in here
+                </router-link>
+            </p>
         </div>
     </div>
 </template>

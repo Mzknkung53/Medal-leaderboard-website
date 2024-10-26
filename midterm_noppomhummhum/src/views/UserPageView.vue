@@ -4,8 +4,7 @@ import OlympicService from '@/services/OlympicService';
 import type { Username } from '@/types';
 import axios from 'axios';
 import { useRouter } from 'vue-router';
-import path from 'path';
-
+import type { AxiosError } from 'axios';
 // Define refs for users and network error tracking
 const allUser: Ref<Username[]> = ref([]);
 const router = useRouter()
@@ -26,30 +25,31 @@ onMounted(async () => {
 
 // Handle role changes for a user
 async function handleRoleChange(userId: number, currentRoles: string[]) {
-    const newRole = currentRoles.includes('ROLE_ADMIN') ? 'ROLE_USER' : 'ROLE_ADMIN'; // Toggle role
+    const newRole = currentRoles.includes('ROLE_ADMIN') ? 'ROLE_USER' : 'ROLE_ADMIN';
 
-    // Optimistically update the UI
     const user = allUser.value.find((u) => u.id === userId);
-    if (user) {
-        user.roles = [newRole]; // Update the role locally
-    }
+    if (user) user.roles = [newRole]; // Optimistically update UI
 
     try {
-        const token = localStorage.getItem('access_token')
+        const token = localStorage.getItem('access_token');
         await axios.put(`http://localhost:8080/updateRole/${userId}`, { roles: [newRole] }, {
             headers: {
-                Authorization: `Bearer ${token}` // Include your JWT token here
-            }
+                Authorization: `Bearer ${token}`,
+            },
         });
 
-        console.log('User role updated successfully!'); 
-        router.push({path: '/'})
+        console.log('User role updated successfully!');
+        router.push({ path: '/' });
     } catch (error) {
-        console.error('Failed to update role:', error.response ? error.response.data : error.message);
-        if (user) {
-            user.roles = currentRoles; // Revert back to original roles on failure
-        }
-        alert('Failed to update user role. Please try again.'); // User feedback for error
+        const axiosError = error as AxiosError; // Use type assertion
+
+        console.error(
+            'Failed to update role:',
+            axiosError.response ? axiosError.response.data : axiosError.message
+        );
+
+        if (user) user.roles = currentRoles; // Revert role on failure
+        alert('Failed to update user role. Please try again.');
     }
 }
 </script>
