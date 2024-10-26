@@ -1,68 +1,84 @@
-<script>
+<script setup lang="ts">
+// EditProfile.vue
+import { ref, onMounted } from 'vue';
+import { useAuthStore } from '@/stores/auth';
+import axios from 'axios';
+import { useRouter } from 'vue-router';
+import OlympicService from '@/services/OlympicService';
+import type { Username } from '@/types';
 
+const router = useRouter();
+const authStore = useAuthStore();
+const username = ref('');
+const email = ref('');
+const user = ref<Username | null>(null);
 
+// Fetch user data
+function handleFetchUser() {
+    OlympicService.getUser(authStore.currentUserName)
+        .then((response) => {
+            console.log('User data fetched:', response.data); // Debugging line
+            user.value = response.data; // Assuming response.data is a single user object
+            
+            // Set username and email after fetching the user data
+            if (user.value) {
+                username.value = user.value.username; // Set the username
+                email.value = user.value.email;       // Set the email
+            }
+        })
+        .catch((error) => {
+            console.log('Error: ', error);
+        });
+}
+
+// Fetch user data on component mount
+onMounted(() => {
+    handleFetchUser();
+});
+
+// Function to update user profile
+const updateProfile = async () => {
+    try {
+        const updatedUserData = {
+            username: username.value, // Use the updated value from input
+            email: email.value,       // Use the updated value from input
+        };
+
+        // Make sure the endpoint is correct
+        await axios.put(`http://localhost:8080/updateUser/${user.value?.id}`, updatedUserData);
+        alert('Profile updated successfully!');
+        router.push('/'); // Redirect after successful update
+    } catch (error) {
+        console.error('Failed to update profile:', error);
+        alert('An error occurred while updating the profile.');
+    }
+};
 </script>
+
 <template>
   <div class="max-w-4xl mx-auto p-8 bg-white shadow-md rounded-md">
     <h1 class="text-2xl font-bold mb-6">Edit Profile</h1>
-    <form @submit.prevent="updateCountry">
+    <form @submit.prevent="updateProfile">
       <div class="mb-4">
-        <label class="block text-gray-700 font-medium mb-2" for="countryName">Username</label>
+        <label class="block text-gray-700 font-medium mb-2" for="username">Username</label>
         <input
-          v-model="Username"
+          v-model="username" 
           type="text"
-          id="countryName"
+          id="username"
           class="w-full px-3 py-2 border rounded-md"
           required
         />
       </div>
 
       <div class="mb-4">
-        <label class="block text-gray-700 font-medium mb-2" for="countryCode">Email</label>
+        <label class="block text-gray-700 font-medium mb-2" for="email">Email</label>
         <input
-          v-model="countryCode"
-          type="text"
-          id="countryCode"
+          v-model="email" 
+          type="email"
+          id="email"
           class="w-full px-3 py-2 border rounded-md"
           required
         />
-      </div>
-
-      <div class="mb-4">
-        <label class="block text-gray-700 font-medium mb-2">Sport Medals</label>
-        <div v-for="(medal, index) in sportMedals" :key="index" class="mb-2 flex space-x-2">
-          <input
-            v-model="medal.sportName"
-            placeholder="Sport Name"
-            class="flex-1 px-2 py-1 border rounded-md"
-            required
-          />
-          <input
-            v-model.number="medal.goldMedalCount"
-            type="number"
-            placeholder="Gold"
-            class="w-20 px-2 py-1 border rounded-md"
-          />
-          <input
-            v-model.number="medal.silverMedalCount"
-            type="number"
-            placeholder="Silver"
-            class="w-20 px-2 py-1 border rounded-md"
-          />
-          <input
-            v-model.number="medal.bronzeMedalCount"
-            type="number"
-            placeholder="Bronze"
-            class="w-20 px-2 py-1 border rounded-md"
-          />
-          <button
-            type="button"
-            @click="removeMedal(index)"
-            class="px-2 text-red-500"
-          >
-            Remove
-          </button>
-        </div>
       </div>
 
       <button type="submit" class="mt-4 px-6 py-2 bg-green-500 text-white rounded-md">

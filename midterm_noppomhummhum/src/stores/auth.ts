@@ -24,9 +24,6 @@ export const useAuthStore = defineStore('auth', {
         isAdmin(): boolean {
             return this.user?.roles?.includes("ROLE_ADMIN") || false;
         },
-        currentUserEmail(): string {
-            return this.user?.email || '';
-        }
     },
     actions: {
         login(username: string, password: string) {
