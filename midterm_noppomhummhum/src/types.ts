@@ -19,4 +19,5 @@ export interface Username{
   lastname: string;
   username: string;
   email: string;
+  roles: string[];
 }

@@ -27,24 +27,34 @@ const isErrror =computed (() => {
 })
 </script>
 <template>
-    <div>
-        <div class="mt-2">
-            <input :type="type" :id="uuid" :class="placeholderErrorClass" :placeholder="placeholder" v-bind="$attrs" v-model="modelValue" :aria-describedby="error ? `${uuid}-error`: undefined" :aria-invalid="error ? true : false">
-            <ErrorMessage class="inline-flex text-sm text-red-700" v-if="error" :id="`${uuid}-error`">
-                {{ error }}
+    <div class="w-full">
+        <div class="mt-2 relative">
+            <input 
+                :type="type" 
+                :id="uuid" 
+                :class="['w-full px-4 py-2 text-sm rounded-lg border border-gray-300 focus:border-indigo-500 text-white', placeholderErrorClass]" 
+                :placeholder="placeholder" 
+                v-bind="$attrs" 
+                v-model="modelValue" 
+                :aria-describedby="error ? `${uuid}-error`: undefined" 
+                :aria-invalid="error ? true : false"
+                class="focus:ring-2 focus:ring-indigo-500 shadow-sm transition duration-200 bg-transparent"
+            />
+            <ErrorMessage v-if="error" :id="`${uuid}-error`" class="flex items-center mt-1 text-sm text-red-500">
+                <span class="mr-1">{{ error }}</span>
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    class=" w-6 h-6"
+                    class="w-5 h-5 text-red-500"
                     fill="none"
-                    view-box="0 0 24 24"
+                    viewBox="0 0 24 24"
                     stroke="currentColor"
                 >
-                <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M6 18L18 6M6 6112 12"
-                />
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M6 18L18 6M6 6l12 12"
+                    />
                 </svg>
             </ErrorMessage>
         </div>
