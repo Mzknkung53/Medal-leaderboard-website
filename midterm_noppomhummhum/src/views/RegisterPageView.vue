@@ -5,14 +5,14 @@ import ImageUpload from '@/components/ImageUpload.vue';
 import type { Username } from '@/types';
 
 const user = ref<Username>({
-    id : 0,
+    id: 0,
     firstname: '',
     lastname: '',
     username: '',
     email: '',
     roles: [],
     avatar: [],
-})
+});
 const authStore = useAuthStore();
 const firstname = ref('');
 const lastname = ref('');
@@ -24,7 +24,7 @@ const avatar = ref<File | null>(null);
 
 const onFileChange = (event: Event) => {
     const target = event.target as HTMLInputElement;
-    const file = target.files ? target.files[0] : null;
+    avatar.value = target.files ? target.files[0] : null;
 };
 
 const register = () => {
@@ -110,8 +110,6 @@ const register = () => {
                     />
                 </div>
 
-                </div>
-
                 <div>
                     <label for="password" class="block text-sm font-medium text-gray-300">
                         Password
@@ -134,6 +132,18 @@ const register = () => {
                         type="password"
                         id="confirmPassword"
                         placeholder="Confirm your password"
+                        class="mt-1 w-full p-2 rounded-lg focus:ring-2 focus:ring-indigo-500 shadow-sm bg-gray-700 text-white border-none"
+                    />
+                </div>
+
+                <div>
+                    <label for="avatar" class="block text-sm font-medium text-gray-300">
+                        Avatar
+                    </label>
+                    <input
+                        @change="onFileChange"
+                        type="file"
+                        id="avatar"
                         class="mt-1 w-full p-2 rounded-lg focus:ring-2 focus:ring-indigo-500 shadow-sm bg-gray-700 text-white border-none"
                     />
                 </div>
