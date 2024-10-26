@@ -9,16 +9,18 @@ export default {
       },
     });
   },
+
   getAllCountries() {
     return apiClient.get('/all-countries');
   },
+
   getCountrieById(id: number) {
     return apiClient.get(`/countries/${id}`);
   },
 
   getAllUsers() {
-    return apiClient.get('/getAllUser')
-  }
+    return apiClient.get('/getAllUser');
+  }, // <== Add a missing comma here
 
   // New method for searching countries by name
   searchCountries(name: string, page = 1, limit = 5) {
