@@ -1,9 +1,15 @@
 <script setup lang="ts">
+import { defineComponent, h } from 'vue';
+
 interface ErrorMessageProps {
-    id: string
+  id: string;
 }
-defineProps<ErrorMessageProps>()
+
+defineProps<ErrorMessageProps>();
 </script>
+
 <template>
-    <p aria-live="assertlive" class="errorMessage" :id="id"><slot/></p>
+  <p :id="id" aria-live="assertive" class="errorMessage">
+    <slot />
+  </p>
 </template>
