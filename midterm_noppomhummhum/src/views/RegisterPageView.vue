@@ -145,18 +145,6 @@ const register = async () => {
                 </div>
 
                 <div>
-                    <label for="avatar" class="block text-sm font-medium text-gray-300">
-                        Avatar
-                    </label>
-                    <input
-                        @change="onFileChange"
-                        type="file"
-                        id="avatar"
-                        class="mt-1 w-full p-2 rounded-lg focus:ring-2 focus:ring-indigo-500 shadow-sm bg-gray-700 text-white border-none"
-                    />
-                </div>
-
-                <div>
                     <RouterLink :to="{name: 'login'}" @click.prevent="register">
                         <button
                         type="submit"
