@@ -2,6 +2,7 @@
 import { ref, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import axios from 'axios';
+import type { AxiosError } from 'axios';
 
 const route = useRoute();
 const router = useRouter();
@@ -25,7 +26,11 @@ onMounted(async () => {
     backgroundImage.value = country.backgroundImage;
     sportMedals.value = country.sportMedals;
   } catch (error) {
-    console.error('Failed to fetch country:', error.response ? error.response.data : error.message);
+    const axiosError = error as AxiosError;
+    console.error(
+      'Failed to fetch country:',
+      axiosError.response ? axiosError.response.data : axiosError.message
+    );
     alert('An error occurred while loading the country.');
   }
 });
@@ -40,13 +45,20 @@ async function updateCountry() {
       sportMedals: sportMedals.value,
     };
 
-    console.log('Sending updated medals:', sportMedals.value);  // Log medals array
+    console.log('Sending updated medals:', sportMedals.value);
 
-    await axios.put(`http://localhost:8080/updatecountries/${route.params.code}`, countryData);
+    await axios.put(
+      `http://localhost:8080/updatecountries/${route.params.code}`,
+      countryData
+    );
     alert('Country updated successfully!');
     router.push('/');
   } catch (error) {
-    console.error('Failed to update country:', error.response ? error.response.data : error.message);
+    const axiosError = error as AxiosError;
+    console.error(
+      'Failed to update country:',
+      axiosError.response ? axiosError.response.data : axiosError.message
+    );
     alert('An error occurred while updating the country.');
   }
 }

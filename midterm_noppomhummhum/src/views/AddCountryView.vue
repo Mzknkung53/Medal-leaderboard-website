@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import axios from 'axios';
+import type { AxiosError } from 'axios';
 
 const router = useRouter();
 
@@ -29,7 +30,11 @@ async function submitCountry() {
     alert('Country added successfully!');
     router.push('/');
   } catch (error) {
-    console.error('Failed to add country:', error.response ? error.response.data : error.message);
+    const axiosError = error as AxiosError;
+    console.error(
+      'Failed to add country:',
+      axiosError.response ? axiosError.response.data : axiosError.message
+    );
     alert('An error occurred while adding the country.');
   }
 }

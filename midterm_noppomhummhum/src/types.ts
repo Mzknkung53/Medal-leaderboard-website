@@ -10,7 +10,7 @@ export interface Country {
     goldMedalCount: number,
     silverMedalCount: number,
     bronzeMedalCount: number
-  }   
+  }[];
 }
 
 export interface Username{
