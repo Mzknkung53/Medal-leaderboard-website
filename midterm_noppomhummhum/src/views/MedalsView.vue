@@ -3,80 +3,84 @@ import { onMounted, ref, computed, watch } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import type { Ref } from 'vue';
 import type { Country } from '../types';
-import OlympicService from '../services/OlympicService';
+import OlympicService from '@/services/OlympicService';
 import CountryCard from '@/components/CountryCard.vue';
 import NetworkError from '@/components/NetworkError.vue';
 import { useAuthStore } from '@/stores/auth';
 
 const router = useRouter();
 const route = useRoute();
+const authStore = useAuthStore();
 
-const authStore = useAuthStore()
-const allCountries: Ref<Country[]> = ref([]);
-const searchQuery = ref<string>(route.query.search || '');
-const currentPage = ref<number>(parseInt(route.query.page as string) || 1);
-const itemsPerPage = ref<number>(parseInt(route.query.itemsPerPage as string) || 5);
+const allCountries: Ref<Country[]> = ref([]); // Store all countries
+const searchResults: Ref<Country[]> = ref([]); // Store filtered search results
+const searchQuery = ref<string>(route.query.search || ''); // Bind search query from URL
+const currentPage = ref<number>(parseInt(route.query.page as string) || 1); // Page from URL
+const itemsPerPage = ref<number>(parseInt(route.query.itemsPerPage as string) || 5); // Items per page from URL
 
 const numberOfCountries = ref(0);
 const LastPage = ref(false);
 const networkError = ref(false);
+const isAdmin = computed(() => authStore.isAdmin); // Check if user is admin
 
 onMounted(() => {
-  loadAllCountries();
+  loadAllCountries(); // Load countries on mount
 });
 
-function loadAllCountries() {
+// Fetch all countries
+async function loadAllCountries() {
   networkError.value = false;
-  OlympicService.getAllCountries()
-    .then((response) => {
-      allCountries.value = response.data;
-      numberOfCountries.value = allCountries.value.length;
-      loadCountries();
-    })
-    .catch((error) => {
-      console.error('There was an error!', error);
-      networkError.value = true;
-    });
+  try {
+    const response = await OlympicService.getAllCountries();
+    allCountries.value = response.data;
+    filterCountries(); // Filter countries based on initial query
+  } catch (error) {
+    console.error('Error loading countries:', error);
+    networkError.value = true;
+  }
 }
 
-function loadCountries() {
-  networkError.value = false;
+// Filter countries based on the search query
+function filterCountries() {
+  const query = searchQuery.value.toLowerCase();
 
-  let filteredCountries = allCountries.value.filter(country =>
-    country.countryName?.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
-    country.countryCode?.toLowerCase().includes(searchQuery.value.toLowerCase())
+  searchResults.value = allCountries.value.filter(
+    (country) =>
+      country.countryName.toLowerCase().includes(query) ||
+      country.countryCode.toLowerCase().includes(query)
   );
 
-  filteredCountries.sort((a, b) => totalGoldMedals(b) - totalGoldMedals(a));
-
-  numberOfCountries.value = filteredCountries.length;
+  numberOfCountries.value = searchResults.value.length;
   LastPage.value = (currentPage.value * itemsPerPage.value) >= numberOfCountries.value;
-
-  const start = (currentPage.value - 1) * itemsPerPage.value;
-  const end = start + itemsPerPage.value;
-  return filteredCountries.slice(start, end);
+  updateQueryParams(); // Ensure query params are reflected in the URL
 }
 
-const totalGoldMedals = (country: Country) => {
-  return country.sportMedals?.reduce((total, medal) => total + medal.goldMedalCount, 0) || 0;
-};
+// Watch for changes in search query or pagination to update the view
+watch([searchQuery, currentPage, itemsPerPage], () => {
+  filterCountries();
+});
 
+// Load countries for the current page with pagination
+function loadCountriesForPage() {
+  const start = (currentPage.value - 1) * itemsPerPage.value;
+  const end = start + itemsPerPage.value;
+  return searchResults.value.slice(start, end);
+}
+
+// Pagination functions
 function nextPage() {
   if (!LastPage.value) {
     currentPage.value += 1;
-    updateQueryParams();
-    loadCountries();
   }
 }
 
 function prevPage() {
   if (currentPage.value > 1) {
     currentPage.value -= 1;
-    updateQueryParams();
-    loadCountries();
   }
 }
 
+// Update the query params in the URL
 function updateQueryParams() {
   router.push({
     path: '/',
@@ -88,32 +92,27 @@ function updateQueryParams() {
   });
 }
 
-watch([searchQuery, currentPage, itemsPerPage], () => {
-  updateQueryParams();
-  loadCountries();
-});
-
-// Navigate to the Add Country page or open a form
+// Navigate to the Add Country page
 function goToAddCountry() {
-  router.push({ path: '/add-country' }); // Or open a modal if you prefer
+  router.push({ path: '/add-country' });
 }
 </script>
-
 
 <template>
   <div class="p-6 m-6">
     <div v-if="networkError">
       <NetworkError />
     </div>
+
     <div v-else class="overflow-x-auto">
-      <!-- Items per page dropdown and Add button -->
       <div class="flex justify-between items-center mb-4">
+        <!-- Items per page dropdown -->
         <div class="flex items-center space-x-4">
           <label for="itemsPerPage" class="text-white text-xl">Countries per page:</label>
           <select
             id="itemsPerPage"
-            @change="loadCountries"
             v-model="itemsPerPage"
+            @change="filterCountries"
             class="px-4 py-2 rounded"
           >
             <option :value="5">5</option>
@@ -122,8 +121,8 @@ function goToAddCountry() {
           </select>
         </div>
 
-        <!-- Add Country Button -->
-        <span v-if="authStore.isAdmin">
+        <!-- Add Country Button (only for admins) -->
+        <span v-if="isAdmin">
           <button
             @click="goToAddCountry"
             class="px-4 py-2 bg-color4 text-white rounded-lg shadow hover:bg-color3"
@@ -133,7 +132,17 @@ function goToAddCountry() {
         </span>
       </div>
 
-      <!-- Your table and pagination code here -->
+      <!-- Search Input -->
+      <div class="flex justify-end items-center mb-4">
+        <input
+          v-model="searchQuery"
+          type="text"
+          placeholder="Search country by name"
+          class="px-4 py-2 rounded border border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-400"
+        />
+      </div>
+
+      <!-- Country Table -->
       <table class="min-w-full divide-y divide-gray-200">
         <thead class="bg-transparent font-bebasNeue">
           <tr>
@@ -142,19 +151,19 @@ function goToAddCountry() {
             <th class="px-6 py-3 text-xl font-medium text-white uppercase tracking-wider">Country</th>
             <th class="px-6 py-3 text-xl font-medium text-white uppercase tracking-wider">
               <div class="flex items-center justify-center">
-                <span><img src="../assets/gold-medal.png" alt="gold medals" class="w-[24px]"></span>
+                <img src="../assets/gold-medal.png" alt="gold medals" class="w-[24px]" />
                 Gold
               </div>
             </th>
-            <th class="px-6 py-3 text-left text-xl font-medium text-white uppercase tracking-wider">
+            <th class="px-6 py-3 text-xl font-medium text-white uppercase tracking-wider">
               <div class="flex items-center justify-center">
-                <span><img src="../assets/silver-medal.png" alt="silver medals" class="w-[24px]"></span>
+                <img src="../assets/silver-medal.png" alt="silver medals" class="w-[24px]" />
                 Silver
               </div>
             </th>
-            <th class="px-6 py-3 text-left text-xl font-medium text-white uppercase tracking-wider">
+            <th class="px-6 py-3 text-xl font-medium text-white uppercase tracking-wider">
               <div class="flex items-center justify-center">
-                <span><img src="../assets/bronze-medal.png" alt="bronze medals" class="w-[24px]"></span>
+                <img src="../assets/bronze-medal.png" alt="bronze medals" class="w-[24px]" />
                 Bronze
               </div>
             </th>
@@ -162,31 +171,32 @@ function goToAddCountry() {
         </thead>
         <tbody class="bg-transparent divide-y divide-gray-200">
           <CountryCard
-            v-for="(country, index) in loadCountries()"
+            v-for="(country, index) in loadCountriesForPage()"
             :key="country.countryId"
             :countryData="country"
             :no="index + 1 + (currentPage - 1) * itemsPerPage"
           />
         </tbody>
       </table>
-    </div>
-    <div v-if="!networkError" class="mt-4 flex justify-between">
-      <button
-        @click="prevPage"
-        :disabled="currentPage === 1"
-        class="px-4 py-2 bg-white text-gray-800 rounded disabled:opacity-50"
-      >
-        Prev
-      </button>
-      <button
-        @click="nextPage"
-        :disabled="LastPage"
-        class="px-4 py-2"
-        :class="LastPage ? 'bg-gray-200 rounded-lg text-gray-800 cursor-not-allowed opacity-50' : 'bg-color4 rounded-lg text-white'"
-      >
-        Next
-      </button>
+
+      <!-- Pagination Controls -->
+      <div class="mt-4 flex justify-between">
+        <button
+          @click="prevPage"
+          :disabled="currentPage === 1"
+          class="px-4 py-2 bg-white text-gray-800 rounded disabled:opacity-50"
+        >
+          Prev
+        </button>
+        <button
+          @click="nextPage"
+          :disabled="LastPage"
+          class="px-4 py-2"
+          :class="LastPage ? 'bg-gray-200 text-gray-800 opacity-50' : 'bg-color4 text-white'"
+        >
+          Next
+        </button>
+      </div>
     </div>
   </div>
 </template>
-
