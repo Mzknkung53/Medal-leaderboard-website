@@ -93,6 +93,12 @@ const router = createRouter({
           path: 'sport',
           name: 'sport',
           component: CountrySportView
+        },
+        {
+          path: 'edit',  
+          name: 'edit-country',
+          component: CountryEditView,
+          props: true
         }
       ]
     },
