@@ -17,6 +17,7 @@ import LoginViewPage from '@/views/LoginViewPage.vue';
 import CountryEditView from '@/views/CountryEditView.vue';
 
 import UserPageView from '@/views/UserPageView.vue';
+import RegisterPageView from '@/views/RegisterPageView.vue';
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -45,6 +46,11 @@ const router = createRouter({
       path: '/about-us',
       name: 'about-us-page',
       component: AboutUsPage
+    },
+    {
+      path: '/register',
+      name: 'register',
+      component: RegisterPageView
     },
     {
       path: '/login',

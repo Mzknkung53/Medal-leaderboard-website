@@ -35,6 +35,11 @@ const handleLogout = () => {
         <div>
           <ul v-if="!authStore.currentUserName" class="flex navbar-nav ml-auto">
             <li class="nav-item px-2">
+              <RouterLink :to="{name: 'register'}">
+                <p class="pr-5 font-newAmsterdam text-xl font-normal">Register</p>
+              </RouterLink>
+            </li>
+            <li class="nav-item px-2">
               <RouterLink :to="{name: 'login'}">
                 <p class="pr-5 font-newAmsterdam text-xl font-normal">Login</p>
               </RouterLink>
