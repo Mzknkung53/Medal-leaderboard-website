@@ -23,6 +23,7 @@ import ImageUpload from '@/components/ImageUpload.vue';
 import ProfilePage from '@/views/ProfilePage.vue';
 import EditeProfilePage from '@/views/EditeProfilePage.vue';
 
+import UpdateAvatarView from '@/views/UpdateAvatarView.vue';
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -66,14 +67,20 @@ const router = createRouter({
       component: ImageUpload,
     },
     {
+      path: '/avatar-update',
+      name: 'avatar-update',
+      component: UpdateAvatarView
+    },
+    {
       path: '/login',
       name: 'login',
       component: LoginViewPage,
     },
     {
-      path: '/profile',
+      path: '/profile/:id',
       name: 'profile',
       component: ProfilePage,
+      props: true, // enables passing route params as props
     },
     {
       path: '/profile-edit',
