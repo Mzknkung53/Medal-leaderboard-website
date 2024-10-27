@@ -37,7 +37,7 @@ onMounted(() => {
                     :key="image"
                     :src="image"
                     alt=""
-                    class="rounded-lg shadow-md w-60 h-auto object-cover"
+                    class="rounded-full shadow-md w-40 h-40 object-cover"
                     />
                 </div>
             </div>

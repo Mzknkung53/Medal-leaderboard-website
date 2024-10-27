@@ -27,6 +27,9 @@ export const useAuthStore = defineStore('auth', {
         isAdmin(): boolean {
             return this.user?.roles?.includes("ROLE_ADMIN") || false;
         },
+        authorizationHeader(): string {
+            return `Bearer ${this.token}`
+        }
     },
     actions: {
         login(username: string, password: string) {

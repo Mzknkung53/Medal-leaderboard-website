@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import Uploader from 'vue-media-upload'
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
+import { useAuthStore } from '@/stores/auth';
+
+const authStore = useAuthStore()
+
+const authorizeHeader = computed(()  => {
+  return {authorizeHeader: authStore.authorizationHeader}
+})
 
 interface Props {
   modelValue?: string[];
@@ -37,5 +44,5 @@ const onChanged = (files: any) => {
 </script>
 
 <template>
-  <Uploader :server="uploadUrl" @change="onChanged" :media="media"></Uploader>
+  <Uploader :server="uploadUrl" @change="onChanged" :media="media" :headers="authorizeHeader"></Uploader>
 </template>
