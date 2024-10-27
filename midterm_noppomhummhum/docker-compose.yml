@@ -1,6 +1,5 @@
-version: "3.9"
 services:
-web:
-image: "philiphousden/se331-frontend:latest"
-ports:
-- 8001:80
+  web:
+    image: "philiphousden/se331-frontend:latest"
+    ports:
+      - 8001:80
