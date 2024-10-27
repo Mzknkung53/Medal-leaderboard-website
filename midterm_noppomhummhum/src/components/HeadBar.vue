@@ -57,7 +57,7 @@ const handleLogout = () => {
               </RouterLink>
             </li>
             <li v-else class="nav-item px-2">
-              <RouterLink :to="{name: 'profile'}">
+              <RouterLink :to="{name: 'profile', params: {id: authStore.currentUserId}}">
                 <p class="pr-5 font-newAmsterdam text-xl font-normal">{{ authStore.currentUserName }}</p>
               </RouterLink>
             </li>

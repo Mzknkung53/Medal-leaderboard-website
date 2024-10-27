@@ -72,9 +72,10 @@ const router = createRouter({
       component: LoginViewPage
     },
     {
-      path: '/profile',
+      path: '/profile/:id',
       name: 'profile',
-      component: ProfilePage
+      component: ProfilePage,
+      props: true, // enables passing route params as props
     },
     {
       path: '/profile-edit',
