@@ -20,7 +20,7 @@ const router = useRouter();
 function saveUser() {
   UserService.saveUser(user.value) // Ensure this function exists in your service
     .then((response) => {
-      router.push({ name: 'user-profile', params: { id: response.data.id } });
+      router.push({ name: 'profile', params: { id: response.data.id } });
     })
     .catch(() => {
       router.push({ name: 'network-error-view' });
