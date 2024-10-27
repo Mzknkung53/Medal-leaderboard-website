@@ -28,7 +28,7 @@ jobs:
         with:
           context: .
           push: true
-          tags: [your docker username]/se331-frontend:latest
+          tags: philiphousden/se331-frontend:latest
       - name: copy file via ssh password
         uses: appleboy/scp-action@v0.1.7
         with:
