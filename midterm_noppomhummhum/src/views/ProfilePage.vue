@@ -31,10 +31,15 @@ onMounted(() => {
         <div class="col-2 flex justify-center items-center mt-12 space-x-6 text-white font-oswald">
             <!-- Image Avatar -->
             <div class="flex justify-center items-center flex-col">
-                <img class="w-32 h-32 rounded-full object-cover mr-1" 
-                     src="../assets/adminPic.jpg" 
-                     alt="Avatar" />
-                <span class="mt-2">Edit Image</span>
+                <div class="flex flex-wrap justify-center gap-4 mt-4">
+                    <img
+                    v-for="image in user?.avatar"
+                    :key="image"
+                    :src="image"
+                    alt=""
+                    class="rounded-lg shadow-md w-60 h-auto object-cover"
+                    />
+                </div>
             </div>
             <div class="h-32 w-px bg-white"></div>
             <div>

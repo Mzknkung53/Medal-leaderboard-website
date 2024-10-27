@@ -4,6 +4,10 @@ import { ref } from 'vue';
 import UserService from '@/services/UserService';
 import { useRouter } from 'vue-router';
 import ImageUpload from '@/components/ImageUpload.vue';
+import OlympicService from '@/services/OlympicService';
+import { useAuthStore } from '@/stores/auth';
+
+const authStore = useAuthStore();
 
 const user = ref<Username>({
   id: 0,
@@ -20,7 +24,7 @@ const router = useRouter();
 function saveUser() {
   UserService.saveUser(user.value)
     .then((response) => {
-      router.push({ name: 'profile', params: { id: response.data.id } });
+      router.push({ name: 'profile', params: { id: authStore.currentUserId } });
     })
     .catch(() => {
       router.push({ name: 'network-error-view' });

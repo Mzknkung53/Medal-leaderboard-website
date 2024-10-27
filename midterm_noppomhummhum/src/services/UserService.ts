@@ -25,5 +25,5 @@ export default {
   // Find a user by username
   findUserByUsername(username: string) {
     return apiClient.get(`/findByUsername/${username}`);
-  }
+  },
 };
