@@ -34,7 +34,7 @@ onMounted(() => {
             <div class="flex justify-center items-center flex-col">
                 <div class="flex flex-wrap justify-center gap-4 mt-4">
                     <img
-                        :src="user?.avatar.length > 0 ? user?.avatar[0] : defaultAvatar"
+                        :src="user && user.avatar && user.avatar.length > 0 ? user?.avatar[0] : defaultAvatar"
                         alt=""
                         class="rounded-full shadow-md w-40 h-40 object-cover"
                     />
