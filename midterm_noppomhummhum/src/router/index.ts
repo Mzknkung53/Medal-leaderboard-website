@@ -21,6 +21,7 @@ import RegisterPageView from '@/views/RegisterPageView.vue';
 import ImageUpload from '@/components/ImageUpload.vue';
 import ProfilePage from '@/views/ProfilePage.vue';
 import EditeProfilePage from '@/views/EditeProfilePage.vue';
+import UpdateAvatarView from '@/views/UpdateAvatarView.vue';
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -59,6 +60,11 @@ const router = createRouter({
       path: '/image-upload',
       name: 'image-upload',
       component: ImageUpload
+    },
+    {
+      path: '/avatar-update',
+      name: 'avatar-update',
+      component: UpdateAvatarView
     },
     {
       path: '/login',
