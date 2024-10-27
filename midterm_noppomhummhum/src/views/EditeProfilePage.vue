@@ -47,7 +47,7 @@ const updateProfile = async () => {
         // Make sure the endpoint is correct
         await axios.put(`http://localhost:8080/updateUser/${user.value?.id}`, updatedUserData);
         alert('Profile updated successfully!');
-        router.push('/'); // Redirect after successful update
+        router.push('/profile'); // Redirect after successful update
     } catch (error) {
         console.error('Failed to update profile:', error);
         alert('An error occurred while updating the profile.');

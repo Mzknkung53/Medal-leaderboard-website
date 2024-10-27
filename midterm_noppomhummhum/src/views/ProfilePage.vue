@@ -9,7 +9,9 @@ const authStore = useAuthStore();
 const user = ref<Username | null>(null);
 
 function handleFetchUser() {
-    OlympicService.getUser(authStore.currentUserName)
+    const userId = authStore.currentUserId;
+    console.log(userId, authStore.currentUserName)
+    OlympicService.getUser(userId)
         .then((response) => {
             console.log('User data fetched:', response.data); // Debugging line
             user.value = response.data; // Assuming response.data is a single user object
@@ -30,7 +32,7 @@ onMounted(() => {
             <!-- Image Avatar -->
             <div class="flex justify-center items-center flex-col">
                 <img class="w-32 h-32 rounded-full object-cover mr-1" 
-                     src="D:\Year3\Compo project\project-1-noppo-mhummhum\midterm_noppomhummhum\src\assets\adminPic.jpg" 
+                     src="../assets/adminPic.jpg" 
                      alt="Avatar" />
                 <span class="mt-2">Edit Image</span>
             </div>
@@ -39,9 +41,6 @@ onMounted(() => {
                 <ul class="text-xl">
                     <li>
                         Username: {{ user?.username }}
-                    </li>
-                    <li>
-                        Email: {{ user?.email }}
                     </li>
                 </ul>
             </div>

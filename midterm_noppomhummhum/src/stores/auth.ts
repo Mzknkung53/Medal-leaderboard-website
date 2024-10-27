@@ -21,6 +21,9 @@ export const useAuthStore = defineStore('auth', {
         currentUserName(): string {
             return this.user?.username || '';
         },
+        currentUserId(): number {
+            return this.user?.id || 0;
+        },
         isAdmin(): boolean {
             return this.user?.roles?.includes("ROLE_ADMIN") || false;
         },
@@ -33,7 +36,7 @@ export const useAuthStore = defineStore('auth', {
             }).then((response) => {
                 this.token = response.data.access_token;
                 this.user = {
-                    id: response.data.id,
+                    id: response.data.userId,
                     roles: response.data.roles,
                     firstname: response.data.firstname,
                     lastname: response.data.lastname,
@@ -44,6 +47,7 @@ export const useAuthStore = defineStore('auth', {
 
                 localStorage.setItem('access_token', this.token as string);
                 localStorage.setItem('user', JSON.stringify(this.user));
+                localStorage.setItem('userId', JSON.stringify(this.user.id))
 
                 axios.defaults.headers.common['Authorization'] = `Bearer ${this.token}`;
                 return response;
