@@ -83,9 +83,10 @@ const router = createRouter({
       props: true, // enables passing route params as props
     },
     {
-      path: '/profile-edit',
+      path: '/profile-edit/:id',
       name: 'profile-edit',
       component: EditeProfilePage,
+      props: true
     },
     {
       path: '/country/:code',
