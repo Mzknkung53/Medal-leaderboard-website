@@ -1,13 +1,16 @@
-<!-- CountryLayoutView.vue -->
 <script setup lang="ts">
-import { onMounted, ref, watch } from 'vue';
+import { onMounted, ref, watch, computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { useCountryStore } from '@/stores/countryStore';
 import { useAuthStore } from '@/stores/auth';
 
+// Store setup
 const route = useRoute();
 const countryStore = useCountryStore();
 const authStore = useAuthStore();
+
+// Computed property to check if user is logged in
+const isLoggedIn = computed(() => !!authStore.token);
 
 onMounted(() => {
   const code = parseInt(route.params.code as string);
@@ -52,19 +55,19 @@ watch(
         Sports
       </router-link>
 
-      <div class="text-color4">|</div>
+      <!-- Show both the separator and the Cheer Up link only if the user is logged in -->
+      <template v-if="isLoggedIn">
+        <div class="text-color4">|</div>
+        <router-link
+          :class="[$route.name === 'cheerup' ? 'text-[#4C3BCF] hover:text-white' : 'text-white hover:text-[#4C3BCF]']"
+          :to="{ name: 'cheerup', params: { code: route.params.code } }"
+        >
+          Cheer Up
+        </router-link>
+      </template>
 
-      <router-link
-        :class="[$route.name === 'cheerup' ? 'text-[#4C3BCF] hover:text-white' : 'text-white hover:text-[#4C3BCF]']"
-        :to="{ name: 'cheerup', params: { code: route.params.code } }"
-      >
-        Cheer Up
-      </router-link>
-
-      <!-- Edit Country Link for Admins -->
       <template v-if="authStore.isAdmin">
         <div class="text-color4">|</div>
-
         <router-link
           :class="[$route.name === 'edit-country' ? 'text-[#4C3BCF] hover:text-white' : 'text-white hover:text-[#4C3BCF]']"
           :to="{ name: 'edit-country', params: { code: route.params.code } }"
