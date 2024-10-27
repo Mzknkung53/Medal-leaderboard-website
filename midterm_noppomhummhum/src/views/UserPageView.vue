@@ -5,12 +5,13 @@ import type { Username } from '@/types';
 import axios from 'axios';
 import { useRouter } from 'vue-router';
 import type { AxiosError } from 'axios';
+import { useAuthStore } from '@/stores/auth';
 // Define refs for users and network error tracking
 const allUser: Ref<Username[]> = ref([]);
 const router = useRouter()
 const networkError = ref(false);
 const errorMessage = ref(''); // To display error messages if needed
-
+const authStore = useAuthStore();
 // Fetch all users when the component is mounted
 onMounted(async () => {
     try {
@@ -32,16 +33,22 @@ async function handleRoleChange(userId: number, currentRoles: string[]) {
 
     try {
         const token = localStorage.getItem('access_token');
+        const updatedUser = { ...user, roles: [newRole] }; // Update user object
+
+        // Make the API call to update the role
         await axios.put(`http://localhost:8080/updateRole/${userId}`, { roles: [newRole] }, {
             headers: {
                 Authorization: `Bearer ${token}`,
             },
         });
 
-        console.log('User role updated successfully!');
+        // Call the reload method from the auth store
+        authStore.reload(token as string, updatedUser as Username);
+
+        console.log('role updated successfully!');
         router.push({ path: '/' });
     } catch (error) {
-        const axiosError = error as AxiosError; // Use type assertion
+        const axiosError = error as AxiosError;
 
         console.error(
             'Failed to update role:',
