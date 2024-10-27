@@ -45,9 +45,8 @@ function saveUser() {
       console.log('Avatar updated successfully: ', response.data);
 
       // Store the avatar URL or base64 string in localStorage
-      if (user.value.avatar.length > 0) {
-        localStorage.setItem('userAvatar', user.value.avatar[0]); 
-      }
+      // Update the avatar in the auth store
+      authStore.updateAvatar(user.value.avatar[0]);
 
       router.push('/profile/' + userId); // Redirect to the profile page
     })

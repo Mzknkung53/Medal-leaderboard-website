@@ -19,16 +19,19 @@ export const useAuthStore = defineStore('auth', {
     }),
     getters: {
         currentUserName(): string {
-            return this.user?.username || '';
+            return this.user?.username ?? ''; // Default to an empty string if undefined
         },
         currentUserId(): number {
-            return this.user?.id || 0;
+            return this.user?.id ?? 0; // Default to 0 if undefined
         },
         isAdmin(): boolean {
-            return this.user?.roles?.includes("ROLE_ADMIN") || false;
+            return this.user?.roles?.includes("ROLE_ADMIN") ?? false; // Default to false if undefined
         },
         authorizationHeader(): string {
-            return `Bearer ${this.token}`
+            return `Bearer ${this.token ?? ''}`; // Handle token being null
+        },
+        currentUserAvatar(): string { 
+            return this.user?.avatar[0] ?? localStorage.getItem('userAvatar') ?? ''; // Safe access with defaults
         }
     },
     actions: {
@@ -50,7 +53,9 @@ export const useAuthStore = defineStore('auth', {
 
                 localStorage.setItem('access_token', this.token as string);
                 localStorage.setItem('user', JSON.stringify(this.user));
-                localStorage.setItem('userId', JSON.stringify(this.user.id))
+                localStorage.setItem('userId', JSON.stringify(this.user.id));
+
+                this.updateAvatarInLocalStorage();
 
                 axios.defaults.headers.common['Authorization'] = `Bearer ${this.token}`;
                 return response;
@@ -75,11 +80,13 @@ export const useAuthStore = defineStore('auth', {
                         lastname: response.data.lastname,
                         username: response.data.username,
                         email: response.data.email,
-                        avatar: response.data.avatar
+                        avatar: response.data.avatar || []
                     };
 
                     localStorage.setItem('access_token', this.token as string);
                     localStorage.setItem('user', JSON.stringify(this.user));
+
+                    this.updateAvatarInLocalStorage();
 
                     axios.defaults.headers.common['Authorization'] = `Bearer ${this.token}`;
                     return response;
@@ -90,10 +97,25 @@ export const useAuthStore = defineStore('auth', {
             this.user = null;
             localStorage.removeItem('access_token');
             localStorage.removeItem('user');
+            localStorage.removeItem('userAvatar'); // Clear avatar on logout
         },
         reload(token: string, user: Username) {
             this.token = token;
             this.user = user;
+            this.updateAvatarInLocalStorage();
+        },
+        updateAvatar(newAvatar: string) {
+            if (this.user) {
+                this.user.avatar = [newAvatar];
+                this.updateAvatarInLocalStorage();
+            }
+        },
+        updateAvatarInLocalStorage() {
+            if (this.user?.avatar.length) {
+                localStorage.setItem('userAvatar', this.user.avatar[0]);
+            } else {
+                localStorage.removeItem('userAvatar');
+            }
         }
     },
 });

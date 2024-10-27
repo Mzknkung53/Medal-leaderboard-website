@@ -19,9 +19,6 @@ const handleLogout = () => {
   authStore.logout(); // Call the logout method from the store
   router.push({ name: 'login' }); // Redirect to the login page if needed
 };
-
-// Ensure the userAvatar is fetched properly
-const userAvatar = localStorage.getItem('userAvatar');
 </script>
 
 <template>
@@ -62,7 +59,7 @@ const userAvatar = localStorage.getItem('userAvatar');
             <li v-else class="nav-item px-2">
               <RouterLink :to="{name: 'profile', params: {id: authStore.currentUserId}}" class="flex justify-center items-center space-x-2">
                 <span>
-                  <img v-if="userAvatar" :src="userAvatar" alt="" class="rounded-full w-8 h-8 object-cover" />
+                  <img v-if="authStore.currentUserAvatar" :src="authStore.currentUserAvatar" alt="" class="rounded-full w-8 h-8 object-cover" />
                 </span>
                 <p class="pr-5 font-newAmsterdam text-xl font-normal">{{ authStore.currentUserName }}</p>
               </RouterLink>

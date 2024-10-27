@@ -2,18 +2,16 @@
 import { computed, onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { useCountryStore } from '@/stores/countryStore';
+import { useAuthStore } from '@/stores/auth';
 
 const route = useRoute();
 const countryStore = useCountryStore();
 
+const authStore = useAuthStore()
+
 // Replace this string with your actual data source
-const userDataString = '{"roles":["ROLE_USER"],"username":"user"}';
+const userDataString = authStore.currentUserName;
 
-// Parse the JSON string to an object
-const userData = JSON.parse(userDataString);
-
-// Extract the username
-const username = ref(userData.username); // Use ref for reactivity
 
 const country = computed(() => countryStore.country);
 
@@ -46,8 +44,6 @@ const hasBackgroundImage = computed(() => {
   return !!country.value?.backgroundImage;
 });
 
-// Ensure the userAvatar is fetched properly
-const userAvatar = localStorage.getItem('userAvatar');
 
 </script>
 
@@ -106,9 +102,9 @@ const userAvatar = localStorage.getItem('userAvatar');
             :key="index" 
             class="mt-2 p-5 flex flex-col  bg-color1 bg-opacity-60 border-1 rounded shadow-sm">
             <div class="flex pb-4 space-x-2">
-              <img v-if="userAvatar" :src="userAvatar" alt="" class="rounded-full w-8 h-8 object-cover" />
+              <img v-if="authStore.currentUserAvatar" :src="authStore.currentUserAvatar" alt="" class="rounded-full w-8 h-8 object-cover" />
               <div class="text-md">
-                {{ username }}
+                {{ userDataString }}
               </div>
             </div>
             <hr>
