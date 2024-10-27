@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { RouterLink } from 'vue-router';
 import { useAuthStore } from '@/stores/auth';
 import { useRouter } from 'vue-router';
+import defaultAvatar from '@/assets/user-avatar.png';
 
 const authStore = useAuthStore();
 const router = useRouter();
@@ -60,6 +61,7 @@ const handleLogout = () => {
               <RouterLink :to="{name: 'profile', params: {id: authStore.currentUserId}}" class="flex justify-center items-center space-x-2">
                 <span>
                   <img v-if="authStore.currentUserAvatar" :src="authStore.currentUserAvatar" alt="" class="rounded-full w-8 h-8 object-cover" />
+                  <img v-else :src="defaultAvatar" alt="" class="rounded-full w-8 h-8 object-cover">
                 </span>
                 <p class="pr-5 font-newAmsterdam text-xl font-normal">{{ authStore.currentUserName }}</p>
               </RouterLink>

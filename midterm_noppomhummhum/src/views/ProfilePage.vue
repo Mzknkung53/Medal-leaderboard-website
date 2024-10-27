@@ -4,6 +4,7 @@ import { useAuthStore } from '@/stores/auth';
 import { onMounted, ref } from 'vue';
 import type { Username } from '@/types';
 import { RouterLink } from 'vue-router';
+import defaultAvatar from '@/assets/user-avatar.png';
 
 const authStore = useAuthStore();
 const user = ref<Username | null>(null);
@@ -33,11 +34,9 @@ onMounted(() => {
             <div class="flex justify-center items-center flex-col">
                 <div class="flex flex-wrap justify-center gap-4 mt-4">
                     <img
-                    v-for="image in user?.avatar"
-                    :key="image"
-                    :src="image"
-                    alt=""
-                    class="rounded-full shadow-md w-40 h-40 object-cover"
+                        :src="user?.avatar.length > 0 ? user?.avatar[0] : defaultAvatar"
+                        alt=""
+                        class="rounded-full shadow-md w-40 h-40 object-cover"
                     />
                 </div>
             </div>

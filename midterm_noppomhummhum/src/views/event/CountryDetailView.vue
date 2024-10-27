@@ -3,6 +3,7 @@ import { computed, onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { useCountryStore } from '@/stores/countryStore';
 import { useAuthStore } from '@/stores/auth';
+import defaultAvatar from '@/assets/user-avatar.png';
 
 const route = useRoute();
 const countryStore = useCountryStore();
@@ -102,7 +103,8 @@ const hasBackgroundImage = computed(() => {
             :key="index" 
             class="mt-2 p-5 flex flex-col  bg-color1 bg-opacity-60 border-1 rounded shadow-sm">
             <div class="flex pb-4 space-x-2">
-              <img v-if="authStore.currentUserAvatar" :src="authStore.currentUserAvatar" alt="" class="rounded-full w-8 h-8 object-cover" />
+              <img v-if="authStore.currentUserAvatar" :src="authStore.currentUserAvatar || defaultAvatar" alt="" class="rounded-full w-8 h-8 object-cover" />
+              <img v-else :src="defaultAvatar" alt="" class="rounded-full w-8 h-8 object-cover" />
               <div class="text-md">
                 {{ userDataString }}
               </div>
