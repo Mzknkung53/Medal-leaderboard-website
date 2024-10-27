@@ -21,7 +21,7 @@ import UserPageView from '@/views/UserPageView.vue';
 import RegisterPageView from '@/views/RegisterPageView.vue';
 import ImageUpload from '@/components/ImageUpload.vue';
 import ProfilePage from '@/views/ProfilePage.vue';
-import EditeProfilePage from '@/views/EditeProfilePage.vue';
+
 
 import UpdateAvatarView from '@/views/UpdateAvatarView.vue';
 const router = createRouter({
@@ -81,12 +81,6 @@ const router = createRouter({
       name: 'profile',
       component: ProfilePage,
       props: true, // enables passing route params as props
-    },
-    {
-      path: '/profile-edit/:id',
-      name: 'profile-edit',
-      component: EditeProfilePage,
-      props: true
     },
     {
       path: '/country/:code',
