@@ -2,7 +2,7 @@
 import OlympicService from '@/services/OlympicService';
 import { useAuthStore } from '@/stores/auth';
 import { onMounted, ref } from 'vue';
-import { Username } from '@/types';
+import type { Username } from '@/types';
 import { RouterLink } from 'vue-router';
 
 const authStore = useAuthStore();
@@ -30,7 +30,7 @@ onMounted(() => {
             <!-- Image Avatar -->
             <div class="flex justify-center items-center flex-col">
                 <img class="w-32 h-32 rounded-full object-cover mr-1" 
-                     src="C:\Users\User\project-1-noppo-mhummhum\midterm_noppomhummhum\src\assets\adminPic.jpg" 
+                     src="../adminPic.jpg" 
                      alt="Avatar" />
                 <span class="mt-2">Edit Image</span>
             </div>
