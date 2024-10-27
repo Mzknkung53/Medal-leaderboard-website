@@ -15,7 +15,7 @@ const user = ref<Username | null>(null);
 
 // Fetch user data
 function handleFetchUser() {
-    OlympicService.getUser(authStore.currentUserName)
+    OlympicService.getUser(authStore.currentUserId)
         .then((response) => {
             console.log('User data fetched:', response.data); // Debugging line
             user.value = response.data; // Assuming response.data is a single user object
