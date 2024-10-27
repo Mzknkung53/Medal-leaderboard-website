@@ -51,9 +51,6 @@ onMounted(() => {
             </div>
         </div>
         <div class="flex space-x-4 mt-12">
-            <RouterLink :to="{ name: 'profile-edit' }">
-                <button class="mt-12 bg-purple-500 p-2 rounded-md">Edit Profile</button>
-            </RouterLink>
             <RouterLink :to="{ name: 'avatar-update' }">
                 <button class="mt-12 bg-purple-500 p-2 rounded-md">Edit Avatar</button>
             </RouterLink>

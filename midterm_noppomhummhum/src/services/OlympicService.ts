@@ -33,6 +33,6 @@ export default {
     });
   },
   getUser(id: number) {
-    return apiClient.get(`/getUser/${id}`)
+    return apiClient.get(`/getUser/${id}`, {headers: {Authorization: 'Bearer ' + localStorage.getItem('access_token')}})
   }
 };
